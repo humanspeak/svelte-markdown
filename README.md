@@ -1460,8 +1460,8 @@ Part of the [Humanspeak](https://humanspeak.com) family of runes-native Svelte 5
 | Package | Description |
 | --- | --- |
 | **[@humanspeak/svelte-markdown](https://markdown.svelte.page)** — _this package_ | Runtime markdown renderer for Svelte |
-| [@humanspeak/svelte-virtual-list](https://virtuallist.svelte.page) | Virtual scrolling for Svelte |
 | [@humanspeak/svelte-motion](https://motion.svelte.page) | Framer Motion for Svelte 5 |
+| [@humanspeak/svelte-virtual-list](https://virtuallist.svelte.page) | Virtual scrolling for Svelte |
 | [@humanspeak/svelte-headless-table](https://table.svelte.page) | Headless data tables for Svelte |
 | [@humanspeak/svelte-virtual-chat](https://virtualchat.svelte.page) | Virtual chat viewport for Svelte 5 |
 | [@humanspeak/svelte-diff](https://diff.svelte.page) | Diff comparison for Svelte |
