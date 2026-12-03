@@ -1,8 +1,11 @@
 <script lang="ts">
-    const { attributes = {}, children } = $props<{
+    const {
+        attributes = {},
+        children
+    }: {
         attributes?: Record<string, string>
         children?: import('svelte').Snippet
-    }>()
+    } = $props()
 
     const start = $derived(Number(attributes.start ?? 0))
     let clicks = $state(0)

@@ -1,6 +1,6 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { execFileSync } from 'node:child_process'
-import { access, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -362,6 +362,11 @@ for (const testCase of cases) {
 // An installed tarball in an isolated directory proves resolution without any
 // optional peers. A symlink to this workspace would accidentally see its dev peers.
 const consumerDir = await mkdtemp(join(tmpdir(), 'svm-no-peer-'))
+// The consumer must run the same Svelte as the compiler that builds each case:
+// compiled output imports internal subpaths that older runtimes do not export.
+const svelteVersion = JSON.parse(
+    await readFile(join(repoRoot, 'node_modules/svelte/package.json'), 'utf8')
+).version
 try {
     const packed = JSON.parse(
         execFileSync(
@@ -382,7 +387,7 @@ try {
             '--no-audit',
             '--no-fund',
             join(consumerDir, packed[0].filename),
-            'svelte@5.57.1'
+            `svelte@${svelteVersion}`
         ],
         { cwd: consumerDir, stdio: ['ignore', 'pipe', 'pipe'] }
     )
