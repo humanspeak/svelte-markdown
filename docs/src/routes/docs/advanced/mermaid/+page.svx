@@ -29,7 +29,7 @@ mermaid.js is the default engine, so existing setups need no changes. You can sw
 | Engine | Import from | Rendering | Size | Diagram types |
 |--------|-------------|-----------|------|------------------|
 | mermaid.js (default) | `/extensions` or `/extensions/mermaid` | Async, loaded on first render | ~1.5 MB | All, always bundled |
-| pele | `/extensions/mermaid-pele` | Synchronous, same frame | ~15 KB gzip core + 6–45 KB per diagram type | All built into Mermaid 12.1.0; only the ones you register are bundled |
+| [pele](/docs/advanced/pele) | `/extensions/mermaid-pele` | Synchronous, same frame | ~15 KB gzip core + 6–45 KB per diagram type | All built into Mermaid 12.1.0; only the ones you register are bundled |
 | Custom | Your code | Sync or async | Up to you | Up to you |
 
 ## Quick Start with mermaid.js
@@ -129,34 +129,7 @@ pele is an optional peer dependency (`>=1.10.1`). The engine lives on its own su
 <SvelteMarkdown {source} extensions={[markedMermaid()]} {renderers} />
 ```
 
-### `createPeleEngine` Options
-
-| Option | Type | Description |
-|--------|------|-------------|
-| `diagrams` | pele diagram modules | **Required.** The diagram types to register, e.g. `import flowchart from 'pele/diagrams/flowchart'`. Registration is global in pele. |
-| `renderOptions` | pele `RenderOptions` | Optional. Passed through to pele's `render` (limits, fonts, link and image schemes, and so on). |
-
-A diagram whose type was not registered renders `Diagram error: …` in place of the diagram. pele escapes diagram text and filters links and styles, so its SVG output is safe to inject.
-
-### Theming pele
-
-pele is styled with `--pele-*` CSS variables on `.pele` or any parent element. Colors come from your stylesheet, so the engine ignores the `dark`, `lightTheme`, and `darkTheme` values:
-
-```css
-.pele {
-    --pele-bg: #ffffff;
-    --pele-fg: #1f1f1f;
-    --pele-accent: #2563eb;
-}
-
-.dark .pele {
-    --pele-bg: #0f172a;
-    --pele-fg: #e2e8f0;
-    --pele-accent: #60a5fa;
-}
-```
-
-pele uses its own layout and visual style, so its diagrams will not look identical to mermaid.js output.
+Diagram registration, `createPeleEngine` options, theming with `--pele-*` CSS variables, and engine scoping are covered in the [pele Engine](/docs/advanced/pele) guide.
 
 ## The `MermaidEngine` Contract
 
@@ -296,7 +269,9 @@ See [LLM Streaming](/docs/advanced/llm-streaming) for the streaming setup itself
 
 ## Related
 
-- [Mermaid Interactive Demo](/examples/mermaid) -- try Mermaid rendering live with both component and snippet approaches
+- [Mermaid Interactive Demo](/examples/mermaid) -- timeline, sequence, class, and flowchart examples on both engines
+- [pele Engine](/docs/advanced/pele) -- diagram registration, options, and theming for the lightweight engine
+- [pele Interactive Demos](/examples/pele) -- live streaming diagrams, more diagram types, and theme switching
 - [Marked Extensions](/docs/advanced/marked-extensions) -- how custom tokens, renderers, and snippet overrides fit together
 - [LLM Streaming](/docs/advanced/llm-streaming) -- stream AI output with `streaming` and `writeChunk()`
 - [Tree Shaking](/docs/advanced/tree-shaking) -- keep mermaid.js and pele out of bundles that don't need them

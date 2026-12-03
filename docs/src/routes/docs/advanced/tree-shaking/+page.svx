@@ -107,7 +107,7 @@ If only one route needs KaTeX or Mermaid, import those renderers in that route o
 
 `KatexRenderer` is synchronous and works during SSR. `MermaidRenderer` is browser-only internally: it waits for mount, then dynamically imports Mermaid and renders the diagram. That keeps Mermaid out of the server render path and out of the initial client graph.
 
-The pele engine from `/extensions/mermaid-pele` is imported statically, so `pele` and every diagram type you register ship in the bundle of the module that imports it. Register it in the route that renders diagrams if other routes don't need it. See [Mermaid Diagrams](/docs/advanced/mermaid) for the engine trade-offs.
+The pele engine from `/extensions/mermaid-pele` is imported statically, so `pele` and every diagram type you register ship in the bundle of the module that imports it. Register it in the route that renders diagrams if other routes don't need it. See [pele Engine](/docs/advanced/pele) for the engine trade-offs.
 
 For server-rendered pages that must avoid any client-side Mermaid work, use `markedMermaid()` with a custom placeholder renderer or snippet and hydrate a diagram component only where needed.
 
