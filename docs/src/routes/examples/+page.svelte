@@ -73,7 +73,14 @@
             title: 'Mermaid Diagrams',
             tag: 'EXTENSIONS',
             description:
-                'Async Mermaid diagram rendering with a custom marked extension. Flowcharts, sequence diagrams, and more.'
+                'Live Mermaid timeline, sequence, class, and flowchart examples, rendered with mermaid.js or the lightweight pele engine.'
+        },
+        {
+            slug: 'pele',
+            title: 'pele Diagrams',
+            tag: 'EXTENSIONS',
+            description:
+                'A lightweight synchronous Mermaid engine: diagrams drawn while they stream, more diagram types, and CSS-variable themes.'
         },
         {
             slug: 'github-alerts',

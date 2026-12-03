@@ -6,6 +6,7 @@ import {
     Bot,
     Box,
     Code,
+    Feather,
     FileText,
     Filter,
     Gauge,
@@ -169,6 +170,7 @@ export const docsSections: NavSection[] = [
             { title: 'Allow/Deny', href: '/docs/advanced/allow-deny', icon: Shield },
             { title: 'Marked Extensions', href: '/docs/advanced/marked-extensions', icon: Puzzle },
             { title: 'Mermaid Diagrams', href: '/docs/advanced/mermaid', icon: Workflow },
+            { title: 'pele Engine', href: '/docs/advanced/pele', icon: Feather },
             {
                 title: 'Syntax Highlighting',
                 href: '/docs/advanced/syntax-highlighting',
@@ -215,6 +217,7 @@ export const docsSections: NavSection[] = [
             { title: 'Caching Performance', href: '/examples/caching-performance', icon: Gauge },
             { title: 'Marked Extensions', href: '/examples/marked-extensions', icon: Puzzle },
             { title: 'Mermaid Diagrams', href: '/examples/mermaid', icon: Workflow },
+            { title: 'pele Diagrams', href: '/examples/pele', icon: Feather },
             { title: 'Syntax Highlighting', href: '/examples/shiki', icon: Highlighter },
             {
                 title: 'Highlight Engines',

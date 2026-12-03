@@ -6,6 +6,21 @@
 
     const defaultMarkdown = `## Mermaid Diagrams
 
+### Timeline
+
+\`\`\`mermaid
+timeline
+    title Product Launch
+    section Plan
+        January : Research : Roadmap
+        February : Design review
+    section Build
+        March : Alpha
+        April : Beta : Docs
+    section Ship
+        May : Launch
+\`\`\`
+
 ### Flowchart
 
 \`\`\`mermaid

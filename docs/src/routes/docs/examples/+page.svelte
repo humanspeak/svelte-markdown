@@ -86,6 +86,14 @@
                     kind: 'live'
                 },
                 {
+                    title: 'pele Diagrams',
+                    description:
+                        'Draw Mermaid diagrams with the lightweight pele engine: live while streaming, themed with CSS variables.',
+                    href: '/examples/pele',
+                    icon: 'workflow',
+                    kind: 'live'
+                },
+                {
                     title: 'LLM Streaming',
                     description:
                         'Simulate real-time AI response streaming with adjustable speed, jitter, and chunk modes.',

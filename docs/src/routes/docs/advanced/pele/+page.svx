@@ -1,0 +1,227 @@
+---
+title: pele Engine
+description: Render Mermaid diagrams in @humanspeak/svelte-markdown with pele, a lightweight synchronous engine. Register diagram types, theme with CSS variables, and draw diagrams live while AI output streams.
+---
+
+<script>
+    import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'pele Engine: Lightweight Mermaid Diagrams | Svelte Markdown'
+        seo.description = 'Render Mermaid diagrams in @humanspeak/svelte-markdown with pele, a lightweight synchronous engine. Register diagram types, theme with CSS variables, and draw diagrams live while AI output streams.'
+        seo.ogTitle = 'pele Engine'
+        seo.ogTagline = 'Lightweight, synchronous Mermaid diagrams for Svelte.'
+        seo.ogFeatures = ['Synchronous Rendering', 'Per-Type Bundles', 'CSS Variable Themes', 'Live Streaming']
+        seo.ogSlug = 'docs-advanced-pele'
+    }
+</script>
+
+# pele Engine
+
+[pele](https://pele.run) is an MIT-licensed, zero-dependency renderer for Mermaid syntax. `@humanspeak/svelte-markdown` ships it as an optional engine for `MermaidRenderer`: the same ` ```mermaid ` fences, the same `markedMermaid()` tokenizer, a different renderer underneath.
+
+This page covers pele itself. For the tokenizer, the default mermaid.js engine, and the `MermaidEngine` contract, see [Mermaid Diagrams](/docs/advanced/mermaid).
+
+## When to Use pele
+
+| | mermaid.js (default) | pele |
+|---|---|---|
+| Rendering | Async, loaded on first render | Synchronous, same frame |
+| Size | ~1.5 MB | ~15 KB gzip core + 6–45 KB per diagram type |
+| Diagram types | All, always bundled | All built into Mermaid 12.1.0; only the ones you register are bundled |
+| Theming | Mermaid theme names (`lightTheme`, `darkTheme`) | `--pele-*` CSS variables |
+| Look | Mermaid's own layout | pele's own layout and visual style |
+
+The size figures for pele come from pele's documentation.
+
+Choose pele when bundle size matters, when diagrams should appear without a loading state, or when you draw diagrams [while they stream](#live-diagrams-while-streaming). Stay on mermaid.js when diagrams must look exactly like Mermaid's own output.
+
+## Install
+
+```bash
+npm install pele
+```
+
+pele is an optional peer dependency (`>=1.10.1`). The engine lives on its own subpath, `@humanspeak/svelte-markdown/extensions/mermaid-pele`, and is never exported from the `extensions` barrel, so `pele` is only bundled when you import that subpath.
+
+## Quick Start
+
+The subpath re-exports `markedMermaid`, `MermaidRenderer`, and the engine helpers, so you can import everything from one place:
+
+```svelte
+<script lang="ts">
+    import SvelteMarkdown from '@humanspeak/svelte-markdown'
+    import type { RendererComponent, Renderers } from '@humanspeak/svelte-markdown'
+    import {
+        createPeleEngine,
+        markedMermaid,
+        MermaidRenderer,
+        setMermaidEngine
+    } from '@humanspeak/svelte-markdown/extensions/mermaid-pele'
+    import flowchart from 'pele/diagrams/flowchart'
+    import sequence from 'pele/diagrams/sequence'
+
+    // Only the listed diagram types are bundled and can render.
+    setMermaidEngine(createPeleEngine({ diagrams: [flowchart, sequence] }))
+
+    let { source } = $props()
+
+    interface MermaidRenderers extends Renderers {
+        mermaid: RendererComponent
+    }
+
+    const renderers: Partial<MermaidRenderers> = {
+        mermaid: MermaidRenderer
+    }
+</script>
+
+<SvelteMarkdown {source} extensions={[markedMermaid()]} {renderers} />
+```
+
+## Registering Diagram Types
+
+Each diagram type is its own module under `pele/diagrams/*`. Import the ones your content uses and pass them to `createPeleEngine`:
+
+```ts
+import classDiagram from 'pele/diagrams/class'
+import flowchart from 'pele/diagrams/flowchart'
+import gantt from 'pele/diagrams/gantt'
+import sequence from 'pele/diagrams/sequence'
+import state from 'pele/diagrams/state'
+import timeline from 'pele/diagrams/timeline'
+
+const engine = createPeleEngine({
+    diagrams: [classDiagram, flowchart, gantt, sequence, state, timeline]
+})
+```
+
+Things to know:
+
+- A fence whose type was not registered renders `Diagram error: …` in place of the diagram.
+- Registration is global in pele. Two engines created on the same page share the union of their registered types.
+- Other modules include `er`, `pie`, `mindmap`, `journey`, `git`, `kanban`, `quadrant`, `sankey`, and `xychart`. See [pele.run](https://pele.run) for the full list.
+
+## `createPeleEngine` Options
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `diagrams` | pele diagram modules | **Required.** The diagram types to register, e.g. `import flowchart from 'pele/diagrams/flowchart'`. |
+| `renderOptions` | pele `RenderOptions` | Optional. Passed through to pele's `render` (limits, fonts, link and image schemes, and so on). See the [pele API](https://pele.run/api). |
+
+## Theming
+
+pele is styled with `--pele-*` CSS variables set on `.pele` or any parent element. Colors come from your stylesheet, so the engine ignores the `dark`, `lightTheme`, and `darkTheme` values that mermaid.js uses:
+
+```css
+.pele {
+    --pele-bg: #ffffff;
+    --pele-fg: #1f1f1f;
+    --pele-muted: #6e6e6e;
+    --pele-line: #1f1f1f;
+    --pele-surface: #f3f3f3;
+    --pele-border: #8a8a8a;
+    --pele-accent: #2563eb;
+}
+
+.dark .pele {
+    --pele-bg: #0f172a;
+    --pele-fg: #e2e8f0;
+    --pele-muted: #94a3b8;
+    --pele-line: #94a3b8;
+    --pele-surface: #1e293b;
+    --pele-border: #475569;
+    --pele-accent: #60a5fa;
+}
+```
+
+Because the variables are read by the SVG at paint time, switching themes restyles existing diagrams without rendering them again. Charts use `--pele-series-1` through `--pele-series-8`, and fonts are set with `--pele-font` and `--pele-font-mono`. See [pele's theming reference](https://pele.run/theming) for every variable.
+
+If your site already has design tokens, map them once:
+
+```css
+.pele {
+    --pele-bg: var(--background);
+    --pele-fg: var(--foreground);
+    --pele-accent: var(--primary);
+}
+```
+
+## Scoping the Engine
+
+`setMermaidEngine()` registers pele for every `MermaidRenderer` in the app. To use pele in one part of the page and mermaid.js elsewhere, set the engine through context instead:
+
+```svelte
+<script lang="ts">
+    import { setContext } from 'svelte'
+    import {
+        createPeleEngine,
+        MERMAID_ENGINE_CONTEXT_KEY
+    } from '@humanspeak/svelte-markdown/extensions/mermaid-pele'
+    import flowchart from 'pele/diagrams/flowchart'
+
+    setContext(MERMAID_ENGINE_CONTEXT_KEY, createPeleEngine({ diagrams: [flowchart] }))
+</script>
+
+<SvelteMarkdown {source} extensions={[markedMermaid()]} {renderers} />
+```
+
+Or pass it to a single diagram from a snippet:
+
+```svelte
+{#snippet mermaid(props)}
+    <MermaidRenderer text={props.text} closed={props.closed} engine={peleEngine} />
+{/snippet}
+```
+
+The full resolution order is on the [Mermaid Diagrams](/docs/advanced/mermaid#choosing-the-engine) page.
+
+## Live Diagrams While Streaming
+
+By default a diagram is drawn after its closing fence arrives. For streamed AI output, turn on `renderOpenFences` to draw it while the fence is still open:
+
+```svelte
+<SvelteMarkdown
+    source={streamingMarkdown}
+    streaming
+    extensions={[markedMermaid({ renderOpenFences: true })]}
+    {renderers}
+/>
+```
+
+pele is the engine to use here. It renders synchronously, so each completed line updates the diagram in the same frame as the chunk that finished it. mermaid.js also works, but every completed line triggers a full async render.
+
+While the fence is open, only complete lines reach the engine, and `MermaidRenderer` keeps the last good diagram on screen if the next line is incomplete or invalid. The error box only appears after the fence closes. See [Live Diagrams While Streaming](/docs/advanced/mermaid#live-diagrams-while-streaming) for the details, and the [streaming demo](/examples/pele) to watch it run.
+
+## Errors and Security
+
+`createPeleEngine` follows the `MermaidEngine` contract: it never throws. A diagram that fails to parse, or whose type is not registered, is reported as an error and shown as `Diagram error: …`.
+
+pele escapes diagram text, filters links and styles, and limits source and output size, so its SVG is safe to inject for untrusted diagram source. Tighten the defaults through `renderOptions` if you need to. See [pele's security notes](https://pele.run/security) and this library's [Security](/docs/advanced/security) page.
+
+## Server Rendering and Bundles
+
+- The engine only runs in the browser after mount, so server-rendered pages show the loading placeholder for each diagram, as they do with mermaid.js.
+- The subpath imports `pele/core` statically. `pele` and every diagram type you register ship in the bundle of the module that imports them, so register the engine in the route that renders diagrams if other routes don't need it. See [Tree Shaking](/docs/advanced/tree-shaking).
+
+## Exports
+
+Everything below is exported from `@humanspeak/svelte-markdown/extensions/mermaid-pele`:
+
+| Export | Description |
+|--------|-------------|
+| `createPeleEngine(options)` | Creates the pele engine. |
+| `CreatePeleEngineOptions` | Options type for `createPeleEngine`. |
+| `markedMermaid(options?)` | Tokenizer. Option: `renderOpenFences?: boolean` (default `false`). |
+| `MermaidRenderer` | Renderer component. Props: `text`, `closed?`, `engine?`, `lightTheme?`, `darkTheme?`. |
+| `setMermaidEngine` / `getMermaidEngine` | Set or read the module-wide engine. |
+| `MERMAID_ENGINE_CONTEXT_KEY` | Svelte context key for injecting an engine. |
+| `MermaidEngine`, `MermaidRenderContext`, `MermaidRenderResult` | The engine contract (types). |
+
+## Related
+
+- [pele Interactive Demos](/examples/pele) -- live streaming diagrams, more diagram types, and theme switching
+- [Mermaid Diagrams](/docs/advanced/mermaid) -- the tokenizer, the mermaid.js engine, and writing a custom engine
+- [Mermaid Interactive Demo](/examples/mermaid) -- timeline, sequence, class, and flowchart examples on both engines
+- [LLM Streaming](/docs/advanced/llm-streaming) -- stream AI output with `streaming` and `writeChunk()`
+- [Tree Shaking](/docs/advanced/tree-shaking) -- keep mermaid.js and pele out of bundles that don't need them
