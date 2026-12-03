@@ -1,7 +1,7 @@
 import { render } from '@testing-library/svelte'
 import { describe, expect, it } from 'vitest'
-import Codespan from './Codespan.svelte'
 import SvelteMarkdown from '../SvelteMarkdown.svelte'
+import Codespan from './Codespan.svelte'
 
 describe('Codespan (markdown)', () => {
     it('renders the parsed text from an inline code span', () => {
