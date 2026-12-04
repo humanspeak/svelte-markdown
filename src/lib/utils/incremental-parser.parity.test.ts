@@ -123,7 +123,8 @@ describe('streaming parity', () => {
         })
 
         it('a duplicate reference definition does not leak its URL as text', () => {
-            // marked consumes a duplicate `[label]:` without emitting a token.
+            // The first definition wins; marked keeps a `def` token for the
+            // duplicate (18.0 dropped it).
             expectParity([
                 'See [1] for details.\n\n[1]: https://a.example\n\nSome prose.\n\n',
                 '[1]: https://b.exam',
@@ -693,19 +694,19 @@ describe('streaming parity', () => {
             expectParity(['See [r].\n\n[r]: /a', '\n"Title"\n', '\nAfter.\n'])
         })
 
-        it('a duplicate definition with no earlier use emits no def token', () => {
+        it('a duplicate definition with no earlier use does not replace the first', () => {
             // Without seeded links the tail lexer would register `[a]` again
-            // and emit a `def` a one-shot parse drops; lengths still add up,
-            // so only seeding every tail lex keeps parity here.
+            // as the winning definition; lengths still add up, so only
+            // seeding every tail lex keeps parity here.
             expectParity(['Intro.\n\n[a]: /first\n\nProse.\n\n', '[a]: /second\n', '\nEnd.\n'])
         })
 
-        it('a dropped duplicate definition keeps blank lines split as in a one-shot parse', () => {
-            // Plan 005, mechanism 3: the tail's roots do not add up once
-            // marked drops the duplicate, so this update must not keep them.
+        it('a duplicate definition keeps blank lines split as in a one-shot parse', () => {
+            // Plan 005, mechanism 3, written when marked dropped duplicates
+            // (18.0). It keeps their `def` token now; parity must still hold.
             expectParity(['Intro.\n\n[two]: /2 "Two"\n\n', '[two]: /2 "Two"\n', '\nAfter.\n'])
             // Fuzz document 45: the duplicate is a paragraph until its title
-            // closes, then marked drops it and its line break joins the
+            // closes, then marked 18.0 dropped it and its line break joined the
             // blank line before it (`space "\n\n\n"`, not `"\n\n" + "\n"`).
             expectParity(['Intro.\n\n[two]: /2 "Two"\n\n', '[two]: /2 "T', 'wo"\n', '\nAfter.\n'])
             expectParity(chunkBy('Intro.\n\n[two]: /2 "Two"\n\n[two]: /2 "Two"\n\nAfter.\n', 1))
@@ -732,6 +733,17 @@ describe('streaming parity', () => {
             // title, so the lines are one paragraph citing `[k2]`.
             expectParity(['Intro.\n\n[k2]:\n7. seven\n\n', '[k2]:\n- '])
             expectParity(['Intro.\n\n[k]: /k junk\n\n', '[k]: /k\n'])
+        })
+
+        // Found by streaming marked's own spec fixtures (marked 18.4.0).
+        it('a failed inline link is a shortcut use a later definition resolves', () => {
+            expectParity(chunkBy('[foo](not a link)\n\n[foo]: /url1\n', 7))
+            expectParity(['[foo](not a link)\n\n', '[foo]: /url1\n'])
+        })
+
+        it('a no-break space in a label is label content, not collapsible whitespace', () => {
+            const source = '[a b] [a\u00a0b]\n\n[a b]: /ascii\n[a\u00a0b]: /distinct\n'
+            for (const size of [1, 3, 7]) expectParity(chunkBy(source, size))
         })
 
         it('definitions that follow definitions stay definitions (guard)', () => {

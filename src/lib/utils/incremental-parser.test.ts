@@ -879,11 +879,13 @@ describe('IncrementalParser', () => {
                     source
                 )
             }
-            const text = parser
-                .update(source)
-                .tokens.map((token) => token.raw)
-                .join('')
-            expect(text).not.toContain('b.example')
+            // marked keeps a `def` token for the duplicate; the first
+            // definition still resolves the reference.
+            const tokens = parser.update(source).tokens
+            const cited = (tokens[0] as { tokens?: Token[] }).tokens ?? []
+            const link = cited.find((token) => token.type === 'link') as { href?: string }
+            expect(link?.href).toBe('https://a.example')
+            expect(tokens.filter((token) => token.type === 'def')).toHaveLength(2)
         })
     })
 
@@ -1649,17 +1651,18 @@ const section${index} = { active: true, value: ${index} }
         })
 
         it.each([
-            ['a bracket link', true, '<a href="x">open [t](/u)\n\n'],
-            ['an image', true, '<a href="x">open ![i](/u)\n\n'],
-            ['a reference link', true, '[r]: /ref\n\n<a href="x">open [t][r]\n\n'],
+            ['a bracket link', false, '<a href="x">open [t](/u)\n\n'],
+            ['an image', false, '<a href="x">open ![i](/u)\n\n'],
+            ['a reference link', false, '[r]: /ref\n\n<a href="x">open [t][r]\n\n'],
             ['a URL autolink', false, '<a href="x">open <https://b.example>\n\n'],
             ['an email autolink', false, '<a href="x">open <me@b.example>\n\n']
         ])(
             'after an unclosed anchor and %s, the tail window is used: %s',
             (_name, regained, head) => {
-                // marked's `outputLink` (bracket links and images) resets
-                // `inLink`; its autolink tokenizer does not, so the state is
-                // still open and every later cut must be refused.
+                // marked's `outputLink` (bracket links and images) restores
+                // the `inLink` it found (marked 18.0 cleared it),
+                // and its autolink tokenizer never touches it, so the state
+                // is still open and every later cut must be refused.
                 const options = createDefaultOptions()
                 const parser = new IncrementalParser(options)
                 const usedTailWindow: boolean[] = []
@@ -1835,25 +1838,20 @@ const section${index} = { active: true, value: ${index} }
             const body = plainParagraphs(8, new Map([[3, 'Cites [dup] here.']]))
             const oneChunk = '[dup]: /first\n[dup]: /second\n'
 
-            // marked drops the duplicate, so the targeted result's roots do
-            // not add up to the source: it is discarded for a full re-lex
-            // (plan 005), whose output is byte-identical to a one-shot parse.
+            // marked keeps a `def` token for the duplicate (as of 18.4.0),
+            // so the roots add up to the source and the targeted
+            // result stands without a full re-lex.
             expect(streamThenAppend(body, [oneChunk])).toEqual([
                 '\n\n[dup]: /first\n[dup]: /second\n',
-                'Cites [dup] here.',
-                body + oneChunk
+                'Cites [dup] here.'
             ])
             // The second definition arrives after the first is in the prefix:
-            // it cannot change the link, so no prefix root is re-lexed on the
-            // targeted path; the dropped duplicate still forces one full re-lex.
+            // it cannot change the link, so no prefix root is re-lexed.
             const acrossChunks = streamThenAppend(body, [
                 '[dup]: /first\n\nMore prose after the definition.\n\n',
                 '[dup]: /second\n'
             ])
-            expect(acrossChunks).toEqual([
-                '\n\n[dup]: /second\n',
-                `${body}[dup]: /first\n\nMore prose after the definition.\n\n[dup]: /second\n`
-            ])
+            expect(acrossChunks).toEqual(['\n\n[dup]: /second\n'])
             expect(acrossChunks).not.toContain('Cites [dup] here.')
         })
 
