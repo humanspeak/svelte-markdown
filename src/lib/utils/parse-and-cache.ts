@@ -65,13 +65,18 @@ export const lexAndClean = (
         // `constructor` must not resolve through Object.prototype.
         lexer.tokens.links = Object.assign(Object.create(null), links)
     }
-    const finishProvenance = provenance
+    const trace = provenance
         ? traceLexer(lexer, source, isInline, provenance, baseOffset, !!options.tokenizer)
         : undefined
     let cleaned: Token[]
     try {
-        const parsedTokens = isInline ? lexer.inlineTokens(source) : lexer.lex(source)
-        finishProvenance?.()
+        let parsedTokens: Token[]
+        try {
+            parsedTokens = isInline ? lexer.inlineTokens(source) : lexer.lex(source)
+        } finally {
+            trace?.release()
+        }
+        trace?.resolve()
         // Cap nesting before the tokens reach the recursive renderer: input
         // nested a few dozen levels deep would overflow the stack on mount.
         cleaned = clampNestingDepth(

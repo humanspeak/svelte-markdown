@@ -89,9 +89,13 @@ const OPEN_RULE_ITEM_RE = /^ {0,3}[-*][ \t][^\n]*$/
  *  until it closes and joins the preceding `def`. */
 const DEFINITION_TITLE_START_RE = /^[ \t]*["'(]/
 const LINK_REFERENCE_RE = /\[[^\]\n]+\]\[[^\]\n]*\]/
-const SHORTCUT_REFERENCE_RE = /\[[^\]\n]+\](?![[(])/ // Excludes inline links/images and full refs
+// Excludes full refs only: `[x](not a link)` falls back to a shortcut reference.
+const SHORTCUT_REFERENCE_RE = /\[[^\]\n]+\](?!\[)/
 const REGEXP_SPECIAL_RE = /[.*+?^${}()|[\]\\]/g
 const WHITESPACE_RUN_RE = /\s+/g
+/** The whitespace marked collapses in a reference label outside pedantic mode
+ *  (18.4.0); any other whitespace, such as a no-break space, is label content. */
+const LABEL_WHITESPACE_RUN_RE = /[ \t\r\n]+/g
 const BLANK_LINE_RE = /^\s*$/
 /** A whole reference definition on one line: label, destination, optional
  *  closed title, nothing after. Anything else that starts like a definition
@@ -308,8 +312,9 @@ type InlineStateToken = Token & {
  * closing tag, and a pair can only close the state (its closing tag clears
  * it, as marked's `endATag` / `endPreScriptTag` do). A bracket link or image
  * (`[t](/u)`, `[t][r]`, `![i](/u)`: raw starts with `[` or `!`) lexes its text
- * with `inLink` set and clears it afterwards, as marked's `outputLink` does;
- * an autolink (`<https://…>`) or a bare GFM URL never touches it. No link
+ * with `inLink` set and restores the earlier value afterwards, as marked's
+ * `outputLink` does (as of marked 18.4.0; 18.0 cleared it instead); an
+ * autolink (`<https://…>`) or a bare GFM URL never touches it. No link
  * touches `inRawBlock`. The walk descends into nested inline tokens.
  *
  * @param token - An inline token
@@ -318,7 +323,7 @@ type InlineStateToken = Token & {
  * @example
  * ```typescript
  * stepInlineState({ type: 'html', raw: '<code>', inLink: false, inRawBlock: true } as Token, 0) // IN_RAW_BLOCK
- * stepInlineState({ type: 'link', raw: '[t](/u)', tokens: [] } as Token, IN_LINK) // 0
+ * stepInlineState({ type: 'link', raw: '[t](/u)', tokens: [] } as Token, IN_LINK) // IN_LINK
  * stepInlineState({ type: 'link', raw: '<https://b.example>', tokens: [] } as Token, IN_LINK) // IN_LINK
  * ```
  */
@@ -328,7 +333,10 @@ const stepInlineState = (token: Token, state: number): number => {
         return (inline.inLink ? IN_LINK : 0) | (inline.inRawBlock ? IN_RAW_BLOCK : 0)
     }
     if (!Array.isArray(inline.tokens)) return state
-    if (isBracketLink(inline)) return stepInlineTokens(inline.tokens, state | IN_LINK) & ~IN_LINK
+    if (isBracketLink(inline)) {
+        const inner = stepInlineTokens(inline.tokens, state | IN_LINK)
+        return (inner & ~IN_LINK) | (state & IN_LINK)
+    }
     if (inline.type !== 'html' || !inline.tag) return stepInlineTokens(inline.tokens, state)
     // A paired inline tag: the opening tag, the children, the closing tag.
     let inner = state
@@ -342,7 +350,7 @@ const stepInlineState = (token: Token, state: number): number => {
 
 /**
  * Whether a token came from marked's `link` / `reflink` tokenizers (bracket
- * links and images, which run `outputLink` and so reset `inLink`), as opposed
+ * links and images, which run `outputLink` and so restore `inLink`), as opposed
  * to its `autolink` / `url` tokenizers (`<https://…>`, bare URLs), which emit
  * `link` tokens too but leave the state alone.
  *
@@ -437,33 +445,59 @@ const withoutLabels = (links: LinkMap, removed: LinkMap): LinkMap => {
 }
 
 /**
+ * `def` tokens that lost to an earlier definition of the same label. As of
+ * marked 18.4.0 every definition emits a `def` token, duplicates included
+ * (18.0 dropped them), while only the first one enters `tokens.links`. A token is added
+ * the first time it is collected, when the earlier definition is known (it
+ * is in the map being filled or in `shadowing`), so a later walk that starts
+ * after the earlier definition still skips it. Appends never remove an
+ * earlier definition from the stable prefix, and any other edit lexes new
+ * token objects.
+ */
+const shadowedDefinitions = new WeakSet<Token>()
+
+/**
  * Collects the reference definitions under `tokens` into `links` in document
  * order, keeping the first definition of a label — exactly the map marked
- * builds during a full lex (marked emits no `def` token for a duplicate
- * label, and nested definitions in blockquotes, list items and html blocks
- * keep their `def` token). Inline-only blocks are not descended into.
+ * builds during a full lex (nested definitions in blockquotes, list items
+ * and html blocks count too). A definition whose label is already in `links`
+ * or in `shadowing` is a duplicate: it is skipped and remembered in
+ * `shadowedDefinitions`. Inline-only blocks are not descended into.
  *
  * @param tokens - Tokens in document order
  * @param links - Map to fill (mutated and returned)
+ * @param shadowing - Definitions that precede `tokens` (the seed they were
+ *   lexed with); their labels are not collected
  * @returns `links`
  * @example
  * ```typescript
  * collectDefinitions(tokens, createLinkMap()) // { docs: { href: '/docs', title: undefined } }
  * ```
  */
-const collectDefinitions = (tokens: readonly Token[], links: LinkMap): LinkMap => {
+const collectDefinitions = (
+    tokens: readonly Token[],
+    links: LinkMap,
+    shadowing: LinkMap = NO_LINKS
+): LinkMap => {
     for (const token of tokens) {
         if (token.type === 'def') {
+            if (shadowedDefinitions.has(token)) continue
             const definition = token as Tokens.Def
-            if (!(definition.tag in links)) {
+            if (definition.tag in links || definition.tag in shadowing) {
+                shadowedDefinitions.add(token)
+            } else {
                 links[definition.tag] = { href: definition.href, title: definition.title }
             }
             continue
         }
         if (DEFINITION_FREE_TYPES.has(token.type)) continue
         const container = token as { items?: unknown; tokens?: unknown }
-        if (Array.isArray(container.items)) collectDefinitions(container.items as Token[], links)
-        if (Array.isArray(container.tokens)) collectDefinitions(container.tokens as Token[], links)
+        if (Array.isArray(container.items)) {
+            collectDefinitions(container.items as Token[], links, shadowing)
+        }
+        if (Array.isArray(container.tokens)) {
+            collectDefinitions(container.tokens as Token[], links, shadowing)
+        }
     }
     return links
 }
@@ -505,14 +539,19 @@ const getChangedLabels = (before: LinkMap, after: LinkMap, shadowing: LinkMap): 
  * uses can be found by substring search.
  *
  * @param text - Source text
+ * @param pedantic - Whether pedantic mode is on (every whitespace collapses)
  * @returns The normalized text
  * @example
  * ```typescript
  * normalizeReferenceText('See [Foo\n  Bar]') // 'see [foo bar]'
  * ```
  */
-const normalizeReferenceText = (text: string): string =>
-    text.toLowerCase().toUpperCase().toLowerCase().replace(WHITESPACE_RUN_RE, ' ')
+const normalizeReferenceText = (text: string, pedantic = false): string =>
+    text
+        .replace(pedantic ? WHITESPACE_RUN_RE : LABEL_WHITESPACE_RUN_RE, ' ')
+        .toLowerCase()
+        .toUpperCase()
+        .toLowerCase()
 
 /**
  * Matches a use of a normalized label in normalized text: `[label]`, which
@@ -609,8 +648,7 @@ export class IncrementalParser {
 
     /** True iff the root tokens of `prevTokens` do not add up to
      *  `prevSource.length` — marked consumed source without emitting a token
-     *  of the same length (it normalizes `\r\n` to `\n`, and a duplicate
-     *  reference definition emits no token). Tail-window offsets are computed
+     *  of the same length (it normalizes `\r\n` to `\n`). Tail-window offsets are computed
      *  from token lengths, so while this holds the tail window is not used.
      *  Recomputed on every full re-lex, so a document whose mismatch goes
      *  away regains the tail window. */
@@ -777,7 +815,7 @@ export class IncrementalParser {
      * ```typescript
      * this.hasPotentialReferenceUse('see [docs]')   // true  (shortcut)
      * this.hasPotentialReferenceUse('see [a][b]')   // true  (full ref)
-     * this.hasPotentialReferenceUse('see [x](/y)')  // false (inline link)
+     * this.hasPotentialReferenceUse('see [x](/y)')  // true  (a failed inline link is a shortcut)
      * ```
      */
     private hasPotentialReferenceUse = (source: string): boolean => {
@@ -947,19 +985,20 @@ export class IncrementalParser {
         source.indexOf('\r', this.prevSource.length) >= 0
 
     /**
-     * All reference definitions under `tokens`, from marked's `def` tokens;
-     * see `collectDefinitions`. The single entry point for definition walks,
-     * so their cost is observable.
+     * The reference definitions `tokens` contribute, from marked's `def`
+     * tokens; see `collectDefinitions`. The single entry point for definition
+     * walks, so their cost is observable.
      *
      * @param tokens - Tokens in document order
+     * @param shadowing - Definitions that precede `tokens`
      * @returns A new definition map
      * @example
      * ```typescript
      * this.collectLinks(tailTokens) // { a: { href: '/x', title: undefined } }
      * ```
      */
-    private collectLinks = (tokens: readonly Token[]): LinkMap =>
-        collectDefinitions(tokens, createLinkMap())
+    private collectLinks = (tokens: readonly Token[], shadowing: LinkMap = NO_LINKS): LinkMap =>
+        collectDefinitions(tokens, createLinkMap(), shadowing)
 
     /**
      * Lexes an appended tail seeded with the definitions that precede it, so
@@ -1019,10 +1058,9 @@ export class IncrementalParser {
         const previousTailLinks = this.collectLinks(this.prevTokens.slice(boundary.prefixCount))
         const prefixLinks = withoutLabels(this.knownLinks, previousTailLinks)
         const tailTokens = this.lexTail(tailSource, prefixLinks, boundary.reparseOffset)
-        const tailLinks = this.collectLinks(tailTokens)
+        // A tail `def` for a prefix label is a duplicate: it is not collected.
+        const tailLinks = this.collectLinks(tailTokens, prefixLinks)
         const changedLabels = getChangedLabels(previousTailLinks, tailLinks, prefixLinks)
-        // Earlier definitions win: prefix entries override tail entries (the
-        // seeded tail lex emits no `def` for a prefix label anyway).
         const links = Object.assign(createLinkMap(), tailLinks, prefixLinks)
         if (changedLabels.length === 0 || !this.prevHasPotentialReferenceUse) {
             return this.createTailWindowResult(source, boundary, tailTokens, links)
@@ -1164,9 +1202,10 @@ export class IncrementalParser {
     /**
      * Re-lexes each citing root with the complete link map; see
      * `parseDefinitionUpdate`. A root that itself holds a definition (nested
-     * in a blockquote, list item or html block) is seeded WITHOUT its own
-     * labels, so its lexer registers them and emits their `def` tokens again
-     * instead of dropping them as duplicates.
+     * in a blockquote, list item or html block) is seeded WITHOUT the labels
+     * it contributes, so its lexer registers them again; the re-lexed root's
+     * `def` tokens are then collected against that seed, which records the
+     * ones an earlier root shadows.
      *
      * @param prefixRoots - Stable prefix roots from the previous parse
      * @param candidates - Roots that use a changed label
@@ -1209,6 +1248,7 @@ export class IncrementalParser {
             if (relexed[0].type !== root.type || relexed[0].raw !== root.raw) return undefined
             // Offset integrity: the root must still consume its exact span.
             if (this.getTokenSourceLength(relexed[0]) !== candidate.source.length) return undefined
+            if (seed !== links) this.collectLinks(relexed, seed)
             roots ??= prefixRoots.slice()
             roots[candidate.index] = relexed[0]
         }
@@ -1236,7 +1276,7 @@ export class IncrementalParser {
     ): string => {
         let text = this.normalizedRootText.get(root)
         if (text === undefined) {
-            text = normalizeReferenceText(source.slice(start, end))
+            text = normalizeReferenceText(source.slice(start, end), !!this.options.pedantic)
             this.normalizedRootText.set(root, text)
         }
         return text
@@ -1310,7 +1350,7 @@ export class IncrementalParser {
      * Produces this update's tokens: the tail window when it may be used,
      * else a full re-lex. A tail-window (or targeted definition) result whose
      * roots do not add up to the source is discarded for a full re-lex: marked
-     * dropped or rewrote source in the tail (a duplicate definition, CRLF),
+     * dropped or rewrote source in the tail (CRLF),
      * and the separately lexed tail can then split blank lines differently
      * from a one-shot parse (`space "\n\n" + space "\n"` vs `space "\n\n\n"`).
      * That costs one extra lex on the rare update where it happens; the flag
@@ -1382,8 +1422,8 @@ export class IncrementalParser {
         // itself, while children and the closing tag live elsewhere. Closed
         // HTML tokens carry `sourceLength`, so only truly partial HTML forces
         // the empty boundary that falls through to a full re-parse. The same
-        // holds when the roots do not add up to the source length (CRLF, a
-        // duplicate reference definition): `sourceLength - raw.length` would
+        // holds when the roots do not add up to the source length (CRLF):
+        // `sourceLength - raw.length` would
         // land in the wrong place.
         if (tokens.length === 0 || offsetsUnsafe) {
             return { prefixCount: 0, reparseOffset: 0 }

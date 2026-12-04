@@ -1,4 +1,4 @@
-import { Tokenizer, type MarkedExtension, type MarkedOptions, type Token } from 'marked'
+import { Lexer, Tokenizer, type MarkedExtension, type MarkedOptions, type Token } from 'marked'
 import { describe, expect, it } from 'vitest'
 import { buildParserOptions } from './extension-options.js'
 import { IncrementalParser } from './incremental-parser.js'
@@ -387,9 +387,14 @@ describe('continuation construction and cached rebinding', () => {
         const source = '> - a\nlazy a\n>   a'
         const collector = new ProvenanceCollector()
         const tokens = lexAndClean(source, { gfm: true }, false, undefined, collector, 30)
-        const raw = collector.get(tokens[0])!.raw!
-        expect(raw.value).toBe('> - a\nlazy a\n\n>   a')
-        expect(sliceMapped(raw, 5, 6).runs).toEqual([
+        // marked 18.4.0 re-lexes the nested list as `old raw + '\n' + lazy
+        // lines`: that line break is its own, while the block quote raw is
+        // a plain slice of the source.
+        expect(collector.get(tokens[0])!.raw!.value).toBe(source)
+        const list = (tokens[0] as unknown as { tokens: Token[] }).tokens[0]
+        const raw = collector.get(list)!.raw!
+        expect(raw.value).toBe('- a\nlazy a')
+        expect(sliceMapped(raw, 3, 4).runs).toEqual([
             { outputStart: 0, outputEnd: 1, mode: 'synthetic', sources: [] }
         ])
         expect(leaves(tokens, collector)[0].origins[0]).toEqual([34, 35])
@@ -676,5 +681,117 @@ describe('extension tokenizers', () => {
             ['bangb', false]
         ])
         expect(opaqueSpans(tokens, collector, text)).toEqual([])
+    })
+})
+
+// Sources from marked's own spec fixtures whose handling changed between
+// marked 18.0 and 18.4. Each one made the replay disagree with marked before
+// the adapters were ported.
+describe('marked 18.4 grammar', () => {
+    const sources = [
+        // inline: decoded references, bare ampersands, delimiter runs without a closer
+        'a & b &#38; &#x1F600; &#0;',
+        '**a',
+        '__a ~~b',
+        'a *** b',
+        '[`\\]`](https://x.test/) and ![`\\[`alt](https://img.test/)',
+        // block quotes: tabs, lazy lines after nested lists and block quotes
+        '> \ta\n> \ta',
+        '>\t```\n>\t\tcode\n>\t```',
+        '> - a\nlazy a\n>   a',
+        '> > a\n> lazy a\n> > a\n> b',
+        '> hello\n[2]: hello\n',
+        // lists: lazy setext lines, indented continuations, empty items
+        '- foo\n===\n',
+        '- foo\n  bar\n =\n',
+        '- outer\n  - inner\n   ===\n',
+        '  1.  A paragraph\n    with two lines.\n',
+        '- a\n - b\n  - c\n   - d\n    - e\n',
+        '   - apple\n     - berry\n    - cherry\n',
+        '- Run this\n      after wrapping\n\n      npm install\n',
+        '* a\n*\n\n* c\n',
+        // fenced code: indentation, tabs, trailing blank lines
+        '  ```\n aaa\n\taaa\n   aaa\n  ```\n',
+        '```\n\n```\n',
+        '```\na\n\n\n```\n',
+        '~~~\n\ta\n~~~\n'
+    ]
+
+    it.each(sources)('maps every leaf exactly: %j', (source) => {
+        expect(parse(source).length).toBeGreaterThan(0)
+    })
+
+    it.each([...sources, 'Paragraph\n<pre\nclass="x">\n', 'a\nb|c\n-|-|-\n\na\n'])(
+        'does not change the parse while tracing: %j',
+        (source) => {
+            const options = { gfm: true }
+            const traced = lexAndClean(source, options, false, undefined, new ProvenanceCollector())
+            expect(traced).toEqual(lexAndClean(source, options, false))
+        }
+    )
+
+    it('leaves the Tokenizer prototype as it found it, also when the lex throws', () => {
+        const methods = Object.getOwnPropertyNames(Tokenizer.prototype).map(
+            (name) => (Tokenizer.prototype as unknown as Record<string, unknown>)[name]
+        )
+        const current = () =>
+            Object.getOwnPropertyNames(Tokenizer.prototype).map(
+                (name) => (Tokenizer.prototype as unknown as Record<string, unknown>)[name]
+            )
+        lexAndClean('> a\n\n- b', { gfm: true }, false, undefined, new ProvenanceCollector())
+        expect(current()).toEqual(methods)
+        const failing: MarkedExtension = {
+            extensions: [
+                {
+                    name: 'boom',
+                    level: 'inline',
+                    tokenizer() {
+                        throw new Error('boom')
+                    }
+                }
+            ]
+        }
+        expect(() =>
+            lexAndClean(
+                'a',
+                buildParserOptions({}, [failing]),
+                false,
+                undefined,
+                new ProvenanceCollector()
+            )
+        ).toThrow('boom')
+        expect(current()).toEqual(methods)
+    })
+
+    it('marks origins unknown instead of throwing when the replay cannot follow the grammar', () => {
+        // Stand-in for a future marked release: a rule the adapters replay is
+        // swapped for one that produces different text.
+        const lexer = new Lexer({ gfm: true })
+        const heading = Object.getOwnPropertyDescriptor(Tokenizer.prototype, 'heading')!
+        const original = heading.value as (_src: string) => { text: string } | undefined
+        Tokenizer.prototype.heading = function (src) {
+            const token = original.call(this, src)
+            if (token) token.text = token.text.toUpperCase()
+            return token as ReturnType<Tokenizer['heading']>
+        }
+        try {
+            const collector = new ProvenanceCollector()
+            const tokens = lexAndClean(
+                '# title\n\nbody',
+                { gfm: true },
+                false,
+                undefined,
+                collector
+            )
+            expect(tokens.map((token) => token.type)).toEqual(['heading', 'space', 'paragraph'])
+            expect(tokens.map((token) => collector.get(token)?.exact)).toEqual([
+                false,
+                false,
+                false
+            ])
+        } finally {
+            Object.defineProperty(Tokenizer.prototype, 'heading', heading)
+        }
+        expect(lexer.lex('# title')[0].type).toBe('heading')
     })
 })

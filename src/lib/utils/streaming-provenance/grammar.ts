@@ -14,22 +14,62 @@ interface GrammarEvent {
     rule: string
     token?: Token
     text?: string
+    /** `blockquote` and `fences`: lexed at the top level, outside any block quote. */
+    expandColumns?: boolean
 }
 const empty = () => mappedSource('')
+/**
+ * Pseudo-rule for text the inline lexer emits itself, not a Tokenizer method
+ * name. As of marked 18.4.0 the lexer consumes a run of `*`, `_` or `~` that
+ * has no possible closer as literal text without calling a tokenizer.
+ */
+export const LEXER_TEXT = '\0lexerText'
 const newline = (view: MappedView, at: number) => sliceMapped(view, at, at + 1)
-const unescapeLabel = (view: MappedView, rules: RuleSet) =>
-    replaceMapped(view, rules.other.outputLinkReplace, (_match, input) => sliceMapped(input, 1))
+/**
+ * Replays marked's `unescapeLinkLabel` (18.4.0): drops the
+ * backslash of `\[` and `\]`, except inside a code span, whose content is
+ * literal.
+ */
+const unescapeLabel = (view: MappedView, rules: RuleSet) => {
+    const value = view.value
+    const pieces: MappedView[] = []
+    let start = 0
+    for (let i = 0; i < value.length; i++) {
+        if (value[i] === '`') {
+            const code = rules.inline.code.exec(value.slice(i))
+            if (code) {
+                i += code[0].length - 1
+                continue
+            }
+        }
+        if (value[i] === '\\' && (value[i + 1] === '[' || value[i + 1] === ']')) {
+            pieces.push(sliceMapped(view, start, i))
+            start = ++i
+        }
+    }
+    pieces.push(sliceMapped(view, start))
+    return concatMapped(...pieces)
+}
+/**
+ * Replays marked's `decodeNumericCharacterReferences` (18.4.0):
+ * text without a numeric reference is left alone; otherwise every numeric
+ * reference is decoded and every `&` that is not part of a reference becomes
+ * `&amp;`, so a decoded character cannot join its neighbours into a new one.
+ */
 const decodeNumeric = (view: MappedView, rules: RuleSet) =>
-    replaceMapped(view, rules.other.numericCharacterReference, (match, input) => {
-        const code = Number.parseInt(match[1] ?? match[2], match[1] === undefined ? 16 : 10)
-        return replacementMapped(
-            code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)
-                ? '�'
-                : String.fromCodePoint(code),
-            input
-        )
-    })
-const expandTabs = (view: MappedView, indent = 0): MappedView => {
+    rules.other.numericCharacterReference.test(view.value)
+        ? replaceMapped(view, rules.other.numericCharacterReferenceOrAmpersand, (match, input) => {
+              if (match[1] === undefined && match[2] === undefined)
+                  return replacementMapped('&amp;', input)
+              const code = Number.parseInt(match[1] ?? match[2], match[1] === undefined ? 16 : 10)
+              const invalid = code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)
+              return replacementMapped(
+                  invalid ? '�' : code === 38 ? '&amp;' : String.fromCodePoint(code),
+                  input
+              )
+          })
+        : view
+export const expandTabs = (view: MappedView, indent = 0): MappedView => {
     let col = indent
     const pieces: MappedView[] = []
     // Marked's tab columns count codepoints, while mapping offsets are UTF-16.
@@ -43,6 +83,59 @@ const expandTabs = (view: MappedView, indent = 0): MappedView => {
     }
     return concatMapped(...pieces)
 }
+/** Four spaces marked inserts itself; they have no source. */
+const padding = () => replacementMapped('    ', empty())
+/**
+ * A list item line that is not indented enough to be dedented, as marked
+ * appends it to the item contents (18.4.0): usually unchanged, but indented
+ * four spaces when dropping the item indent would turn it into a setext
+ * underline or into another list item.
+ *
+ * @param next - The source line
+ * @param expanded - `next` with its leading tabs expanded
+ * @param previous - The preceding line as marked's `line` holds it
+ * @param lazy - Whether the preceding line was itself a lazy continuation
+ * @param rules - The tokenizer's rules
+ * @param pedantic - Whether pedantic mode is on
+ * @returns The mapped continuation
+ */
+const lazyContinuation = (
+    next: MappedView,
+    expanded: MappedView,
+    previous: string,
+    lazy: boolean,
+    rules: RuleSet,
+    pedantic: boolean
+): MappedView => {
+    if (pedantic) return next
+    if (
+        /^ {0,3}(?:=+|-+) *$/.test(next.value) &&
+        rules.block.lheading.test(`${previous}\n${next.value}`)
+    )
+        return concatMapped(
+            padding(),
+            replaceMapped(expanded, /^ {0,3}/, () => empty())
+        )
+    const nested =
+        !lazy && expanded.value.startsWith('    ') ? rules.block.list.exec(previous) : null
+    if (nested?.[2]) {
+        const markerWidth = nested[1].length
+        const content = nested[2].replace(
+            rules.other.leadingSpaceTab,
+            (whitespace) => expandTabs(mappedSource(whitespace), markerWidth).value
+        )
+        const pad = content.search(rules.other.nonSpaceChar)
+        if (
+            pad > 0 &&
+            pad <= 4 &&
+            !rules.other.nestedBlockMarker.test(content.slice(pad)) &&
+            expanded.value.search(rules.other.nonSpaceChar) >= markerWidth + pad &&
+            rules.other.listInterruptsParagraph.test(expanded.value.slice(markerWidth + pad))
+        )
+            return concatMapped(padding(), expanded)
+    }
+    return next
+}
 export const linesMapped = (view: MappedView): MappedView[] => {
     let at = 0
     return view.value.split('\n').map((line) => {
@@ -51,6 +144,9 @@ export const linesMapped = (view: MappedView): MappedView[] => {
         return result
     })
 }
+/** An item begins with at most one blank line: after a second one marked reads no further lines. */
+const endsAfterBlankStart = (first: string, lines: MappedView[], rules: RuleSet) =>
+    !first.trim() && lines.length > 1 && rules.other.blankLine.test(lines[1].value)
 /** Replay list contents from the authoritative item raw spans. Items are sequential, never searched. */
 export const listViews = (
     raw: MappedView,
@@ -93,7 +189,11 @@ export const listViews = (
         }
         const lines = linesMapped(itemRaw)
         if (itemRaw.value.endsWith('\n')) lines.pop()
+        if (endsAfterBlankStart(line.value, lines, rules)) lines.length = 1
         let lineOffset = lines[0].value.length
+        // marked's `line`: the previous line as later checks see it.
+        let previous = pedantic || !line.value.trim() ? line.value : contents.value
+        let lazy = false
         for (let i = 1; i < lines.length; i++) {
             let next = lines[i]
             if (pedantic)
@@ -103,17 +203,16 @@ export const listViews = (
             const expanded = pedantic
                 ? next
                 : replaceMapped(next, rules.other.leadingSpaceTab, (_match, input) =>
-                      replaceMapped(input, rules.other.tabCharGlobal, (_m, tab) =>
-                          replacementMapped('    ', tab)
-                      )
+                      expandTabs(input)
                   )
             const dedented =
                 expanded.value.search(rules.other.nonSpaceChar) >= indent || !next.value.trim()
-            contents = concatMapped(
-                contents,
-                newline(itemRaw, lineOffset),
-                dedented ? sliceMapped(expanded, indent) : next
-            )
+            const continuation = dedented
+                ? sliceMapped(expanded, indent)
+                : lazyContinuation(next, expanded, previous, lazy, rules, pedantic)
+            contents = concatMapped(contents, newline(itemRaw, lineOffset), continuation)
+            lazy = !dedented
+            previous = expanded.value.slice(indent)
             lineOffset += lines[i].value.length + 1
         }
         if (index === token.items.length - 1) contents = trimMapped(contents, true)
@@ -171,6 +270,19 @@ export const createTextAdapters = (rules: RuleSet, pedantic: boolean) => {
         if (event.rule === 'inlineText' && !(token as Tokens.Text).escaped)
             text = decodeNumeric(raw, rules)
         return text
+    }
+    /**
+     * Replays marked's block `text` tokenizer (18.4.0): indented
+     * lines after the first continue the text, with their code indentation
+     * removed.
+     */
+    const adaptBlockText = (event: GrammarEvent, raw: MappedView): MappedView | undefined => {
+        const first = rules.block.text.exec(raw.value)?.[0].length ?? raw.value.length
+        if (first === raw.value.length) return adaptParagraph(event, raw)
+        return concatMapped(
+            sliceMapped(raw, 0, first),
+            replaceMapped(sliceMapped(raw, first), rules.other.codeRemoveIndent, () => empty())
+        )
     }
     const adaptEmStrong = (event: GrammarEvent, raw: MappedView): MappedView | undefined => {
         const token = event.token!
@@ -243,18 +355,52 @@ export const createTextAdapters = (rules: RuleSet, pedantic: boolean) => {
         const text = replaceMapped(raw, rules.other.codeRemoveIndent, () => empty())
         return text
     }
-    const adaptFences = (_event: GrammarEvent, raw: MappedView): MappedView | undefined => {
-        let text: MappedView | undefined
-
+    /**
+     * Replays marked's `fences` tokenizer and its `indentCodeCompensation`
+     * (18.4.0): up to the fence's own indentation is removed from each line,
+     * a tab inside that indentation runs to column four when the tab column
+     * is known, and the line break the pattern leaves outside the capture is
+     * kept when the content ends in a blank line.
+     */
+    const adaptFences = (event: GrammarEvent, raw: MappedView): MappedView | undefined => {
         const cap = new RegExp(rules.block.fences.source, rules.block.fences.flags + 'd').exec(
             raw.value
         )!
         const range = cap.indices![3]
-        text = range ? sliceMapped(raw, range[0], range[1]) : empty()
-        const indent = rules.other.indentCodeCompensation.exec(raw.value)?.[1].length ?? 0
-        text = replaceMapped(text, /^ +/gm, (_match, input) =>
-            sliceMapped(input, Math.min(input.value.length, indent))
-        )
+        let text = range ? sliceMapped(raw, range[0], range[1]) : empty()
+        const fenceIndent = rules.other.indentCodeCompensation.exec(raw.value)?.[1].length
+        if (fenceIndent !== undefined && range) {
+            const lines = linesMapped(text)
+            let at = 0
+            const pieces: MappedView[] = []
+            lines.forEach((line, index) => {
+                if (index) pieces.push(newline(text, at - 1))
+                at += line.value.length + 1
+                const indent = rules.other.beginningSpace.exec(line.value)?.[0]
+                if (indent === undefined) return pieces.push(line)
+                const tab = indent.indexOf('\t')
+                if (tab !== -1 && tab < fenceIndent) {
+                    if (event.expandColumns)
+                        return pieces.push(
+                            replacementMapped(
+                                ' '.repeat(4 - fenceIndent),
+                                sliceMapped(line, 0, tab + 1)
+                            ),
+                            sliceMapped(line, tab + 1)
+                        )
+                    if (raw.value[fenceIndent] === '~') return pieces.push(line)
+                }
+                return pieces.push(sliceMapped(line, Math.min(indent.length, fenceIndent)))
+            })
+            text = concatMapped(...pieces)
+        }
+        if (range && (text.value === '' || text.value.endsWith('\n'))) {
+            const after = sliceMapped(raw, range[1], range[1] + 1)
+            text = concatMapped(
+                text,
+                after.value === '\n' ? after : replacementMapped('\n', empty())
+            )
+        }
         return text
     }
     const textAdapters: Record<
@@ -262,7 +408,7 @@ export const createTextAdapters = (rules: RuleSet, pedantic: boolean) => {
         (_event: GrammarEvent, _raw: MappedView) => MappedView | undefined
     > = {
         paragraph: adaptParagraph,
-        text: adaptParagraph,
+        text: adaptBlockText,
         inlineText: adaptParagraph,
         reflink: adaptParagraph,
         emStrong: adaptEmStrong,
@@ -273,6 +419,7 @@ export const createTextAdapters = (rules: RuleSet, pedantic: boolean) => {
         escape: adaptEscape,
         autolink: adaptAutolink,
         url: adaptUrl,
+        [LEXER_TEXT]: adaptUrl,
         heading: adaptHeading,
         lheading: adaptLheading,
         codespan: adaptCodespan,
