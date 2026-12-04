@@ -1,4 +1,4 @@
-import type { SvelteMarkdownOptions } from '$lib/types.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Token } from './markdown-parser.js'
 import { TokenCache, hashString } from './token-cache.js'

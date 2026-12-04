@@ -20,7 +20,7 @@
  * https://github.com/humanspeak/svelte-markdown/issues/291
  */
 
-import type { SvelteMarkdownOptions } from '$lib/types.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
 import { describe, expect, it } from 'vitest'
 import { IncrementalParser } from './incremental-parser.js'
 import type { Token } from './markdown-parser.js'

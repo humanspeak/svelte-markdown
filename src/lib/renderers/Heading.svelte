@@ -15,7 +15,7 @@ heading text via `github-slugger`, optionally prefixed by `options.headerPrefix`
 -->
 <script lang="ts">
     import type { Snippet } from 'svelte'
-    import type { SvelteMarkdownOptions } from '$lib/types.js'
+    import type { SvelteMarkdownOptions } from '#lib/types.js'
 
     interface Props {
         depth: number

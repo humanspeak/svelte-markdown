@@ -57,6 +57,10 @@
         "**/*.css"
     ],
     "type": "module",
+    "imports": {
+        "#lib": "./src/lib/index.js",
+        "#lib/*": "./src/lib/*"
+    },
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -143,7 +147,7 @@
         "@humanspeak/memory-cache": "^1.2.0",
         "github-slugger": "^2.0.0",
         "htmlparser2": "^12.0.0",
-        "marked": "^18.1.0"
+        "marked": "^18.0.14"
     },
     "devDependencies": {
         "@eslint/compat": "^2.1.1",
@@ -151,9 +155,10 @@
         "@humanspeak/svelte-motion": "^2.14.1",
         "@playwright/cli": "^0.1.25",
         "@playwright/test": "^1.65.2",
-        "@sveltejs/adapter-auto": "^7.0.1",
-        "@sveltejs/kit": "^2.70.4",
-        "@sveltejs/package": "^2.5.8",
+        "@sveltejs/adapter-auto": "^9.0.0",
+        "@sveltejs/kit": "^3.4.1",
+        "@sveltejs/load-config": "^0.2.3",
+        "@sveltejs/package": "^3.0.3",
         "@sveltejs/vite-plugin-svelte": "^7.3.2",
         "@tanstack/highlight": "1.2.12",
         "@testing-library/jest-dom": "^8.0.0",

@@ -16,8 +16,8 @@
  * @module @humanspeak/svelte-markdown
  */
 
-import { type HtmlRenderers } from '$lib/renderers/html/index.js'
-import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+import { type HtmlRenderers } from '#lib/renderers/html/index.js'
+import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
 import type {
     BlockquoteSnippetProps,
     BrSnippetProps,
@@ -48,29 +48,29 @@ import type {
     TableRowSnippetProps,
     TableSnippetProps,
     TextSnippetProps
-} from '$lib/types.js'
+} from '#lib/types.js'
 import {
     defaultRenderers,
     type RendererComponent,
     type Renderers,
     type Token,
     type TokensList
-} from '$lib/utils/markdown-parser.js'
+} from '#lib/utils/markdown-parser.js'
 import type {
     AllowUrlPrefixesOptions,
     SanitizeAttributesFn,
     SanitizeContext,
     SanitizeUrlFn
-} from '$lib/utils/sanitize.js'
+} from '#lib/utils/sanitize.js'
 
 /** The primary markdown rendering component. */
 export default SvelteMarkdown
 
 /** Default HTML tag-to-component map and the unsupported-tag placeholder. */
-export { default as Html, UnsupportedHTML } from '$lib/renderers/html/index.js'
+export { default as Html, UnsupportedHTML } from '#lib/renderers/html/index.js'
 
 /** Placeholder component rendered for blocked markdown token types. */
-export { Unsupported } from '$lib/renderers/index.js'
+export { Unsupported } from '#lib/renderers/index.js'
 
 /**
  * Filter utilities for restricting which HTML tags are rendered.
@@ -83,7 +83,7 @@ export {
     allowHtmlOnly,
     buildUnsupportedHTML,
     excludeHtmlOnly
-} from '$lib/utils/unsupportedHtmlRenderers.js'
+} from '#lib/utils/unsupportedHtmlRenderers.js'
 
 /**
  * Filter utilities for restricting which markdown renderers are active.
@@ -96,7 +96,7 @@ export {
     allowRenderersOnly,
     buildUnsupportedRenderers,
     excludeRenderersOnly
-} from '$lib/utils/unsupportedRenderers.js'
+} from '#lib/utils/unsupportedRenderers.js'
 
 /** Built-in renderer map used when no custom `renderers` prop is provided. */
 export { defaultRenderers }
@@ -110,7 +110,7 @@ export { defaultRenderers }
 export {
     htmlRendererKeysInternal as htmlRendererKeys,
     rendererKeysInternal as rendererKeys
-} from '$lib/utils/rendererKeys.js'
+} from '#lib/utils/rendererKeys.js'
 
 /**
  * Cache utilities for parsed markdown tokens.
@@ -119,8 +119,8 @@ export {
  * - `TokenCache`  — LRU cache specialized for parsed token arrays
  * - `tokenCache`  — shared singleton `TokenCache` instance
  */
-export { MemoryCache } from '$lib/utils/cache.js'
-export { IncrementalParser, type IncrementalUpdateResult } from '$lib/utils/incremental-parser.js'
+export { MemoryCache } from '#lib/utils/cache.js'
+export { IncrementalParser, type IncrementalUpdateResult } from '#lib/utils/incremental-parser.js'
 
 /**
  * URL sanitization utilities for XSS prevention.
@@ -139,8 +139,8 @@ export {
     sanitizeSrcset,
     unsanitizedAttributes,
     unsanitizedUrl
-} from '$lib/utils/sanitize.js'
-export { TokenCache, tokenCache } from '$lib/utils/token-cache.js'
+} from '#lib/utils/sanitize.js'
+export { TokenCache, tokenCache } from '#lib/utils/token-cache.js'
 
 /** Re-exported `MarkedExtension` type for the `extensions` prop. */
 export type { MarkedExtension } from 'marked'

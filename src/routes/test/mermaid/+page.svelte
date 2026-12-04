@@ -1,7 +1,7 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import { markedMermaid, MermaidRenderer } from '$lib/extensions/mermaid/index.js'
-    import type { RendererComponent, Renderers } from '$lib/utils/markdown-parser.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import { markedMermaid, MermaidRenderer } from '#lib/extensions/mermaid/index.js'
+    import type { RendererComponent, Renderers } from '#lib/utils/markdown-parser.js'
 
     let htmlBody = $state(`# Mermaid Diagrams
 

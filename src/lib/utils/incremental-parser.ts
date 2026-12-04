@@ -9,21 +9,21 @@
  * @module incremental-parser
  */
 
-import type { SvelteMarkdownOptions } from '$lib/types.js'
-import type { Token, Tokens, TokensList } from '$lib/utils/markdown-parser.js'
-import { lexAndClean } from '$lib/utils/parse-and-cache.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
+import type { Token, Tokens, TokensList } from '#lib/utils/markdown-parser.js'
+import { lexAndClean } from '#lib/utils/parse-and-cache.js'
 import {
     countStreamStat,
     isSameStableNode,
     STREAM_STATS_ENABLED
-} from '$lib/utils/streaming-token-reuse.js'
-import { isTailWindowSafe } from '$lib/utils/tail-window.js'
+} from '#lib/utils/streaming-token-reuse.js'
+import { isTailWindowSafe } from '#lib/utils/tail-window.js'
 import {
     isFromUnterminatedHtmlBlock,
     isHtmlOpenTag,
     isUnterminatedHtmlBlock
-} from '$lib/utils/token-cleanup.js'
-import { isVoidElement } from '$lib/utils/void-elements.js'
+} from '#lib/utils/token-cleanup.js'
+import { isVoidElement } from '#lib/utils/void-elements.js'
 import type { ProvenanceCollector } from './streaming-provenance.js'
 
 /**

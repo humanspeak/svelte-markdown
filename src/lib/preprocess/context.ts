@@ -1,4 +1,4 @@
-import type { SvelteMarkdownProps } from '$lib/types.js'
+import type { SvelteMarkdownProps } from '#lib/types.js'
 import { getContext, setContext } from 'svelte'
 
 /** Context key used to hand markdown rendering config down to preprocessed `.md` pages. */

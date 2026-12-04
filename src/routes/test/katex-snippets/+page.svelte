@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { markedKatex } from '$lib/extensions/katex/index.js'
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import { markedKatex } from '#lib/extensions/katex/index.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import katex from 'katex'
 
     let htmlBody = $state(`# KaTeX via Svelte 5 snippets

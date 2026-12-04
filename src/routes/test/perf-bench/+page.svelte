@@ -1,30 +1,30 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import {
         AlertRenderer,
         KatexRenderer,
         markedAlert,
         markedKatex
-    } from '$lib/extensions/index.js'
+    } from '#lib/extensions/index.js'
     import type {
         HtmlSnippetProps,
         ParagraphSnippetProps,
         SvelteMarkdownOptions,
         StreamingChunk,
         TextSnippetProps
-    } from '$lib/types.js'
-    import { buildParserOptions } from '$lib/utils/extension-options.js'
-    import { IncrementalParser } from '$lib/utils/incremental-parser.js'
+    } from '#lib/types.js'
+    import { buildParserOptions } from '#lib/utils/extension-options.js'
+    import { IncrementalParser } from '#lib/utils/incremental-parser.js'
     import {
         Lexer,
         type RendererComponent,
         type Renderers,
         Slugger,
         type Token
-    } from '$lib/utils/markdown-parser.js'
-    import { parseAndCacheTokens } from '$lib/utils/parse-and-cache.js'
-    import { hashString, tokenCache } from '$lib/utils/token-cache.js'
-    import { shrinkHtmlTokens } from '$lib/utils/token-cleanup.js'
+    } from '#lib/utils/markdown-parser.js'
+    import { parseAndCacheTokens } from '#lib/utils/parse-and-cache.js'
+    import { hashString, tokenCache } from '#lib/utils/token-cache.js'
+    import { shrinkHtmlTokens } from '#lib/utils/token-cleanup.js'
     import type { MarkedExtension } from 'marked'
     import { onMount, tick } from 'svelte'
     // KaTeX stylesheet so the streamed block/inline math in the

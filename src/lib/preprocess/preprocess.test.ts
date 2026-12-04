@@ -36,8 +36,8 @@ describe('markdown preprocessor', () => {
     })
 
     it('wraps output in a layout component when one is configured', () => {
-        const result = run('# Hello', '/routes/+page.md', { layout: '$lib/Layout.svelte' })
-        expect(result?.code).toContain('import Layout__ from "$lib/Layout.svelte"')
+        const result = run('# Hello', '/routes/+page.md', { layout: '#lib/Layout.svelte' })
+        expect(result?.code).toContain('import Layout__ from "#lib/Layout.svelte"')
         expect(result?.code).toContain('<Layout__ {...metadata}>')
         expect(result?.code).toContain('</Layout__>')
     })

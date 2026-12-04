@@ -1,4 +1,4 @@
-import type { SvelteMarkdownOptions } from '$lib/types.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
 import { describe, expect, it } from 'vitest'
 import { IncrementalParser } from './incremental-parser.js'
 import { lexAndClean } from './parse-and-cache.js'

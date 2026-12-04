@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { HtmlSnippetProps } from '$lib/index.js'
+    import type { HtmlSnippetProps } from '#lib/index.js'
 
     let { attributes }: HtmlSnippetProps = $props()
 </script>

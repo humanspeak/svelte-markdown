@@ -3,7 +3,7 @@
         getFootnoteDefinitionId,
         getFootnoteFragment,
         getFootnoteReferenceId
-    } from '$lib/utils/footnote-render-metadata.js'
+    } from '#lib/utils/footnote-render-metadata.js'
 
     interface Props {
         id: string

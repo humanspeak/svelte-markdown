@@ -53,30 +53,30 @@
     import { ProvenanceCollector } from './utils/streaming-provenance.js'
     import { StreamingTextLedger } from './utils/streaming-text.js'
     import { STREAMING_TEXT_CONTEXT } from './utils/streaming-text-context.js'
-    import Parser from '$lib/Parser.svelte'
+    import Parser from '#lib/Parser.svelte'
     import {
         type StreamingChunk,
         type StreamingOffsetChunk,
         type SvelteMarkdownProps
-    } from '$lib/types.js'
+    } from '#lib/types.js'
     import {
         buildCombinedRenderers,
         getAllRendererKeys,
         getHtmlSnippetOverrides,
         getPassThroughProps,
         getSnippetOverrides
-    } from '$lib/utils/component-props.js'
+    } from '#lib/utils/component-props.js'
     import {
         buildParserOptions,
         getExtensionTokenNames,
         hasAsyncExtension as getHasAsyncExtension
-    } from '$lib/utils/extension-options.js'
-    import { IncrementalParser } from '$lib/utils/incremental-parser.js'
-    import { prepareFootnoteRenderMetadata } from '$lib/utils/footnote-render-metadata.js'
-    import { Slugger, type Token, type TokensList } from '$lib/utils/markdown-parser.js'
-    import { parseAndCacheTokens, parseAndCacheTokensAsync } from '$lib/utils/parse-and-cache.js'
-    import { createRenderMetadata, RENDER_METADATA_CONTEXT } from '$lib/utils/render-metadata.js'
-    import { defaultSanitizeAttributes, defaultSanitizeUrl } from '$lib/utils/sanitize.js'
+    } from '#lib/utils/extension-options.js'
+    import { IncrementalParser } from '#lib/utils/incremental-parser.js'
+    import { prepareFootnoteRenderMetadata } from '#lib/utils/footnote-render-metadata.js'
+    import { Slugger, type Token, type TokensList } from '#lib/utils/markdown-parser.js'
+    import { parseAndCacheTokens, parseAndCacheTokensAsync } from '#lib/utils/parse-and-cache.js'
+    import { createRenderMetadata, RENDER_METADATA_CONTEXT } from '#lib/utils/render-metadata.js'
+    import { defaultSanitizeAttributes, defaultSanitizeUrl } from '#lib/utils/sanitize.js'
     import {
         applyStreamingOffsetChunk,
         appendStreamingChunk,
@@ -86,12 +86,12 @@
         STREAM_BATCH_FALLBACK_MS,
         STREAM_MAX_OFFSET_GAP,
         type StreamingInputMode
-    } from '$lib/utils/streaming-chunks.js'
-    import { profileStreamFlush } from '$lib/utils/stream-flush-profile.js'
+    } from '#lib/utils/streaming-chunks.js'
+    import { profileStreamFlush } from '#lib/utils/stream-flush-profile.js'
     import {
         reuseStableTokenArrayInPlace,
         reuseStableTokenTree
-    } from '$lib/utils/streaming-token-reuse.js'
+    } from '#lib/utils/streaming-token-reuse.js'
 
     type StreamFlushHandle =
         { kind: 'raf'; id: number } | { kind: 'timeout'; id: ReturnType<typeof setTimeout> } | null

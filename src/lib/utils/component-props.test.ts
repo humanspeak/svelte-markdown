@@ -1,5 +1,5 @@
-import { defaultRenderers } from '$lib/utils/markdown-parser.js'
-import { rendererKeysInternal } from '$lib/utils/rendererKeys.js'
+import { defaultRenderers } from '#lib/utils/markdown-parser.js'
+import { rendererKeysInternal } from '#lib/utils/rendererKeys.js'
 import { describe, expect, it } from 'vitest'
 import {
     buildCombinedRenderers,

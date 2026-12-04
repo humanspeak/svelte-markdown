@@ -1,12 +1,12 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import type { Token, TokensList } from '$lib/utils/markdown-parser.js'
-    import { buildParserOptions } from '$lib/utils/extension-options.js'
-    import { parseAndCacheTokens } from '$lib/utils/parse-and-cache.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import type { Token, TokensList } from '#lib/utils/markdown-parser.js'
+    import { buildParserOptions } from '#lib/utils/extension-options.js'
+    import { parseAndCacheTokens } from '#lib/utils/parse-and-cache.js'
     import {
         STREAM_FLUSH_MEASURE,
         STREAM_FLUSH_PROFILE_FLAG
-    } from '$lib/utils/stream-flush-profile.js'
+    } from '#lib/utils/stream-flush-profile.js'
     import { Streamdown } from 'svelte-streamdown'
     import { tick } from 'svelte'
 

@@ -6,7 +6,7 @@ Machine: Intel Core i9-10910 @ 3.60GHz, macOS 26.7.3, headless production Chromi
 
 The machine was not idle. The 1-minute load average was 8.5 at the start of suite 1 (the production build had just finished) and 6.4 at the start of suite 2. Paired, alternating-order runs expose both renderers to the same load, so the ratios are the claim; treat the absolute milliseconds with more caution than in the 10-28 capture.
 
-Our side also changed since 10-28: Svelte Markdown 2.3.0 with Svelte 5.59.2 and Marked 18.1.0 (was Svelte 5.57.1 and Marked 18.0.14). A shift in our totals can come from those as well as from machine load.
+Our side also changed since 10-28: Svelte Markdown 2.3.0 with Svelte 5.59.2 and Marked 18.1.0 (was Svelte 5.57.1 and Marked 18.0.14). A shift in our totals can come from those as well as from machine load. The Marked bump was reverted to 18.0.14 after this capture and held for a later release, so these numbers were not re-measured on the shipped Marked version.
 
 Runs:
 

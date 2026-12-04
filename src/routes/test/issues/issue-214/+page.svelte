@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Markdown from '$lib/test/issues/issue-214/Markdown.svelte'
+    import Markdown from '#lib/test/issues/issue-214/Markdown.svelte'
 </script>
 
 <main>

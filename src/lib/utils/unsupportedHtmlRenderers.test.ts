@@ -1,5 +1,5 @@
-import Html, { UnsupportedHTML } from '$lib/renderers/html/index.js'
-import { htmlRendererKeysInternal } from '$lib/utils/rendererKeys.js'
+import Html, { UnsupportedHTML } from '#lib/renderers/html/index.js'
+import { htmlRendererKeysInternal } from '#lib/utils/rendererKeys.js'
 import { describe, expect, it } from 'vitest'
 import { allowHtmlOnly, buildUnsupportedHTML, excludeHtmlOnly } from './unsupportedHtmlRenderers.js'
 

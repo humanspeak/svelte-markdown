@@ -1,6 +1,6 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import RawText from '$lib/test/deep-variables/RawText.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import RawText from '#lib/test/deep-variables/RawText.svelte'
 
     let source = '#&nbsp;Hello You are amazing!!! :D '
     const renderers = {

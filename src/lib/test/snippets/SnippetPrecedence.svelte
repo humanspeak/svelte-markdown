@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import ComponentParagraph from './ComponentParagraph.svelte'
 
     const { source }: { source: string } = $props()

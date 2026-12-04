@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { HtmlSnippetProps } from '$lib/types.js'
+    import type { HtmlSnippetProps } from '#lib/types.js'
 
     const { attributes = {}, children }: HtmlSnippetProps = $props()
 </script>

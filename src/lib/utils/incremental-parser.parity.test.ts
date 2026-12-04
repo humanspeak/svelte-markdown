@@ -22,8 +22,8 @@
  * Run with `PARITY_STRICT=1` to see the real failure of every red test.
  */
 
-import type { SvelteMarkdownOptions } from '$lib/types.js'
-import type { Token } from '$lib/utils/markdown-parser.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
+import type { Token } from '#lib/utils/markdown-parser.js'
 import { describe, expect, it } from 'vitest'
 import { IncrementalParser } from './incremental-parser.js'
 import { lexAndClean } from './parse-and-cache.js'

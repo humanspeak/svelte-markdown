@@ -14,9 +14,9 @@
  * @module token-cache
  */
 
-import type { SvelteMarkdownOptions } from '$lib/types.js'
-import { MemoryCache } from '$lib/utils/cache.js'
-import type { Token, TokensList } from '$lib/utils/markdown-parser.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
+import { MemoryCache } from '#lib/utils/cache.js'
+import type { Token, TokensList } from '#lib/utils/markdown-parser.js'
 
 /**
  * Internal cache entry shape.

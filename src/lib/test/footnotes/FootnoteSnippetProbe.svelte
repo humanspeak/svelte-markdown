@@ -1,6 +1,6 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import { markedFootnote } from '$lib/extensions/footnote/markedFootnote.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import { markedFootnote } from '#lib/extensions/footnote/markedFootnote.js'
 
     interface FootnoteRefProps {
         id: string
@@ -29,8 +29,10 @@
             data-testid="footnote-ref-probe"
             data-id={props.id}
             data-reference-id={props.referenceId}
-            data-prop-keys={Object.keys(props).sort().join(',')}>{props.id}</span
+            data-prop-keys={Object.keys(props).sort().join(',')}
         >
+            {props.id}
+        </span>
     {/snippet}
 
     {#snippet footnoteSection(props: FootnoteSectionProps)}

@@ -1,10 +1,10 @@
 import {
     htmlRendererKeys as publicHtmlKeys,
     rendererKeys as publicRendererKeys
-} from '$lib/index.js'
-import Html from '$lib/renderers/html/index.js'
-import { defaultRenderers } from '$lib/utils/markdown-parser.js'
-import { htmlRendererKeysInternal, rendererKeysInternal } from '$lib/utils/rendererKeys.js'
+} from '#lib/index.js'
+import Html from '#lib/renderers/html/index.js'
+import { defaultRenderers } from '#lib/utils/markdown-parser.js'
+import { htmlRendererKeysInternal, rendererKeysInternal } from '#lib/utils/rendererKeys.js'
 import { describe, expect, it } from 'vitest'
 
 describe('rendererKeys internals', () => {

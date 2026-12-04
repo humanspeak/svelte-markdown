@@ -1,4 +1,4 @@
-import type { StreamingChunk, StreamingOffsetChunk } from '$lib/types.js'
+import type { StreamingChunk, StreamingOffsetChunk } from '#lib/types.js'
 
 export const STREAM_BATCH_FALLBACK_MS = 16
 export const STREAM_BATCH_MAX_CHARS = 256

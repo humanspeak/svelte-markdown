@@ -12,8 +12,8 @@ ordering; driving the prop from a real parent does not. The stream starts as
 `msg-1`; call `switchStreamAndWrite()` to move it.
 -->
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import type { StreamingChunk } from '$lib/types.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import type { StreamingChunk } from '#lib/types.js'
 
     let streamId = $state('msg-1')
     let markdown = $state<

@@ -3,7 +3,7 @@
         getFootnoteDefinitionId,
         getFootnoteFragment,
         getFootnoteReferenceId
-    } from '$lib/utils/footnote-render-metadata.js'
+    } from '#lib/utils/footnote-render-metadata.js'
 
     interface Footnote {
         id: string
@@ -44,8 +44,10 @@
                                 role="doc-backlink"
                                 aria-label={resolvedBackrefs.length > 1
                                     ? `Back to reference ${index + 1} for footnote ${id}`
-                                    : `Back to reference for footnote ${id}`}>&#8617;</a
+                                    : `Back to reference for footnote ${id}`}
                             >
+                                &#8617;
+                            </a>
                         {/each}
                     </p>
                 </li>

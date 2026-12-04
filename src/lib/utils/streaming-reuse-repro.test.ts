@@ -1,6 +1,6 @@
-import { IncrementalParser } from '$lib/utils/incremental-parser.js'
-import type { Token } from '$lib/utils/markdown-parser.js'
-import { reuseStableTokenArray } from '$lib/utils/streaming-token-reuse.js'
+import { IncrementalParser } from '#lib/utils/incremental-parser.js'
+import type { Token } from '#lib/utils/markdown-parser.js'
+import { reuseStableTokenArray } from '#lib/utils/streaming-token-reuse.js'
 import { describe, expect, it } from 'vitest'
 
 type StreamingTestNode = Record<string, unknown> & {

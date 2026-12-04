@@ -1,4 +1,4 @@
-import type { Token } from '$lib/utils/markdown-parser.js'
+import type { Token } from '#lib/utils/markdown-parser.js'
 import { Lexer } from 'marked'
 import { describe, expect, it } from 'vitest'
 import {

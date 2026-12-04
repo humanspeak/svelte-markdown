@@ -1,6 +1,6 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import type { StreamingChunk, StreamingOffsetChunk } from '$lib/types.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import type { StreamingChunk, StreamingOffsetChunk } from '#lib/types.js'
     import type { MarkedExtension } from 'marked'
     import { tick } from 'svelte'
 
@@ -493,44 +493,44 @@ Offset chunks let the component reconcile display state while callers stay dumb.
 
             <div class="chunk-selector">
                 <span>Chunk mode:</span>
-                <label
-                    ><input
+                <label>
+                    <input
                         type="radio"
                         bind:group={chunkMode}
                         value="character"
                         disabled={appendIsStreaming || offsetIsStreaming}
                     />
-                    Character</label
-                >
-                <label
-                    ><input
+                    Character
+                </label>
+                <label>
+                    <input
                         type="radio"
                         bind:group={chunkMode}
                         value="word"
                         disabled={appendIsStreaming || offsetIsStreaming}
                     />
-                    Word</label
-                >
-                <label
-                    ><input
+                    Word
+                </label>
+                <label>
+                    <input
                         type="radio"
                         bind:group={chunkMode}
                         value="sentence"
                         disabled={appendIsStreaming || offsetIsStreaming}
                     />
-                    Sentence</label
-                >
+                    Sentence
+                </label>
             </div>
 
             <div class="chunk-selector">
-                <label
-                    ><input
+                <label>
+                    <input
                         type="checkbox"
                         bind:checked={jumbleOffsetChunks}
                         disabled={offsetIsStreaming}
                     />
-                    Jumble offset chunks</label
-                >
+                    Jumble offset chunks
+                </label>
             </div>
         </section>
 
@@ -563,9 +563,9 @@ Offset chunks let the component reconcile display state while callers stay dumb.
                 <h3>Append Metrics</h3>
                 <div class="metric-grid">
                     <span class="metric-label">Chunks streamed:</span>
-                    <span class="metric-value"
-                        >{appendMetrics.chunkCount} / {appendChunks.length || '—'}</span
-                    >
+                    <span class="metric-value">
+                        {appendMetrics.chunkCount} / {appendChunks.length || '—'}
+                    </span>
 
                     <span class="metric-label">Last render:</span>
                     <span
@@ -667,9 +667,9 @@ Offset chunks let the component reconcile display state while callers stay dumb.
                 <h3>Offset Metrics</h3>
                 <div class="metric-grid">
                     <span class="metric-label">Chunks streamed:</span>
-                    <span class="metric-value"
-                        >{offsetMetrics.chunkCount} / {offsetChunks.length || '—'}</span
-                    >
+                    <span class="metric-value">
+                        {offsetMetrics.chunkCount} / {offsetChunks.length || '—'}
+                    </span>
 
                     <span class="metric-label">Last render:</span>
                     <span

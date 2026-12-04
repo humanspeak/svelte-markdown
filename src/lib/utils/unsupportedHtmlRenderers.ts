@@ -1,5 +1,5 @@
-import Html, { UnsupportedHTML, type HtmlRenderers } from '$lib/renderers/html/index.js'
-import { htmlRendererKeysInternal, type HtmlKey } from '$lib/utils/rendererKeys.js'
+import Html, { UnsupportedHTML, type HtmlRenderers } from '#lib/renderers/html/index.js'
+import { htmlRendererKeysInternal, type HtmlKey } from '#lib/utils/rendererKeys.js'
 import type { Component } from 'svelte'
 import { createFilterUtilities } from './createFilterUtilities.js'
 

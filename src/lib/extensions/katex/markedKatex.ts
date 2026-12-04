@@ -1,4 +1,4 @@
-import { tailWindowSafeExtension } from '$lib/utils/tail-window.js'
+import { tailWindowSafeExtension } from '#lib/utils/tail-window.js'
 import type { MarkedExtension } from 'marked'
 
 /** Token type emitted for inline math (`\(...\)`, opt-in `$...$`). */

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import { FootnoteRef, FootnoteSection, markedFootnote } from '$lib/extensions/index.js'
-    import type { RendererComponent, Renderers, StreamingChunk } from '$lib/index.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import { FootnoteRef, FootnoteSection, markedFootnote } from '#lib/extensions/index.js'
+    import type { RendererComponent, Renderers, StreamingChunk } from '#lib/index.js'
     import { onDestroy, onMount, tick } from 'svelte'
 
     interface FootnoteRenderers extends Renderers {
