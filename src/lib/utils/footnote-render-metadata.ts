@@ -1,4 +1,4 @@
-import type { Token } from '$lib/utils/markdown-parser.js'
+import type { Token } from '#lib/utils/markdown-parser.js'
 
 export interface FootnoteReferenceProps {
     readonly referenceId: string

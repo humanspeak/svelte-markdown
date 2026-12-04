@@ -8,8 +8,8 @@
  * @module
  */
 
-import Html from '$lib/renderers/html/index.js'
-import { defaultRenderers, type Renderers } from '$lib/utils/markdown-parser.js'
+import Html from '#lib/renderers/html/index.js'
+import { defaultRenderers, type Renderers } from '#lib/utils/markdown-parser.js'
 
 /**
  * Union type of every valid markdown renderer key (excludes `'html'`).

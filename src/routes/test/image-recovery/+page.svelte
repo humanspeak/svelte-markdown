@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import { onMount } from 'svelte'
 
     const INITIAL_IMAGE_URL = '/test-image-150.png'

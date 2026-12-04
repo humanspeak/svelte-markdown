@@ -58,9 +58,9 @@ describe('MermaidRenderer open fences', () => {
             props: { text: 'A-->B', closed: false, engine }
         })
         await waitFor(() => {
-            expect(container.querySelector('[data-testid="mermaid-diagram"]')?.innerHTML).toContain(
-                'A-->B'
-            )
+            expect(
+                container.querySelector('[data-testid="mermaid-diagram"]')?.textContent
+            ).toContain('A-->B')
         })
 
         await rerender({ text: 'bad', closed: false, engine })
@@ -69,7 +69,7 @@ describe('MermaidRenderer open fences', () => {
             expect(engineRender).toHaveBeenCalledWith('bad', expect.anything())
         })
         expect(container.querySelector('[data-testid="mermaid-error"]')).toBeNull()
-        expect(container.querySelector('[data-testid="mermaid-diagram"]')?.innerHTML).toContain(
+        expect(container.querySelector('[data-testid="mermaid-diagram"]')?.textContent).toContain(
             'A-->B'
         )
     })

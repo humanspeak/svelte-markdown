@@ -1,5 +1,5 @@
-import { defaultRenderers } from '$lib/utils/markdown-parser.js'
-import { rendererKeysInternal } from '$lib/utils/rendererKeys.js'
+import { defaultRenderers } from '#lib/utils/markdown-parser.js'
+import { rendererKeysInternal } from '#lib/utils/rendererKeys.js'
 import type { Snippet } from 'svelte'
 
 export type AnySnippet = Snippet<[Record<string, unknown>]>

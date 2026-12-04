@@ -1,6 +1,6 @@
 <script lang="ts">
-    import MarkdownDocument from '$lib/preprocess/MarkdownDocument.svelte'
-    import { setMarkdownDocumentContext } from '$lib/preprocess/context.js'
+    import MarkdownDocument from '#lib/preprocess/MarkdownDocument.svelte'
+    import { setMarkdownDocumentContext } from '#lib/preprocess/context.js'
     import type { Token } from 'marked'
 
     // Serializable tokens, as a build-time preparser would emit them.

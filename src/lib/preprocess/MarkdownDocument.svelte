@@ -10,9 +10,9 @@ Components imported in the markdown file's own `<script>` block arrive as
 body resolves to the imported component.
 -->
 <script lang="ts">
-    import type { HtmlRenderers } from '$lib/renderers/html/index.js'
+    import type { HtmlRenderers } from '#lib/renderers/html/index.js'
     import type { Token } from 'marked'
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import { getMarkdownDocumentContext } from './context.js'
 
     const {

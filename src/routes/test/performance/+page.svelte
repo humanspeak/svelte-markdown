@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
 
     // Generate a large markdown document for performance testing
     const generateLargeMarkdown = () => {

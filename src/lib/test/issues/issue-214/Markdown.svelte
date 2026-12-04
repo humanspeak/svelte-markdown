@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown, { allowRenderersOnly, buildUnsupportedHTML } from '$lib/index.js'
+    import SvelteMarkdown, { allowRenderersOnly, buildUnsupportedHTML } from '#lib/index.js'
 
     const { source }: { source: string } = $props()
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import type { MarkedExtension } from 'marked'
 
     type DisplayFormat = 'decimal' | 'percent'

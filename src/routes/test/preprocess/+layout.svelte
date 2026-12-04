@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { setMarkdownDocumentContext } from '$lib/preprocess/context.js'
+    import { setMarkdownDocumentContext } from '#lib/preprocess/context.js'
     import CustomHeading from './CustomHeading.svelte'
     import CustomLink from './CustomLink.svelte'
 

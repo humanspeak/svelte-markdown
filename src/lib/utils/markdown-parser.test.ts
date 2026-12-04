@@ -1,4 +1,4 @@
-import Html from '$lib/renderers/html/index.js'
+import Html from '#lib/renderers/html/index.js'
 import {
     Blockquote,
     Br,
@@ -22,14 +22,14 @@ import {
     TableHead,
     TableRow,
     Text
-} from '$lib/renderers/index.js'
+} from '#lib/renderers/index.js'
 import {
     defaultOptions,
     defaultRenderers,
     Lexer,
     Slugger,
     type Renderers
-} from '$lib/utils/markdown-parser.js'
+} from '#lib/utils/markdown-parser.js'
 import { describe, expect, it } from 'vitest'
 
 describe('defaultRenderers', () => {

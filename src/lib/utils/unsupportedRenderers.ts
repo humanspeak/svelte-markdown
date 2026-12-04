@@ -1,10 +1,10 @@
-import { Unsupported } from '$lib/renderers/index.js'
+import { Unsupported } from '#lib/renderers/index.js'
 import {
     defaultRenderers,
     type RendererComponent,
     type Renderers
-} from '$lib/utils/markdown-parser.js'
-import { rendererKeysInternal, type RendererKey } from '$lib/utils/rendererKeys.js'
+} from '#lib/utils/markdown-parser.js'
+import { rendererKeysInternal, type RendererKey } from '#lib/utils/rendererKeys.js'
 import { createFilterUtilities } from './createFilterUtilities.js'
 
 // Create filter utilities using the generic factory

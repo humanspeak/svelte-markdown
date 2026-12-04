@@ -1,4 +1,4 @@
-import type { StreamingChunk } from '$lib/types.js'
+import type { StreamingChunk } from '#lib/types.js'
 import { describe, expect, it } from 'vitest'
 import { isStreamingOffsetChunk } from './streaming.js'
 

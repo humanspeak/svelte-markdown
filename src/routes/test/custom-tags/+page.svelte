@@ -1,6 +1,6 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import ClickRenderer from '$lib/test/snippets/ClickRenderer.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import ClickRenderer from '#lib/test/snippets/ClickRenderer.svelte'
 </script>
 
 <div data-testid="custom-tags-test">
@@ -16,9 +16,9 @@
     <div data-testid="snippet-section">
         <SvelteMarkdown source="<click data-action=&quot;submit&quot;>Snippet Click</click>">
             {#snippet html_click({ attributes, children })}
-                <button {...attributes} data-testid="custom-tag-snippet"
-                    >{@render children?.()}</button
-                >
+                <button {...attributes} data-testid="custom-tag-snippet">
+                    {@render children?.()}
+                </button>
             {/snippet}
         </SvelteMarkdown>
     </div>
@@ -30,9 +30,9 @@
             renderers={{ html: { click: ClickRenderer } }}
         >
             {#snippet html_click({ attributes, children })}
-                <button {...attributes} data-testid="custom-tag-snippet"
-                    >{@render children?.()}</button
-                >
+                <button {...attributes} data-testid="custom-tag-snippet">
+                    {@render children?.()}
+                </button>
             {/snippet}
         </SvelteMarkdown>
     </div>
@@ -41,9 +41,9 @@
     <div data-testid="standard-section">
         <SvelteMarkdown source="<div class=&quot;normal&quot;>Standard div</div>">
             {#snippet html_click({ attributes, children })}
-                <button {...attributes} data-testid="custom-tag-snippet"
-                    >{@render children?.()}</button
-                >
+                <button {...attributes} data-testid="custom-tag-snippet">
+                    {@render children?.()}
+                </button>
             {/snippet}
         </SvelteMarkdown>
     </div>

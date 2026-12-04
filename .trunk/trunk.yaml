@@ -2,7 +2,7 @@
 # To learn more about the format of this file, see https://docs.trunk.io/reference/trunk-yaml
 version: 0.1
 cli:
-    version: 1.25.0
+    version: 1.29.0
 # Trunk provides extensibility via plugins. (https://docs.trunk.io/plugins)
 plugins:
     sources:
@@ -19,6 +19,7 @@ runtimes:
 lint:
     disabled:
         - actionlint
+        - oxlint
         - pinact
     ignore:
         - linters: [ALL]
@@ -62,22 +63,22 @@ lint:
               - svelte
               - javascript
     enabled:
-        - grype@0.119.0
-        - sort-package-json@4.0.0
-        - checkov@3.3.19
-        - eslint@10.11.0
+        - grype@0.122.1
+        - sort-package-json@4.1.0
+        - checkov@3.4.14
+        - eslint@10.16.0
         - git-diff-check
-        - markdownlint@0.49.1
-        - osv-scanner@2.6.0
+        - markdownlint@0.50.1
+        - osv-scanner@2.7.1
         - oxipng@10.2.1
-        - prettier@3.9.9
-        - shellcheck@0.11.0
-        - shfmt@3.14.1
+        - prettier@3.10.2
+        - shellcheck@0.12.0
+        - shfmt@3.15.0
         - svgo@4.1.0
         - taplo@0.10.0
-        - trufflehog@3.97.9
+        - trufflehog@3.100.1
         - yamllint@1.38.0
-        - zizmor@1.30.1
+        - zizmor@1.33.1
 actions:
     disabled:
         - trunk-announce
@@ -86,4 +87,4 @@ actions:
         - trunk-upgrade-available
 tools:
     enabled:
-        - oxfmt@0.70.0
+        - oxfmt@0.81.0

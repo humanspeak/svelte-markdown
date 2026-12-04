@@ -1,7 +1,7 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import Alert from '$lib/test/marked_extensions/Alert.svelte'
-    import type { RendererComponent, Renderers } from '$lib/utils/markdown-parser.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import Alert from '#lib/test/marked_extensions/Alert.svelte'
+    import type { RendererComponent, Renderers } from '#lib/utils/markdown-parser.js'
     import type { TokenizerExtension } from 'marked'
 
     let htmlBody = `

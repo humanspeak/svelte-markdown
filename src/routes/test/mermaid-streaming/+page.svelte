@@ -1,12 +1,12 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import {
         createPeleEngine,
         markedMermaid,
         MermaidRenderer,
         setMermaidEngine
-    } from '$lib/extensions/mermaid-pele/index.js'
-    import type { RendererComponent, Renderers } from '$lib/utils/markdown-parser.js'
+    } from '#lib/extensions/mermaid-pele/index.js'
+    import type { RendererComponent, Renderers } from '#lib/utils/markdown-parser.js'
     import flowchart from 'pele/diagrams/flowchart'
     import { onDestroy } from 'svelte'
 

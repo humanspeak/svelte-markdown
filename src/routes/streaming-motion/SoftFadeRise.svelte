@@ -1,8 +1,8 @@
 <script lang="ts">
     import { MotionSpan } from '@humanspeak/svelte-motion'
-    import { RiseWords } from '$lib/streaming/motion/index.js'
-    import type { StreamingMotionProps } from '$lib/streaming/motion/types.js'
-    import InkWipe from '$lib/streaming/motion/InkWipe.svelte'
+    import { RiseWords } from '#lib/streaming/motion/index.js'
+    import type { StreamingMotionProps } from '#lib/streaming/motion/types.js'
+    import InkWipe from '#lib/streaming/motion/InkWipe.svelte'
 
     const {
         text,
@@ -37,11 +37,11 @@
                 }
             } as const}
             {#if ink}
-                <InkWipe isNew={part.isNew} duration={inkDuration} {delay}
-                    ><MotionSpan {...motion} style={{ display: 'inline-block' }}
-                        >{part.text}</MotionSpan
-                    ></InkWipe
-                >
+                <InkWipe isNew={part.isNew} duration={inkDuration} {delay}>
+                    <MotionSpan {...motion} style={{ display: 'inline-block' }}>
+                        {part.text}
+                    </MotionSpan>
+                </InkWipe>
             {:else}
                 <MotionSpan {...motion} style={{ display: 'inline-block' }}>{part.text}</MotionSpan>
             {/if}

@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Heading from '$lib/renderers/Heading.svelte'
-    import { setMarkdownDocumentContext } from '$lib/preprocess/context.js'
+    import Heading from '#lib/renderers/Heading.svelte'
+    import { setMarkdownDocumentContext } from '#lib/preprocess/context.js'
     import CustomHeading from '../CustomHeading.svelte'
     import CustomLink from '../CustomLink.svelte'
     const { children } = $props()
@@ -12,7 +12,7 @@
     })
 </script>
 
-<button data-testid="toggle-renderer" onclick={() => (custom = !custom)}
-    >Toggle heading renderer</button
->
+<button data-testid="toggle-renderer" onclick={() => (custom = !custom)}>
+    Toggle heading renderer
+</button>
 {@render children()}

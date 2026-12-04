@@ -1,6 +1,6 @@
-import { Unsupported } from '$lib/renderers/index.js'
-import { defaultRenderers } from '$lib/utils/markdown-parser.js'
-import { rendererKeysInternal } from '$lib/utils/rendererKeys.js'
+import { Unsupported } from '#lib/renderers/index.js'
+import { defaultRenderers } from '#lib/utils/markdown-parser.js'
+import { rendererKeysInternal } from '#lib/utils/rendererKeys.js'
 import { describe, expect, it } from 'vitest'
 import {
     allowRenderersOnly,

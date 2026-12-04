@@ -1,7 +1,7 @@
 <script lang="ts">
     import { onMount, tick } from 'svelte'
-    import SvelteMarkdown from '$lib/index.js'
-    import { FadeWords, RiseWords, FadeCharacters } from '$lib/streaming/motion/index.js'
+    import SvelteMarkdown from '#lib/index.js'
+    import { FadeWords, RiseWords, FadeCharacters } from '#lib/streaming/motion/index.js'
     import SoftFadeRise from './SoftFadeRise.svelte'
 
     const baseline = 'The notebook is already open. '
@@ -117,40 +117,40 @@
     </header>
     <section class="controls" aria-label="Stream controls">
         <div class="settings">
-            <label
-                >Duration (seconds)<input
+            <label>
+                Duration (seconds)<input
                     type="number"
                     min="0"
                     max="5"
                     step="0.1"
                     bind:value={duration}
-                /></label
-            >
-            <label
-                >Chunk shape<select bind:value={chunkMode} disabled={running}
-                    ><option value="word">Whole words · 100 ms</option><option value="fragment"
-                        >Partial words · 50 ms</option
-                    ></select
-                ></label
-            >
-            <label class="toggle"
-                ><input type="checkbox" bind:checked={disabled} /> Disable motion</label
-            >
-            <span data-testid="motion-preference"
-                >{reducedMotion
+                />
+            </label>
+            <label>
+                Chunk shape<select bind:value={chunkMode} disabled={running}>
+                    <option value="word">Whole words · 100 ms</option><option value="fragment">
+                        Partial words · 50 ms
+                    </option>
+                </select>
+            </label>
+            <label class="toggle">
+                <input type="checkbox" bind:checked={disabled} /> Disable motion
+            </label>
+            <span data-testid="motion-preference">
+                {reducedMotion
                     ? 'System reduced motion · animation off'
                     : disabled
                       ? 'Motion disabled'
-                      : 'Motion enabled'}</span
-            >
+                      : 'Motion enabled'}
+            </span>
         </div>
         <div class="actions">
-            <button class="primary" onclick={replay} disabled={!ready}
-                >Stream / Replay sample</button
-            >
-            <button onclick={append} disabled={!ready || running || received === passages.length}
-                >Append passage</button
-            >
+            <button class="primary" onclick={replay} disabled={!ready}>
+                Stream / Replay sample
+            </button>
+            <button onclick={append} disabled={!ready || running || received === passages.length}>
+                Append passage
+            </button>
             <button onclick={stop} disabled={!running}>Stop</button>
             <button onclick={reset} disabled={!ready}>Reset</button>
         </div>
@@ -169,111 +169,111 @@
                     <h2>{effect.name}</h2>
                     <p>{effect.description}</p>
                     {#if effect.name === 'FadeWords'}
-                        <label class="toggle trial-toggle"
-                            ><input type="checkbox" bind:checked={fadeWordsTrial} /> FadeWords soft lift
-                            and fade trial</label
-                        >
+                        <label class="toggle trial-toggle">
+                            <input type="checkbox" bind:checked={fadeWordsTrial} /> FadeWords soft lift
+                            and fade trial
+                        </label>
                         {#if fadeWordsTrial}
                             <p class="trial-note">
                                 Consumer trial: separate timings below replace Duration (seconds)
                                 for this pane. Replay to compare new arrivals.
                             </p>
                             <div class="settings trial-settings">
-                                <label
-                                    >Lift (pixels)<input
+                                <label>
+                                    Lift (pixels)<input
                                         type="number"
                                         min="0"
                                         max="20"
                                         step="0.5"
                                         bind:value={fadeWordsLift}
-                                    /></label
-                                >
-                                <label
-                                    >Lift duration (seconds)<input
+                                    />
+                                </label>
+                                <label>
+                                    Lift duration (seconds)<input
                                         type="number"
                                         min="0"
                                         max="5"
                                         step="0.01"
                                         bind:value={fadeWordsLiftDuration}
-                                    /></label
-                                >
-                                <label
-                                    >Fade duration (seconds)<input
+                                    />
+                                </label>
+                                <label>
+                                    Fade duration (seconds)<input
                                         type="number"
                                         min="0"
                                         max="5"
                                         step="0.01"
                                         bind:value={fadeWordsFadeDuration}
-                                    /></label
-                                >
-                                <label class="toggle"
-                                    ><input type="checkbox" bind:checked={fadeWordsInk} /> Ink wipe</label
-                                >
+                                    />
+                                </label>
+                                <label class="toggle">
+                                    <input type="checkbox" bind:checked={fadeWordsInk} /> Ink wipe
+                                </label>
                                 {#if fadeWordsInk}
-                                    <label
-                                        >Ink duration (seconds)<input
+                                    <label>
+                                        Ink duration (seconds)<input
                                             type="number"
                                             min="0"
                                             max="5"
                                             step="0.01"
                                             bind:value={fadeWordsInkDuration}
-                                        /></label
-                                    >
+                                        />
+                                    </label>
                                 {/if}
                             </div>
                         {/if}
                     {/if}
                     {#if effect.name === 'RiseWords'}
-                        <label class="toggle trial-toggle"
-                            ><input type="checkbox" bind:checked={softFadeRise} /> Custom soft fade/rise
-                            trial</label
-                        >
+                        <label class="toggle trial-toggle">
+                            <input type="checkbox" bind:checked={softFadeRise} /> Custom soft fade/rise
+                            trial
+                        </label>
                         {#if softFadeRise}
                             <p class="trial-note">
                                 Consumer trial: separate timings below replace Duration (seconds)
                                 for this pane. Replay to compare new arrivals.
                             </p>
                             <div class="settings trial-settings">
-                                <label
-                                    >Lift (pixels)<input
+                                <label>
+                                    Lift (pixels)<input
                                         type="number"
                                         min="0"
                                         max="20"
                                         step="0.5"
                                         bind:value={lift}
-                                    /></label
-                                >
-                                <label
-                                    >Lift duration (seconds)<input
+                                    />
+                                </label>
+                                <label>
+                                    Lift duration (seconds)<input
                                         type="number"
                                         min="0"
                                         max="5"
                                         step="0.01"
                                         bind:value={liftDuration}
-                                    /></label
-                                >
-                                <label
-                                    >Fade duration (seconds)<input
+                                    />
+                                </label>
+                                <label>
+                                    Fade duration (seconds)<input
                                         type="number"
                                         min="0"
                                         max="5"
                                         step="0.01"
                                         bind:value={fadeDuration}
-                                    /></label
-                                >
-                                <label class="toggle"
-                                    ><input type="checkbox" bind:checked={ink} /> Ink wipe</label
-                                >
+                                    />
+                                </label>
+                                <label class="toggle">
+                                    <input type="checkbox" bind:checked={ink} /> Ink wipe
+                                </label>
                                 {#if ink}
-                                    <label
-                                        >Ink duration (seconds)<input
+                                    <label>
+                                        Ink duration (seconds)<input
                                             type="number"
                                             min="0"
                                             max="5"
                                             step="0.01"
                                             bind:value={inkDuration}
-                                        /></label
-                                    >
+                                        />
+                                    </label>
                                 {/if}
                             </div>
                         {/if}

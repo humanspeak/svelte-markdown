@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown, { StreamingText } from '$lib/index.js'
+    import SvelteMarkdown, { StreamingText } from '#lib/index.js'
     let markdown = $state<SvelteMarkdown>()
     let source = $state('Baseline ')
     let streamId = $state(0)
@@ -20,27 +20,31 @@
     onclick={() => {
         source = '[label'
         markdown?.resetStream(source)
-    }}>Seed link</button
+    }}
 >
+    Seed link
+</button>
 <button onclick={() => markdown?.writeChunk('](https://example.com) label')}>Complete link</button>
 <button
     onclick={() => {
         tracking = !tracking
-    }}>Toggle tracking</button
+    }}
 >
-<label
-    >Granularity <select bind:value={granularity}
-        ><option value="word">Word</option><option value="grapheme">Grapheme</option></select
-    ></label
->
+    Toggle tracking
+</button>
+<label>
+    Granularity <select bind:value={granularity}>
+        <option value="word">Word</option><option value="grapheme">Grapheme</option>
+    </select>
+</label>
 <div data-testid="output">
     <SvelteMarkdown bind:this={markdown} {source} {streamId} streaming streamingText={tracking}>
         {#snippet rawtext({ text, streamingText })}
             <StreamingText {text} metadata={streamingText} {granularity}>
                 {#snippet segment(part)}
-                    <span data-id={part.id} data-new={part.isNew} data-change={part.change}
-                        >{part.text}</span
-                    >
+                    <span data-id={part.id} data-new={part.isNew} data-change={part.change}>
+                        {part.text}
+                    </span>
                 {/snippet}
             </StreamingText>
         {/snippet}
@@ -54,9 +58,9 @@
     <SvelteMarkdown bind:this={patch} source="" streaming streamingText>
         {#snippet rawtext({ text, streamingText })}
             <StreamingText {text} metadata={streamingText}>
-                {#snippet segment(part)}<span data-new={part.isNew} data-change={part.change}
-                        >{part.text}</span
-                    >{/snippet}
+                {#snippet segment(part)}<span data-new={part.isNew} data-change={part.change}>
+                        {part.text}
+                    </span>{/snippet}
             </StreamingText>
         {/snippet}
     </SvelteMarkdown>

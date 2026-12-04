@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import { tick } from 'svelte'
 
     // --- Simulated LLM content with diverse markdown features ---
@@ -305,32 +305,32 @@ For more information, visit the [Svelte documentation](https://svelte.dev/docs) 
 
         <div class="chunk-selector">
             <span>Chunk mode:</span>
-            <label
-                ><input
+            <label>
+                <input
                     type="radio"
                     bind:group={chunkMode}
                     value="character"
                     disabled={isStreaming}
-                /> Character</label
-            >
-            <label
-                ><input type="radio" bind:group={chunkMode} value="word" disabled={isStreaming} /> Word</label
-            >
-            <label
-                ><input
+                /> Character
+            </label>
+            <label>
+                <input type="radio" bind:group={chunkMode} value="word" disabled={isStreaming} /> Word
+            </label>
+            <label>
+                <input
                     type="radio"
                     bind:group={chunkMode}
                     value="sentence"
                     disabled={isStreaming}
-                /> Sentence</label
-            >
+                /> Sentence
+            </label>
         </div>
 
         <div class="chunk-selector">
-            <label
-                ><input type="checkbox" bind:checked={useStreaming} disabled={isStreaming} /> Streaming
-                mode (incremental parse)</label
-            >
+            <label>
+                <input type="checkbox" bind:checked={useStreaming} disabled={isStreaming} /> Streaming
+                mode (incremental parse)
+            </label>
         </div>
 
         <div class="metrics" data-testid="metrics">

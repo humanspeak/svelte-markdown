@@ -1,6 +1,6 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import CustomParagraph from '$lib/test/snippets/ComponentParagraph.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import CustomParagraph from '#lib/test/snippets/ComponentParagraph.svelte'
 
     const source = 'Test paragraph for precedence'
     const renderers = { paragraph: CustomParagraph }

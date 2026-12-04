@@ -1,9 +1,9 @@
 <script lang="ts">
     import { onMount, tick } from 'svelte'
-    import { KatexRenderer, markedKatex } from '$lib/extensions/katex/index.js'
-    import type { KatexSnippetProps } from '$lib/extensions/index.js'
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import { Fade, RiseWords } from '$lib/streaming/motion/index.js'
+    import { KatexRenderer, markedKatex } from '#lib/extensions/katex/index.js'
+    import type { KatexSnippetProps } from '#lib/extensions/index.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import { Fade, RiseWords } from '#lib/streaming/motion/index.js'
 
     const answers = {
         'With math':
@@ -92,8 +92,9 @@
                     >
                         {#snippet rawtext({ text, streamingText })}<span
                                 class:unknown={streamingText?.provenance !== 'exact'}
-                                ><RiseWords {text} {streamingText} /></span
-                            >{/snippet}
+                            >
+                                <RiseWords {text} {streamingText} />
+                            </span>{/snippet}
                     </SvelteMarkdown>
                 {/key}
             </div>
@@ -112,8 +113,9 @@
                     >
                         {#snippet rawtext({ text, streamingText })}<span
                                 class:unknown={streamingText?.provenance !== 'exact'}
-                                ><RiseWords {text} {streamingText} /></span
-                            >{/snippet}
+                            >
+                                <RiseWords {text} {streamingText} />
+                            </span>{/snippet}
                     </SvelteMarkdown>
                 {/key}
             </div>

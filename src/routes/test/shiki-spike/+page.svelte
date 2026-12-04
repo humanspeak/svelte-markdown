@@ -14,14 +14,14 @@ This route is intentionally NOT part of the shipped package — it lives under
 src/routes for local inspection only.
 -->
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
     import {
         createShikiHighlighter,
         ShikiCode,
         setShikiHighlighter,
         type ShikiHighlighter
-    } from '$lib/extensions/shiki/index.js'
-    import type { StreamingChunk } from '$lib/types.js'
+    } from '#lib/extensions/shiki/index.js'
+    import type { StreamingChunk } from '#lib/types.js'
     import js from 'shiki/langs/javascript.mjs'
     import json from 'shiki/langs/json.mjs'
     import ts from 'shiki/langs/typescript.mjs'

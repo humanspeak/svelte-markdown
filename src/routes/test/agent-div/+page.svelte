@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { default as SvelteMarkdown, type Token, type TokensList } from '$lib/index.js'
+    import { default as SvelteMarkdown, type Token, type TokensList } from '#lib/index.js'
 
     // The exact problem markup from the agent-output demo
     const NESTED = `<div style="background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; border-left: 4px solid #3dbba0">
@@ -210,9 +210,9 @@
     If they render differently from cases 1 and 4, the bug is in streaming.
 </p>
 
-<button onclick={startStreams} style="margin: 0.5rem 0; padding: 0.5rem 1rem"
-    >Start streaming</button
->
+<button onclick={startStreams} style="margin: 0.5rem 0; padding: 0.5rem 1rem">
+    Start streaming
+</button>
 
 <section class="case">
     <h3>Case 5 — streaming Case 1 (NESTED, with newlines)</h3>

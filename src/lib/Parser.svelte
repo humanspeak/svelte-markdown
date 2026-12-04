@@ -1,6 +1,6 @@
 <script module lang="ts">
-    import Html from '$lib/renderers/html/index.js'
-    import { isVoidElement } from '$lib/utils/void-elements.js'
+    import Html from '#lib/renderers/html/index.js'
+    import { isVoidElement } from '#lib/utils/void-elements.js'
 
     /**
      * Shared empty prop bag spread into non-heading dispatch. Hoisted so the
@@ -122,9 +122,9 @@
         STREAMING_TEXT_CONTEXT,
         type StreamingTextContext
     } from './utils/streaming-text-context.js'
-    import Parser from '$lib/Parser.svelte'
-    import type { AnySnippet } from '$lib/utils/component-props.js'
-    import type { FootnoteRenderMetadata } from '$lib/utils/footnote-render-metadata.js'
+    import Parser from '#lib/Parser.svelte'
+    import type { AnySnippet } from '#lib/utils/component-props.js'
+    import type { FootnoteRenderMetadata } from '#lib/utils/footnote-render-metadata.js'
     import {
         defaultRenderers,
         type Renderers,
@@ -132,18 +132,18 @@
         type TokensList,
         type Tokens,
         type RendererComponent
-    } from '$lib/utils/markdown-parser.js'
+    } from '#lib/utils/markdown-parser.js'
     import {
         defaultSanitizeAttributes,
         defaultSanitizeUrl,
         type SanitizeAttributesFn,
         type SanitizeUrlFn
-    } from '$lib/utils/sanitize.js'
+    } from '#lib/utils/sanitize.js'
     import {
         createRenderMetadata,
         RENDER_METADATA_CONTEXT,
         type RenderMetadata
-    } from '$lib/utils/render-metadata.js'
+    } from '#lib/utils/render-metadata.js'
 
     interface Props<T extends Renderers = Renderers> {
         type?: string

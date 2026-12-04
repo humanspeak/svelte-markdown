@@ -16,7 +16,7 @@
  * here and mark the case `red` until the fix lands.
  */
 
-import type { Token } from '$lib/utils/markdown-parser.js'
+import type { Token } from '#lib/utils/markdown-parser.js'
 import { describe, expect, it } from 'vitest'
 import { IncrementalParser } from './incremental-parser.js'
 import { lexAndClean } from './parse-and-cache.js'

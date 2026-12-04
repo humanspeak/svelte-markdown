@@ -7,16 +7,16 @@
  * @module parse-and-cache
  */
 
-import type { SvelteMarkdownOptions } from '$lib/types.js'
-import type { Token, TokensList } from '$lib/utils/markdown-parser.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
+import type { Token, TokensList } from '#lib/utils/markdown-parser.js'
 import {
     clampNestingDepth,
     isStackOverflow,
     plainTextTokens,
     resolveMaxNestingDepth
-} from '$lib/utils/nesting-depth.js'
-import { tokenCache } from '$lib/utils/token-cache.js'
-import { shrinkHtmlTokens } from '$lib/utils/token-cleanup.js'
+} from '#lib/utils/nesting-depth.js'
+import { tokenCache } from '#lib/utils/token-cache.js'
+import { shrinkHtmlTokens } from '#lib/utils/token-cleanup.js'
 import { Lexer, Marked } from 'marked'
 import type { ProvenanceCollector } from './streaming-provenance.js'
 import { traceLexer } from './streaming-provenance/tracer.js'

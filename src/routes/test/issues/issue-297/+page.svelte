@@ -1,6 +1,6 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import Tip from '$lib/test/issues/issue-297/Tip.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import Tip from '#lib/test/issues/issue-297/Tip.svelte'
 
     const source = `<Tip title="foo bar baz">
 
@@ -13,8 +13,9 @@ Hello world.
 <main>
     <h2>Issue 297: Incorrect HTML properties passed</h2>
     <p>
-        Reproduces <a href="https://github.com/humanspeak/svelte-markdown/issues/297">issue #297</a
-        >. The custom <code>&lt;Tip&gt;</code> tag has a single
+        Reproduces <a href="https://github.com/humanspeak/svelte-markdown/issues/297">
+            issue #297
+        </a>. The custom <code>&lt;Tip&gt;</code> tag has a single
         <code>title</code> attribute whose value contains spaces. The renderer below shows the attributes
         object it actually received.
     </p>

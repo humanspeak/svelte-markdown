@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
 
     const { source }: { source: string } = $props()
 </script>
@@ -56,9 +56,9 @@
     {/snippet}
 
     {#snippet codespan(props)}
-        <code data-testid="props-codespan" data-raw={props.raw} data-text={props.text}
-            >{props.text ?? props.raw}</code
-        >
+        <code data-testid="props-codespan" data-raw={props.raw} data-text={props.text}>
+            {props.text ?? props.raw}
+        </code>
     {/snippet}
 
     {#snippet blockquote(props)}
@@ -140,9 +140,9 @@
     {/snippet}
 
     {#snippet escape(props)}
-        <span data-testid="props-escape" data-text={props.text} data-raw={props.raw}
-            >{props.text}</span
-        >
+        <span data-testid="props-escape" data-text={props.text} data-raw={props.raw}>
+            {props.text}
+        </span>
     {/snippet}
 
     {#snippet text(props)}

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { default as SvelteMarkdown, type TokensList, type Token } from '$lib/index.js'
+    import { default as SvelteMarkdown, type TokensList, type Token } from '#lib/index.js'
     import { onMount } from 'svelte'
 
     const ogText = `# Welcome to My Markdown Playground! 🎨

@@ -13,7 +13,7 @@ export { default as Slugger } from 'github-slugger'
 
 /** Core `marked` exports used for lexing and type definitions. */
 export { Lexer, type MarkedOptions, type Token, type Tokens, type TokensList } from 'marked'
-import { type HtmlRenderers } from '$lib/renderers/html/index.js'
+import { type HtmlRenderers } from '#lib/renderers/html/index.js'
 import type { Component } from 'svelte'
 
 import {
@@ -40,8 +40,8 @@ import {
     TableHead,
     TableRow,
     Text
-} from '$lib/renderers/index.js'
-import type { SvelteMarkdownOptions } from '$lib/types.js'
+} from '#lib/renderers/index.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
 
 /**
  * Represents a Svelte component that can be used as a renderer.

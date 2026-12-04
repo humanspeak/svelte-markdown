@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { KatexRenderer, markedKatex } from '$lib/extensions/katex/index.js'
-    import SvelteMarkdown from '$lib/SvelteMarkdown.svelte'
-    import type { RendererComponent, Renderers } from '$lib/utils/markdown-parser.js'
+    import { KatexRenderer, markedKatex } from '#lib/extensions/katex/index.js'
+    import SvelteMarkdown from '#lib/SvelteMarkdown.svelte'
+    import type { RendererComponent, Renderers } from '#lib/utils/markdown-parser.js'
 
     // Mirrors the genai/www config exactly — singleDollarInline: true so the
     // LLM's existing $...$ / $$...$$ output keeps rendering during the

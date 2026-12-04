@@ -1,6 +1,6 @@
-import type { SvelteMarkdownOptions } from '$lib/types.js'
-import type { Token, TokensList } from '$lib/utils/markdown-parser.js'
-import { countStreamStat, STREAM_STATS_ENABLED } from '$lib/utils/streaming-token-reuse.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
+import type { Token, TokensList } from '#lib/utils/markdown-parser.js'
+import { countStreamStat, STREAM_STATS_ENABLED } from '#lib/utils/streaming-token-reuse.js'
 import Slugger, { slug as slugBase } from 'github-slugger'
 
 /**

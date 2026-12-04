@@ -1,5 +1,5 @@
-import type { SvelteMarkdownOptions } from '$lib/types.js'
-import { defaultOptions } from '$lib/utils/markdown-parser.js'
+import type { SvelteMarkdownOptions } from '#lib/types.js'
+import { defaultOptions } from '#lib/utils/markdown-parser.js'
 import type { MarkedExtension } from 'marked'
 import { describe, expect, it } from 'vitest'
 import {
