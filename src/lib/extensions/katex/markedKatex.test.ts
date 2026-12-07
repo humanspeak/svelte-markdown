@@ -1,5 +1,5 @@
 import type { MarkedExtension, TokenizerExtension } from 'marked'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { markedKatex } from './markedKatex.js'
 
 function getBlockDef(opts?: Parameters<typeof markedKatex>[0]): TokenizerExtension {
@@ -68,6 +68,17 @@ describe('markedKatex', () => {
             expect(token!.raw).toBe(src)
             expect(token!.text).toBe('x = y^2')
             expect((token as unknown as { displayMode: boolean }).displayMode).toBe(true)
+        })
+
+        it.each(['$$', '\\['])('does not backtrack catastrophically on an unclosed %s followed by spaces', (opener) => {
+            // vitest.setup.ts installs fake timers, which freeze performance.now()
+            vi.useRealTimers()
+            const def = getBlockDef()
+            const start = performance.now()
+            for (const src of [opener + ' '.repeat(3000), opener + ' x' + ' '.repeat(3000)]) {
+                expect(def.tokenizer.call({} as never, src, [])).toBeUndefined()
+            }
+            expect(performance.now() - start).toBeLessThan(500)
         })
 
         it('matches $$ ... $$ block form', () => {
