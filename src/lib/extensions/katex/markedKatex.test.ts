@@ -70,16 +70,42 @@ describe('markedKatex', () => {
             expect((token as unknown as { displayMode: boolean }).displayMode).toBe(true)
         })
 
-        it.each(['$$', '\\['])('does not backtrack catastrophically on an unclosed %s followed by spaces', (opener) => {
-            // vitest.setup.ts installs fake timers, which freeze performance.now()
-            vi.useRealTimers()
-            const def = getBlockDef()
-            const start = performance.now()
-            for (const src of [opener + ' '.repeat(3000), opener + ' x' + ' '.repeat(3000)]) {
-                expect(def.tokenizer.call({} as never, src, [])).toBeUndefined()
+        it.each(['$$', '\\['])(
+            'does not backtrack catastrophically on an unclosed %s followed by spaces',
+            (opener) => {
+                // vitest.setup.ts installs fake timers, which freeze performance.now()
+                vi.useRealTimers()
+                const def = getBlockDef()
+                const start = performance.now()
+                for (const src of [opener + ' '.repeat(3000), opener + ' x' + ' '.repeat(3000)]) {
+                    expect(def.tokenizer.call({} as never, src, [])).toBeUndefined()
+                }
+                expect(performance.now() - start).toBeLessThan(500)
             }
-            expect(performance.now() - start).toBeLessThan(500)
+        )
+
+        // A one-character body has nothing between its first and last
+        // non-space, so the rule must try the bare `\S` before extending the
+        // capture; otherwise it skips its own closer and ends at a later one.
+        it.each([
+            { first: '$$x$$', later: '$$y = 2$$' },
+            { first: '$$\nx\n$$', later: '$$\ny = 2\n$$' },
+            { first: '\\[x\\]', later: '\\[y = 2\\]' },
+            { first: '\\[\nx\n\\]', later: '\\[\ny = 2\n\\]' }
+        ])('closes the one-character body of $first before a later block', ({ first, later }) => {
+            const def = getBlockDef()
+            const token = def.tokenizer.call({} as never, `${first}\n\nprose\n\n${later}\n`, [])
+            expect(token).toBeDefined()
+            expect(token!.raw).toBe(`${first}\n`)
+            expect(token!.text).toBe('x')
         })
+
+        it.each(['$$  $$', '$$\n\n$$', '\\[  \\]', '\\[\n\n\\]'])(
+            'leaves the whitespace-only block %j as plain text',
+            (src) => {
+                expect(getBlockDef().tokenizer.call({} as never, src, [])).toBeUndefined()
+            }
+        )
 
         it('matches $$ ... $$ block form', () => {
             const def = getBlockDef()
