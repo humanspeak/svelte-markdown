@@ -57,7 +57,14 @@ export function markedMermaid(options: MarkedMermaidOptions = {}): MarkedExtensi
                 name: 'mermaid',
                 level: 'block',
                 start(src: string) {
-                    return src.match(/```mermaid/)?.index
+                    // Report only a fence the tokenizer could accept: the info
+                    // string followed directly by a line break. Marked ends the
+                    // current paragraph at every index returned here, so
+                    // "```mermaid" inside prose would otherwise split the
+                    // paragraph and, repeated, re-lex the rest of the source
+                    // each time.
+                    const index = src.indexOf('```mermaid\n')
+                    return index === -1 ? undefined : index
                 },
                 tokenizer(src: string) {
                     const match = src.match(/^```mermaid\n([\s\S]*?)```/)

@@ -1,4 +1,5 @@
-import type { TokenizerExtension } from 'marked'
+import { elapsed, LINEAR_BUDGET_MS } from '#lib/test/elapsed.js'
+import { Marked, type TokenizerExtension } from 'marked'
 import { describe, expect, it } from 'vitest'
 import { markedAlert } from './markedAlert.js'
 
@@ -205,6 +206,32 @@ describe('markedAlert', () => {
             const ext2 = markedAlert()
             expect(ext1).not.toBe(ext2)
             expect(ext1.extensions![0].name).toBe(ext2.extensions![0].name)
+        })
+    })
+
+    describe('markers that cannot open an alert', () => {
+        it('lexes a run of "> [!" without cutting a block at each one', () => {
+            const source = '> [!'.repeat(20_000)
+            const { result, ms } = elapsed(() => new Marked(markedAlert()).lexer(source))
+            expect(result).toHaveLength(1)
+            expect(ms).toBeLessThan(LINEAR_BUDGET_MS)
+        })
+
+        it.each(['Compare a > [!b in prose', 'Text > [!NOTE] with no line break after it'])(
+            'leaves %j exactly as Marked lexes it without the extension',
+            (source) => {
+                const strip = (tokens: unknown) => JSON.parse(JSON.stringify(tokens))
+                expect(strip(new Marked(markedAlert()).lexer(source))).toEqual(
+                    strip(new Marked().lexer(source))
+                )
+            }
+        )
+
+        it('start() ignores a marker with no closing bracket and line break', () => {
+            const def = getTokenizerDef()
+            expect(def.start!.call({} as never, 'text > [!NOTE')).toBeUndefined()
+            expect(def.start!.call({} as never, 'text > [!NOTE] same line')).toBeUndefined()
+            expect(def.start!.call({} as never, 'text\n> [!NOTE]\n> Body')).toBe(5)
         })
     })
 })

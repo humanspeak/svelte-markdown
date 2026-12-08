@@ -70,6 +70,73 @@ const earliestIndex = (src: string, needles: string[]): number | undefined => {
 }
 
 /**
+ * Whether `closer` ends a line, or the source, at or after `from`. This is the
+ * only place the `\[…\]` and `$$…$$` rules accept a closer, so it is a cheap
+ * necessary condition for either rule to match.
+ *
+ * @param src - Source being lexed
+ * @param closer - Closing delimiter (`\]` or `$$`)
+ * @param from - First index the closer may start at
+ * @returns `true` when such a closer exists
+ */
+const hasLineEndingCloser = (src: string, closer: string, from: number): boolean =>
+    src.indexOf(`${closer}\n`, from) !== -1 ||
+    (src.length - closer.length >= from && src.endsWith(closer))
+
+/**
+ * Applies a `\[…\]` or `$$…$$` block rule, but only once a closer is known to
+ * exist. Without one the rule cannot match, and letting it try means scanning
+ * to the end of `src` for every unclosed opener in the document.
+ *
+ * @param src - Source at the current block position
+ * @param open - Opening delimiter the rule is anchored on
+ * @param closer - Closing delimiter the rule requires at a line end
+ * @param rule - Anchored block rule to apply
+ * @returns The rule's match, or `null`
+ */
+const matchDelimitedBlock = (
+    src: string,
+    open: string,
+    closer: string,
+    rule: RegExp
+): RegExpMatchArray | null =>
+    src.startsWith(open) && hasLineEndingCloser(src, closer, open.length) ? src.match(rule) : null
+
+/**
+ * Block openers paired with a test for whether anything after the opener could
+ * close it. If the first opener of a kind cannot close, no later one of that
+ * kind can either, because a closer for the later one would also follow the
+ * first.
+ */
+const BLOCK_DELIMITERS = [
+    { open: '\\[', canClose: (src: string, from: number) => hasLineEndingCloser(src, '\\]', from) },
+    { open: '$$', canClose: (src: string, from: number) => hasLineEndingCloser(src, '$$', from) },
+    { open: '\\begin{', canClose: (src: string, from: number) => src.includes('\\end{', from) }
+]
+
+/**
+ * Finds where the next block of math could start.
+ *
+ * Marked ends the current paragraph at the index returned here, then rejoins
+ * the pieces with a line break if the tokenizer declines. An opener that can
+ * never close (`$$` in prose about prices, a stray `\[`) is therefore skipped:
+ * reporting it would alter the paragraph and, for a run of such openers,
+ * re-lex the rest of the source once per opener.
+ *
+ * @param src - Source after the current position
+ * @returns Index of the earliest opener that could close, or `undefined`
+ */
+const blockStart = (src: string): number | undefined => {
+    let best: number | undefined
+    for (const { open, canClose } of BLOCK_DELIMITERS) {
+        const index = src.indexOf(open)
+        if (index === -1 || (best !== undefined && index >= best)) continue
+        if (canClose(src, index + open.length)) best = index
+    }
+    return best
+}
+
+/**
  * Creates a marked extension that tokenizes KaTeX math expressions into
  * custom `inlineKatex` and `blockKatex` tokens.
  *
@@ -133,11 +200,9 @@ export function markedKatex(options: MarkedKatexOptions = {}): MarkedExtension {
             {
                 name: BLOCK_KATEX_TOKEN,
                 level: 'block',
-                start(src: string) {
-                    return earliestIndex(src, ['\\[', '$$', '\\begin{'])
-                },
+                start: blockStart,
                 tokenizer(src: string) {
-                    const bracket = src.match(blockBracketRule)
+                    const bracket = matchDelimitedBlock(src, '\\[', '\\]', blockBracketRule)
                     if (bracket) {
                         return {
                             type: BLOCK_KATEX_TOKEN,
@@ -146,7 +211,7 @@ export function markedKatex(options: MarkedKatexOptions = {}): MarkedExtension {
                             displayMode: true
                         }
                     }
-                    const dollar = src.match(blockDollarRule)
+                    const dollar = matchDelimitedBlock(src, '$$', '$$', blockDollarRule)
                     if (dollar) {
                         return {
                             type: BLOCK_KATEX_TOKEN,
@@ -172,7 +237,11 @@ export function markedKatex(options: MarkedKatexOptions = {}): MarkedExtension {
                 name: INLINE_KATEX_TOKEN,
                 level: 'inline',
                 start(src: string) {
-                    const needles = ['\\(']
+                    // The next backslash, not the next `\(`: Marked only needs
+                    // an index at or before the next expression, and its text
+                    // rule already ends a run at every backslash. Searching
+                    // for `\(` in backslash-heavy text re-reads it each time.
+                    const needles = ['\\']
                     if (singleDollarInline) needles.push('$')
                     return earliestIndex(src, needles)
                 },

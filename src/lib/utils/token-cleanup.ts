@@ -16,12 +16,14 @@ import { isVoidElement } from './void-elements.js'
  * - <\/?         : Matches opening < and optional /
  * - [a-zA-Z]     : Tag must start with letter
  * - [a-zA-Z0-9-] : Subsequent chars can be letters, numbers, or hyphens
- * - (?:\s+[^>]*)?: Optional attributes
+ * - (?:\s[^>]*)? : Optional attributes. One `\s` then `[^>]*` accepts the
+ *                  same text as `\s+[^>]*` without letting the two quantifiers
+ *                  share a whitespace run, which backtracked quadratically.
  * - >            : Closing bracket
  *
  * @const {RegExp}
  */
-const htmlTagRegex = /<\/?([a-zA-Z][a-zA-Z0-9-]{0,})(?:\s+[^>]*)?>/
+const htmlTagRegex = /<\/?([a-zA-Z][a-zA-Z0-9-]{0,})(?:\s[^>]*)?>/
 
 /**
  * Regex pattern for self-closing HTML tags.
@@ -44,7 +46,12 @@ const htmlTagRegex = /<\/?([a-zA-Z][a-zA-Z0-9-]{0,})(?:\s+[^>]*)?>/
  * isHtmlOpenTag('plain text') // Returns null
  */
 export const isHtmlOpenTag = (raw: string): { tag: string; isOpening: boolean } | null => {
-    const match = htmlTagRegex.exec(raw)
+    // Every match ends at a `>`, so nothing after the last one can take part.
+    // Dropping that tail means a tag start followed by whitespace always finds
+    // its `>`; otherwise each unclosed `<div ` would scan to the end of `raw`.
+    const lastClose = raw.lastIndexOf('>')
+    if (lastClose === -1) return null
+    const match = htmlTagRegex.exec(raw.slice(0, lastClose + 1))
     if (!match) return null
     // Canonical lowercase — see the note in `formatSelfClosingHtmlToken`.
     return { tag: match[1].toLowerCase(), isOpening: !raw.startsWith('</') }
@@ -154,19 +161,36 @@ export const extractAttributes = (raw: string): Record<string, string> => {
     // a double-quoted value (or a double quote inside a single-quoted value)
     // does not terminate the match early. The `(?:"|$)` / `(?:'|$)` closers
     // keep support for streaming-truncated tags like `<div class="foo`.
-    const quotedRegex = /([a-zA-Z][\w-]*)=(?:"([^"]*)(?:"|$)|'([^']*)(?:'|$))/g
+    //
+    // Each match takes a whole run of name characters, so the scan never
+    // restarts inside a run. A pattern that starts at any letter retries every
+    // letter of a long name that has no `=`, which is quadratic.
+    //
+    // The same pass builds `stripped`: the source with each quoted attribute
+    // replaced by a space, so word-like tokens inside a value (e.g. `bar` in
+    // `title="foo bar baz"`) aren't harvested as boolean attributes below.
+    const nameRunRegex = /([\w-]+)(=(?:"([^"]*)(?:"|$)|'([^']*)(?:'|$)))?/g
+    let stripped = ''
+    let copiedTo = 0
     let match
-    while ((match = quotedRegex.exec(raw)) !== null) {
-        const key = match[1]
-        const value = match[2] ?? match[3] ?? ''
-        attributes[key] = value.trim()
-    }
+    while ((match = nameRunRegex.exec(raw)) !== null) {
+        const [whole, run, assignment, doubleQuoted, singleQuoted] = match
+        if (assignment === undefined) continue
 
-    // Strip quoted attribute blocks before the boolean pass so word-like
-    // tokens inside a value (e.g. `bar` in `title="foo bar baz"`) aren't
-    // mistakenly harvested as boolean attributes. Mirrors the quote-type-aware
-    // matching above so embedded other-type quotes stay inside the value.
-    const stripped = raw.replace(/[a-zA-Z][\w-]*=(?:"[^"]*(?:"|$)|'[^']*(?:'|$))/g, ' ')
+        // A name starts at the run's first letter; digits, `_` and `-` before
+        // it are left in place.
+        const nameStart = run.search(/[a-zA-Z]/)
+        if (nameStart === -1) {
+            // No name here, so the value is ordinary source: keep scanning it.
+            nameRunRegex.lastIndex = match.index + run.length
+            continue
+        }
+
+        attributes[run.slice(nameStart)] = (doubleQuoted ?? singleQuoted ?? '').trim()
+        stripped += `${raw.slice(copiedTo, match.index + nameStart)} `
+        copiedTo = match.index + whole.length
+    }
+    stripped += raw.slice(copiedTo)
 
     // Second pass: handle boolean attributes
     const booleanRegex = /(?:^|\s)([a-zA-Z][\w-]*?)(?=[\s>]|$)/g

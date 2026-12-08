@@ -10,7 +10,19 @@ interface ParsedDefinition {
     footnote: FootnoteDefinition
 }
 
-const definitionStartPattern = /^( {0,3})\[\^([^\]\s]+)\]:[ \t]*([^\r\n]*)(\r?\n|$)/
+/**
+ * Longest identifier a footnote may carry: CommonMark's limit for a link
+ * label. The bound keeps an unclosed `[^` from scanning to the next space or
+ * the end of the source every time one is tried.
+ */
+const MAX_IDENTIFIER_LENGTH = 999
+const IDENTIFIER = `[^\\]\\s]{1,${MAX_IDENTIFIER_LENGTH}}`
+
+const definitionStartPattern = new RegExp(
+    `^( {0,3})\\[\\^(${IDENTIFIER})\\]:[ \\t]*([^\\r\\n]*)(\\r?\\n|$)`
+)
+const referencePattern = new RegExp(`^\\[\\^(${IDENTIFIER})\\](?!:)`)
+const definitionLinePattern = new RegExp(`(?:^|\\n) {0,3}\\[\\^${IDENTIFIER}\\]:`)
 
 const readLine = (src: string, start: number) => {
     const match = src.slice(start).match(/^([^\r\n]*)(\r?\n|$)/)
@@ -120,10 +132,18 @@ export function markedFootnote(): MarkedExtension {
                 name: 'footnoteRef',
                 level: 'inline',
                 start(src: string) {
-                    return src.match(/\[\^/)?.index
+                    // The next `[`, not the next `[^`: Marked only needs an
+                    // index at or before the next reference, and its text rule
+                    // already ends a run at every `[`. Searching for `[^` in a
+                    // run of `[` re-reads the run for each bracket.
+                    const index = src.indexOf('[')
+                    return index === -1 ? undefined : index
                 },
                 tokenizer(src: string) {
-                    const match = src.match(/^\[\^([^\]\s]+)\](?!:)/)
+                    if (!src.startsWith('[^')) return
+                    // The closing `]` must fall inside the identifier window.
+                    if (!src.slice(2, MAX_IDENTIFIER_LENGTH + 3).includes(']')) return
+                    const match = src.match(referencePattern)
                     if (match) {
                         return {
                             type: 'footnoteRef',
@@ -137,7 +157,7 @@ export function markedFootnote(): MarkedExtension {
                 name: 'footnoteSection',
                 level: 'block',
                 start(src: string) {
-                    const match = src.match(/(?:^|\n) {0,3}\[\^[^\]\s]+\]:/)
+                    const match = src.match(definitionLinePattern)
                     if (!match || match.index === undefined) return undefined
                     return match.index + (match[0].startsWith('\n') ? 1 : 0)
                 },

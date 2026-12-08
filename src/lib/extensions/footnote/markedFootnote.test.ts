@@ -1,3 +1,4 @@
+import { elapsed, LINEAR_BUDGET_MS } from '#lib/test/elapsed.js'
 import { Marked, type Token, type TokenizerExtension, type Tokens } from 'marked'
 import { performance as realPerformance } from 'node:perf_hooks'
 import { describe, expect, it } from 'vitest'
@@ -428,6 +429,38 @@ describe('markedFootnote', () => {
             expect(ext1).not.toBe(ext2)
             expect(ext1.extensions![0].name).toBe(ext2.extensions![0].name)
             expect(ext1.extensions![1].name).toBe(ext2.extensions![1].name)
+        })
+    })
+
+    describe('hostile input', () => {
+        it.each([
+            { name: '[ run', source: '['.repeat(30_000) },
+            { name: '[^ run', source: '[^'.repeat(40_000) }
+        ])('lexes a $name without re-scanning the rest of the source', ({ source }) => {
+            const { result, ms } = elapsed(() => new Marked(markedFootnote()).lexer(source))
+            expect(result).toHaveLength(1)
+            expect(ms).toBeLessThan(LINEAR_BUDGET_MS)
+        })
+
+        it('still finds a reference after a long run of text and brackets', () => {
+            const source = `${'word [x] '.repeat(500)}end[^note] tail`
+            const [paragraph] = new Marked(markedFootnote()).lexer(source) as Tokens.Paragraph[]
+            expect(paragraph.tokens.filter((token) => token.type === 'footnoteRef')).toEqual([
+                { type: 'footnoteRef', raw: '[^note]', id: 'note' }
+            ])
+        })
+
+        it('accepts identifiers up to 999 characters, the CommonMark link-label limit', () => {
+            const { ref, section } = getTokenizerDefs()
+            const longest = 'a'.repeat(999)
+            expect(ref.tokenizer.call({} as never, `[^${longest}]`, [])).toMatchObject({
+                id: longest
+            })
+            expect(ref.tokenizer.call({} as never, `[^${longest}a]`, [])).toBeUndefined()
+            expect(section.tokenizer.call({} as never, `[^${longest}]: Note`, [])).toMatchObject({
+                footnotes: [{ id: longest, text: 'Note' }]
+            })
+            expect(section.tokenizer.call({} as never, `[^${longest}a]: Note`, [])).toBeUndefined()
         })
     })
 })
