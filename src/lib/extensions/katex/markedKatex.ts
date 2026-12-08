@@ -38,8 +38,16 @@ const AMS_NAMES = AMS_ENVIRONMENTS.flatMap((n) => [n, `${n}\\*`]).join('|')
 // own-line form (`$$\nx\n$$`) and the single-line form (`$$x$$`) that LLMs
 // emit constantly. Without this, `$$x = \frac{...}{2a}$$` survives as
 // paragraph text because the inline tokenizer also rejects `$$` openers.
-const blockBracketRule = /^\\\[\s*([\s\S]+?)\s*\\\](?:\n|$)/
-const blockDollarRule = /^\$\$\s*([\s\S]+?)\s*\$\$(?:\n|$)/
+//
+// The capture starts and ends on a non-space (`\S(?:[\s\S]*?\S)??`) so it can't
+// overlap the surrounding `\s*`. With the old `\s*([\s\S]+?)\s*` an unclosed
+// `$$` followed by a long run of spaces backtracked cubically (~20s at 5,000).
+//
+// The optional group is lazy (`??`) so a one-character body (`$$x$$`) is tried
+// as the bare `\S` first. A greedy `?` extends the capture before trying the
+// closer, which skips the body's own `$$` and ends the block at a later one.
+const blockBracketRule = /^\\\[\s*(\S(?:[\s\S]*?\S)??)\s*\\\](?:\n|$)/
+const blockDollarRule = /^\$\$\s*(\S(?:[\s\S]*?\S)??)\s*\$\$(?:\n|$)/
 const blockAmsRule = new RegExp(
     `^\\\\begin\\{(${AMS_NAMES})\\}[\\s\\S]+?\\\\end\\{\\1\\}(?:\\n|$)?`
 )
