@@ -1,7 +1,9 @@
+import { elapsed, LINEAR_BUDGET_MS } from '#lib/test/elapsed.js'
 import { Lexer, type Token } from 'marked'
 import { describe, expect, it } from 'vitest'
 import { lexAndClean } from './parse-and-cache.js'
 import {
+    extractAttributes,
     isFromUnterminatedHtmlBlock,
     isHtmlOpenTag,
     isUnterminatedHtmlBlock,
@@ -805,6 +807,55 @@ describe('Token Cleanup Utilities', () => {
                     source
                 ).toEqual(tokens)
             }
+        })
+    })
+
+    describe('hostile tag source', () => {
+        it('isHtmlOpenTag rejects a tag name followed by a long whitespace run quickly', () => {
+            const { result, ms } = elapsed(() => isHtmlOpenTag(`<div${' '.repeat(50_000)}`))
+            expect(result).toBeNull()
+            expect(ms).toBeLessThan(LINEAR_BUDGET_MS)
+        })
+
+        it('isHtmlOpenTag rejects many unclosed tag starts quickly', () => {
+            const { result, ms } = elapsed(() => isHtmlOpenTag(`> ${'<div '.repeat(30_000)}`))
+            expect(result).toBeNull()
+            expect(ms).toBeLessThan(LINEAR_BUDGET_MS)
+        })
+
+        it('isHtmlOpenTag still finds the first complete tag after unclosed starts', () => {
+            expect(isHtmlOpenTag('<a <b <i class="x"> <u')).toEqual({ tag: 'a', isOpening: true })
+            expect(isHtmlOpenTag('</em > <u')).toEqual({ tag: 'em', isOpening: false })
+            expect(isHtmlOpenTag('<a"> <b>')).toEqual({ tag: 'b', isOpening: true })
+        })
+
+        it('extractAttributes reads one very long attribute name quickly', () => {
+            const name = 'a'.repeat(50_000)
+            const { result, ms } = elapsed(() => extractAttributes(`<br ${name}>`))
+            expect(result).toEqual({ [name]: '' })
+            expect(ms).toBeLessThan(LINEAR_BUDGET_MS)
+        })
+
+        it('extractAttributes reads a long digit-and-letter name quickly', () => {
+            const name = 'a1'.repeat(25_000)
+            const { result, ms } = elapsed(() => extractAttributes(`<br ${name}>`))
+            expect(result).toEqual({ [name]: '' })
+            expect(ms).toBeLessThan(LINEAR_BUDGET_MS)
+        })
+
+        it('extractAttributes keeps its handling of names that do not start with a letter', () => {
+            expect(extractAttributes('<i 1abc="x" _def=\'y\' -g="z">')).toEqual({
+                abc: 'x',
+                def: 'y',
+                g: 'z'
+            })
+            expect(extractAttributes('<i 12="a=\'q\'">')).toEqual({ a: 'q' })
+            expect(extractAttributes('<i data-x="1" aria-label="a b" hidden>')).toEqual({
+                'data-x': '1',
+                'aria-label': 'a b',
+                hidden: ''
+            })
+            expect(extractAttributes('<div class="foo')).toEqual({ class: 'foo' })
         })
     })
 })
