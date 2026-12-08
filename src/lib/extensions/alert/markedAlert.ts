@@ -46,7 +46,12 @@ export function markedAlert(): MarkedExtension {
                 name: 'alert',
                 level: 'block',
                 start(src: string) {
-                    return src.match(/>\s*\[!/)?.index
+                    // Report only a marker the tokenizer could accept: `[!TYPE]`
+                    // closed and followed by a line break. Marked ends the
+                    // current paragraph at every index returned here, so a bare
+                    // `> [!` in prose would otherwise split the paragraph and,
+                    // repeated, re-lex the rest of the source each time.
+                    return src.match(/>\s*\[!\w+\]\n/)?.index
                 },
                 tokenizer(src: string) {
                     const match = src.match(

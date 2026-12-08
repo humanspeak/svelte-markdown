@@ -48,8 +48,17 @@ describe('markedKatex', () => {
 
         it('returns the earliest delimiter when multiple are present', () => {
             const def = getBlockDef()
-            // \\[ at 7, $$ at 19 — should pick 7
-            expect(def.start!.call({} as never, 'prefix \\[\nx\n\\] then $$y$$')).toBe(7)
+            // \\[ at 7, $$ at 20 — should pick 7
+            expect(def.start!.call({} as never, 'prefix \\[\nx\n\\]\nthen $$y$$')).toBe(7)
+        })
+
+        it('skips an opener that nothing after it could close', () => {
+            const def = getBlockDef()
+            // `\\]` must end a line, so the `\\[` at 7 can never match; $$ at 20 can.
+            expect(def.start!.call({} as never, 'prefix \\[\nx\n\\] then $$y$$')).toBe(20)
+            expect(def.start!.call({} as never, 'costs $$ today')).toBeUndefined()
+            expect(def.start!.call({} as never, 'open \\[ only')).toBeUndefined()
+            expect(def.start!.call({} as never, 'a \\begin{align} b')).toBeUndefined()
         })
 
         it('returns undefined when no delimiter is present', () => {

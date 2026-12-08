@@ -1,4 +1,4 @@
-import type { TokenizerExtension } from 'marked'
+import { Marked, type TokenizerExtension } from 'marked'
 import { describe, expect, it } from 'vitest'
 import { markedMermaid, type MarkedMermaidOptions } from './markedMermaid.js'
 
@@ -54,10 +54,10 @@ describe('markedMermaid', () => {
 
         it('should not match partial fence like ```mermaidx', () => {
             const def = getTokenizerDef()
-            // start() just checks for ```mermaid substring — it will match, but
-            // tokenizer() will reject it since ```mermaidx\n doesn't match the regex
+            // start() reports only what tokenizer() could accept, and
+            // ```mermaidx has no line break directly after "mermaid".
             const result = def.start!.call({} as never, '```mermaidx\ngraph TD\n```')
-            expect(result).toBe(0)
+            expect(result).toBeUndefined()
         })
     })
 
@@ -223,5 +223,24 @@ describe('markedMermaid', () => {
             expect(ext1).not.toBe(ext2)
             expect(ext1.extensions![0].name).toBe(ext2.extensions![0].name)
         })
+    })
+
+    describe('fence text that cannot open a diagram', () => {
+        it('start() ignores "```mermaid" with no line break directly after it', () => {
+            const def = getTokenizerDef()
+            expect(def.start!.call({} as never, 'text ```mermaid')).toBeUndefined()
+            expect(def.start!.call({} as never, '```mermaid```mermaid```mermaid')).toBeUndefined()
+            expect(def.start!.call({} as never, 'a ```mermaid b\n```mermaid\ngraph TD')).toBe(15)
+        })
+
+        it.each(['Use a ```mermaid fence for diagrams', 'Inline ```mermaid x``` sample'])(
+            'leaves %j exactly as Marked lexes it without the extension',
+            (source) => {
+                const strip = (tokens: unknown) => JSON.parse(JSON.stringify(tokens))
+                expect(strip(new Marked(markedMermaid()).lexer(source))).toEqual(
+                    strip(new Marked().lexer(source))
+                )
+            }
+        )
     })
 })
