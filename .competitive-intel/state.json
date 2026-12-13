@@ -1,17 +1,17 @@
 {
     "project": "@humanspeak/svelte-markdown",
-    "last_run": "2026-11-14",
+    "last_run": "2026-12-10",
     "run_type": "delta",
     "snapshot": {
-        "fetched_at": "2026-11-14T06:00:44Z",
+        "fetched_at": "2026-12-10T06:00:52Z",
         "project": "@humanspeak/svelte-markdown",
         "self": {
             "npm": "@humanspeak/svelte-markdown",
             "repo": "humanspeak/svelte-markdown",
-            "latest_version": "2.2.0",
-            "last_publish": "2026-10-28",
+            "latest_version": "2.4.2",
+            "last_publish": "2026-12-08",
             "first_publish": "2024-10-30",
-            "weekly_downloads": 45884,
+            "weekly_downloads": 66809,
             "peer_deps": {
                 "pele": ">=1.10.1",
                 "katex": ">=0.16.0",
@@ -23,11 +23,60 @@
             },
             "svelte_peer": "^5.0.0",
             "error": null,
-            "stars": 145,
+            "stars": 147,
             "archived": false,
-            "pushed_at": "2026-10-28",
-            "last_release": "2026-10-28",
+            "pushed_at": "2026-12-08",
+            "last_release": "2026-12-08",
             "recent_releases": [
+                {
+                    "version": "v2.4.2",
+                    "date": "2026-12-08",
+                    "notes": "Changes in this Release\nfix: remove quadratic scans on unclosed delimiters and malformed tags\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/425)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.4.2"
+                },
+                {
+                    "version": "v2.4.1",
+                    "date": "2026-12-08",
+                    "notes": "Changes in this Release\nfix(katex): stop cubic backtracking in block math rules\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/424)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.4.1"
+                },
+                {
+                    "version": "v2.4.0",
+                    "date": "2026-12-04",
+                    "notes": "Changes in this Release",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.4.0"
+                },
+                {
+                    "version": "v2.3.2",
+                    "date": "2026-12-04",
+                    "notes": "Changes in this Release\nchore(deps): update dependencies, upgrade trunk, refresh benchmark\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/422)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.3.2"
+                },
+                {
+                    "version": "v2.3.1",
+                    "date": "2026-12-03",
+                    "notes": "Changes in this Release\nFix: Inline code spans removing ticks\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/416)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.3.1"
+                },
+                {
+                    "version": "v2.3.0",
+                    "date": "2026-11-15",
+                    "notes": "Changes in this Release\nfeat(sanitize): sanitize srcset candidates and add allowUrlPrefixes\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/419)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.3.0"
+                },
+                {
+                    "version": "v2.2.1",
+                    "date": "2026-11-14",
+                    "notes": "Changes in this Release\nfix(parser): cap nesting depth so nested input cannot overflow the stack\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/418)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.2.1"
+                },
                 {
                     "version": "v2.2.0",
                     "date": "2026-10-28",
@@ -83,55 +132,6 @@
                     "notes": "Changes in this Release\nfeat: engine-agnostic HighlightedCode with Shiki and TanStack engines\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/394)",
                     "notes_truncated": false,
                     "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.9.5"
-                },
-                {
-                    "version": "v1.9.4",
-                    "date": "2026-09-27",
-                    "notes": "Changes in this Release\nperf: replace heading snapshots with a reversible slugger log\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/393)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.9.4"
-                },
-                {
-                    "version": "v1.9.3",
-                    "date": "2026-09-25",
-                    "notes": "Changes in this Release\nchore: update dependencies and GitHub Actions\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/392)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.9.3"
-                },
-                {
-                    "version": "v1.9.1",
-                    "date": "2026-09-14",
-                    "notes": "Changes in this Release\nfix: recover images and correct footnote parsing and navigation\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/389)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.9.1"
-                },
-                {
-                    "version": "v1.9.0",
-                    "date": "2026-08-28",
-                    "notes": "Changes in this Release\nrefactor(html): canonicalize tag names and close remaining #383 gaps\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/385)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.9.0"
-                },
-                {
-                    "version": "v1.8.8",
-                    "date": "2026-08-25",
-                    "notes": "Changes in this Release\nfix(streaming): code fence splitting and marked options pollution\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/381)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.8.8"
-                },
-                {
-                    "version": "v1.8.7",
-                    "date": "2026-08-18",
-                    "notes": "Changes in this Release\ndocs(blog): add Svelte markdown guides\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/380)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.8.7"
-                },
-                {
-                    "version": "v1.8.6",
-                    "date": "2026-08-10",
-                    "notes": "Changes in this Release\ndocs(compare): add Streamdown and refresh competitors\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/376)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.8.6"
                 }
             ]
         },
@@ -143,7 +143,7 @@
                 "latest_version": "0.4.1",
                 "last_publish": "2023-12-25",
                 "first_publish": "2020-04-21",
-                "weekly_downloads": 65780,
+                "weekly_downloads": 40905,
                 "peer_deps": {
                     "svelte": "^4.0.0"
                 },
@@ -161,15 +161,15 @@
                 "latest_version": "5.0.2",
                 "last_publish": "2025-08-09",
                 "first_publish": "2022-04-09",
-                "weekly_downloads": 33197,
+                "weekly_downloads": 37585,
                 "peer_deps": {
                     "svelte": "^5.1.3"
                 },
                 "svelte_peer": "^5.1.3",
                 "error": null,
-                "stars": 354,
+                "stars": 353,
                 "archived": false,
-                "pushed_at": "2026-10-30",
+                "pushed_at": "2026-12-09",
                 "last_release": "2025-08-09",
                 "recent_releases": []
             }
@@ -181,13 +181,13 @@
                 "latest_version": "5.1.1",
                 "last_publish": "2026-11-08",
                 "first_publish": "2025-09-08",
-                "weekly_downloads": 136611,
+                "weekly_downloads": 161547,
                 "peer_deps": {
                     "svelte": "^5.0.0"
                 },
                 "svelte_peer": "^5.0.0",
                 "error": null,
-                "stars": 108,
+                "stars": 111,
                 "archived": false,
                 "pushed_at": "2026-11-08",
                 "last_release": "2026-09-14",
@@ -253,15 +253,12 @@
             {
                 "npm": "@comark/svelte",
                 "repo": null,
-                "latest_version": "0.9.2",
-                "last_publish": "2026-11-12",
+                "latest_version": "0.10.0",
+                "last_publish": "2026-12-03",
                 "first_publish": "2026-03-23",
-                "weekly_downloads": 3198,
+                "weekly_downloads": 4213,
                 "peer_deps": {
-                    "katex": "^0.19.1",
-                    "shiki": "^4.6.0",
-                    "svelte": "^5.57.1",
-                    "beautiful-mermaid": "^1.1.3"
+                    "svelte": "^5.57.1"
                 },
                 "svelte_peer": "^5.57.1",
                 "error": null,
@@ -274,13 +271,6 @@
         ]
     },
     "open_gaps": [
-        {
-            "gap": "URL prefix allowlists (allowedLinkPrefixes/allowedImagePrefixes) + srcset sanitization against prompt-injection exfiltration",
-            "held_by": "svelte-streamdown, @comark/svelte",
-            "why": "streamdown 5.1.0/5.1.1 judge //host and /\\host by real host; comark 0.9.2 runs vercel-labs/markdown-sanitizers 165 fixtures. Our default is protocol-only, passes //host as relative, and doesn't sanitize srcset",
-            "worth_doing": "low-medium — decision ticket HUM-162; srcset fix is cheap, helper over sanitizeUrl hook",
-            "first_seen": "2026-11-14"
-        },
         {
             "gap": "inline-code syntax highlighting (Shiki/Rangi on codespans)",
             "held_by": "@comark/svelte",
@@ -298,7 +288,7 @@
             "gap": "streaming presentation layer (citation UI, MDX-style components, table fullscreen, code line numbers, height caps)",
             "held_by": "svelte-streamdown",
             "why": "batteries-included AI chat UIs get these in-box; our position is deliberately lower-level/unstyled",
-            "worth_doing": "watch-not-build unless users ask; reveal animations shipped v2.1.0 (closed_gaps: streaming-reveal-animations); streamdown DL 136.6k vs our 45.9k (2026-11-14)"
+            "worth_doing": "watch-not-build unless users ask; reveal animations shipped v2.1.0 (closed_gaps: streaming-reveal-animations); comark 0.10.0 composable effects array (caret/fade/typewriter/pace); streamdown DL 161.5k vs our 66.8k (2026-12-10)"
         },
         {
             "gap": "D2 diagrams, infographics, stream-diffs code blocks",
@@ -335,32 +325,55 @@
             "resolution": "shipped",
             "how": "v2.2.0 MermaidEngine contract + extensions/mermaid-pele (sync pele/core) + markedMermaid({ renderOpenFences: true }) live open-fence diagrams (#413)",
             "announced": true
+        },
+        {
+            "id": "url-prefix-allowlist-srcset",
+            "gap": "URL prefix allowlists (allowedLinkPrefixes/allowedImagePrefixes) + srcset sanitization against prompt-injection exfiltration",
+            "opened": "2026-11-14",
+            "closed": "2026-11-18",
+            "resolution": "shipped",
+            "how": "v2.3.0 (#419): srcset/imagesrcset candidates sanitized by default via sanitizeUrl (sanitizeSrcset export) + allowUrlPrefixes() helper matching URLs as the browser parses them",
+            "announced": true
+        },
+        {
+            "id": "deep-nesting-cap",
+            "gap": "deep-nesting stack overflow (svelte-streamdown 5.0.1 capped nesting depth)",
+            "opened": "2026-11-08",
+            "closed": "2026-11-18",
+            "resolution": "shipped",
+            "how": "v2.2.1 (#418): maxNestingDepth option (default 16) with plain-text fallback + lexer overflow fallback, cross-browser E2E tests",
+            "announced": true
         }
     ],
     "compare_validation": {
         "svelte-streamdown": {
             "validated_against_version": "5.1.1",
-            "validated_on": "2026-11-14",
-            "benchmark_measured_against": "5.0.0 (measured 2026-10-28, #413)",
-            "benchmark_valid": false,
+            "validated_on": "2026-12-10",
+            "benchmark_measured_against": "5.1.1 (measured 2026-12-03, #422)",
+            "benchmark_valid": true,
             "findings": [
-                "Benchmark stale: measured vs 5.0.0, latest 5.1.1 (completer + parser changes) (HUM-131)",
                 "Mermaid row undersells v2.2.0 pele + live streaming diagrams (HUM-104)"
             ],
-            "findings_status": "HUM-131 noted 2026-11-14 (5.1.1). Safe Links row still accurate; inline mode flips no row."
+            "findings_status": "HUM-104 still open (Mermaid row unchanged on main fc6735c)."
         },
         "svelte-exmarkdown": {
             "validated_against_version": "5.0.2",
-            "validated_on": "2026-11-14"
+            "validated_on": "2026-12-10"
         },
         "svelte-markdown": {
             "validated_against_version": "0.4.1",
-            "validated_on": "2026-11-14"
+            "validated_on": "2026-12-10"
         },
         "@comark/svelte": {
-            "validated_against_version": "0.9.2",
-            "validated_on": "2026-11-14",
-            "note": "no vs page; 0.9.2 sanitizer hardening -> HUM-162"
+            "validated_against_version": "0.10.0",
+            "validated_on": "2026-12-10",
+            "note": "no vs page; 0.10.0 security() on by default, plugins split into @comark/plugin-*, caret -> effects array, external-links + pierre-highlights plugins. No new gap."
+        },
+        "parser-download-figures": {
+            "validated_on": "2026-12-10",
+            "findings": [
+                "vs-marked says 63M+ (marked 148.3M/wk); vs-markdown-it says 27M+ (44.6M/wk) (HUM-247)"
+            ]
         }
     },
     "watch_candidates": [
@@ -368,10 +381,10 @@
             "npm": "markstream-svelte",
             "first_seen": "2026-08-11",
             "status": "active-watch-candidate",
-            "note": "2.0.26; weekly DL 490. Under the ~1.5k promotion bar.",
-            "latest_version": "2.0.26",
-            "weekly_downloads": 490,
-            "checked_on": "2026-11-14"
+            "note": "2.0.35; weekly DL 375. Under the ~1.5k promotion bar.",
+            "latest_version": "2.0.35",
+            "weekly_downloads": 375,
+            "checked_on": "2026-12-10"
         },
         {
             "npm": "@markdown-ui/svelte",
@@ -387,8 +400,8 @@
             "status": "parked",
             "note": "Likely org fork; 0.5.0 last published 2025-05-16. Jumped to ~11.5k (2026-11-14) with no new publish — single-org consumption; still parked.",
             "latest_version": "0.5.0",
-            "weekly_downloads": 11462,
-            "checked_on": "2026-11-14"
+            "weekly_downloads": 8130,
+            "checked_on": "2026-12-10"
         },
         {
             "npm": "@immich/svelte-markdown-preprocess",
@@ -404,33 +417,48 @@
             "first_seen": "2026-10-28",
             "status": "parked",
             "note": "Svelte 5 streaming renderer, 1.0.2; ~223 weekly DL (pkgstats). Too small to track.",
-            "checked_on": "2026-11-14",
+            "checked_on": "2026-12-10",
             "latest_version": "1.0.2",
-            "weekly_downloads": 33
+            "weekly_downloads": 53
         },
         {
             "npm": "@generative-dom/svelte",
             "first_seen": "2026-10-28",
             "status": "parked",
             "note": "0.1.0 wrapper (Svelte 4+5); ~31 weekly DL. Too small to track.",
-            "checked_on": "2026-11-08",
+            "checked_on": "2026-11-24",
             "latest_version": "0.4.0",
-            "weekly_downloads": 2
+            "weekly_downloads": 4
         }
     ],
     "seo": {
         "export_date": "2026-10-23",
-        "trends_latest_date": "2026-11-10",
+        "trends_latest_date": "2026-12-07",
         "striking_distance": [
             {
                 "query": "tiptap svelte",
-                "impressions": 646,
-                "position": 15.07
+                "impressions": 804,
+                "position": 14.69
             },
             {
                 "query": "svelte markdown",
-                "impressions": 543,
-                "position": 9.6
+                "impressions": 602,
+                "position": 8.95
+            },
+            {
+                "query": "tiptap markdown",
+                "impressions": 452,
+                "position": 19.96
+            },
+            {
+                "query": "markdown playground",
+                "impressions": 260,
+                "position": 9.92
+            },
+            {
+                "query": "svelte custom renderer",
+                "impressions": 233,
+                "position": 7.25
             },
             {
                 "query": "\"milkdown\" \"javascript:\" xss",
@@ -438,108 +466,83 @@
                 "position": 7.11
             },
             {
-                "query": "markdown playground",
-                "impressions": 180,
-                "position": 10.25
-            },
-            {
                 "query": "svelte markdown renderer",
-                "impressions": 172,
-                "position": 6.14
-            },
-            {
-                "query": "svelte custom renderer",
-                "impressions": 138,
-                "position": 7.45
-            },
-            {
-                "query": "@humanspeak/svelte-markdown",
-                "impressions": 132,
-                "position": 4.38
-            },
-            {
-                "query": "svelte-markdown",
-                "impressions": 120,
-                "position": 9.97
-            },
-            {
-                "query": "svelte markdown editor",
-                "impressions": 106,
-                "position": 11.14
-            },
-            {
-                "query": "svelte tiptap",
-                "impressions": 104,
-                "position": 16.98
-            },
-            {
-                "query": "svelte marked",
-                "impressions": 94,
-                "position": 10.15
+                "impressions": 195,
+                "position": 5.65
             },
             {
                 "query": "mdsvex",
-                "impressions": 87,
-                "position": 15.87
+                "impressions": 142,
+                "position": 14.33
             },
             {
-                "query": "svelte-exmarkdown",
-                "impressions": 85,
-                "position": 11.05
+                "query": "@humanspeak/svelte-markdown",
+                "impressions": 138,
+                "position": 4.28
             },
             {
-                "query": "svelte render markdown",
-                "impressions": 77,
-                "position": 7.42
+                "query": "svelte tiptap",
+                "impressions": 137,
+                "position": 16.55
             },
             {
-                "query": "markdown svelte",
-                "impressions": 76,
-                "position": 6.34
+                "query": "svelte-markdown",
+                "impressions": 127,
+                "position": 9.56
+            },
+            {
+                "query": "svelte markdown editor",
+                "impressions": 123,
+                "position": 10.84
+            },
+            {
+                "query": "svelte marked",
+                "impressions": 100,
+                "position": 9.83
             }
         ],
         "underperforming_pages": [
             {
-                "page": "/docs/migration",
-                "impressions": 60,
-                "position": 6.05,
-                "ctr": 0
-            },
-            {
-                "page": "/blog/rendering-markdown-in-svelte",
-                "impressions": 58,
-                "position": 8.03,
-                "ctr": 0
-            },
-            {
-                "page": "/docs/advanced/tree-shaking",
-                "impressions": 58,
-                "position": 6.48,
-                "ctr": 0
-            },
-            {
-                "page": "/docs",
-                "impressions": 56,
-                "position": 7.91,
-                "ctr": 0
+                "page": "/examples/mermaid",
+                "impressions": 778,
+                "position": 10.8,
+                "ctr": 0.0026
             },
             {
                 "page": "/compare/vs-tiptap",
-                "impressions": 1880,
-                "position": 15.83,
-                "ctr": 0.0016
+                "impressions": 556,
+                "position": 16.1,
+                "ctr": 0.0036
+            },
+            {
+                "page": "/compare",
+                "impressions": 386,
+                "position": 6.4,
+                "ctr": 0
+            },
+            {
+                "page": "/blog/preventing-markdown-xss-in-svelte",
+                "impressions": 95,
+                "position": 15.7,
+                "ctr": 0
             },
             {
                 "page": "/compare/vs-bytemd",
-                "impressions": 712,
-                "position": 8.3,
-                "ctr": 0.0028
+                "impressions": 91,
+                "position": 10.8,
+                "ctr": 0
+            },
+            {
+                "page": "/docs/advanced/streaming-benchmarks",
+                "impressions": 87,
+                "position": 17.0,
+                "ctr": 0
             },
             {
                 "page": "/compare/vs-marked",
-                "impressions": 694,
-                "position": 10.39,
-                "ctr": 0.0029
+                "impressions": 77,
+                "position": 13.2,
+                "ctr": 0
             }
         ],
         "recommendations_open": [
@@ -550,35 +553,51 @@
             "add high-impression GSC queries to config.seo.tracked_keywords (milkdown-xss cluster, svelte markdown editor, markdown playground, svelte-exmarkdown, svelte streamdown)",
             "dedicated markdown-XSS page exists (/blog/preventing-markdown-xss-in-svelte) but 0 impressions — ticket HUM-72 / HUM-174",
             "get blog guides + vs-svelte-streamdown indexed/linked; add /docs to sitemap — ticket HUM-174",
-            "vs-tiptap / vs-marked / vs-svelte-exmarkdown title rewrites live 2026-10-28 — measuring (HUM-3/4/5, ready 2026-11-25)",
-            "target diagram queries (svelte sequence/uml diagram) with /docs/advanced/mermaid"
+            "title rewrites measured 2026-11-30: vs-tiptap no_change (HUM-3), vs-marked insufficient_volume re-check 2026-12-12 (HUM-4), vs-svelte-exmarkdown unmeasurable (HUM-5)",
+            "update vs-marked / vs-markdown-it download figures (marked 148.3M, markdown-it 44.6M) — ticket HUM-247",
+            "/examples/mermaid title/timeline live 2026-12-03 — measuring, marker 82b39a02 ready 2026-12-31 (HUM-183)"
         ],
-        "sitemap_without_impressions": 15,
+        "sitemap_without_impressions": 18,
         "queryhippo_window": {
-            "current": "2026-10-14..2026-11-10",
-            "clicks": 41,
-            "impressions": 2519,
-            "position": 10.07,
-            "evidence": "66664427-325a-4953-8e06-4361347c14b4"
+            "current": "2026-11-10..2026-12-07",
+            "clicks": 46,
+            "impressions": 5702,
+            "position": 17.4,
+            "evidence": "81956759-26fd-4da8-ac1b-ab31d4ad19fd"
         },
-        "no_longer_observed_pages": ["https://markdown.svelte.page/examples/code-formatting"],
-        "new_queries": ["svelte uml diagram"],
-        "not_in_sitemap": ["https://markdown.svelte.page/docs"],
-        "source": "queryhippo"
+        "no_longer_observed_pages": [],
+        "new_queries": [
+            "svelte class diagram (14->37, pos 11.8)",
+            "svelte sequence diagram (35->79)",
+            "mermaid timeline example markdown (15->58)"
+        ],
+        "not_in_sitemap": [
+            "https://markdown.svelte.page/docs"
+        ],
+        "source": "queryhippo",
+        "opportunities_evidence": {
+            "page": "f9a6a21f-eb36-49d1-9ffd-676b1cfeeb66",
+            "query": "52127772-ead1-41fc-98ec-92b39bc6ff99",
+            "tracked": "a33d2936-8829-4895-a4d6-c315b5c26185"
+        },
+        "striking_distance_evidence": "76b1634a-92d0-4803-9af6-d9b9a23eae75",
+        "tracked_trends_evidence": "918fb36a-5847-487d-9a2f-02142cd07896",
+        "page_opportunities_evidence": "495cba4c-4d66-42ff-add0-78bc1f95f09a"
     },
     "queryhippo": {
         "property_id": "ddec69ab-5b6d-4264-95a0-c7e8c606de80",
-        "last_evidence_id": "3b20b9d7-fde1-4917-9b07-667586b3195f",
-        "data_as_of": "2026-11-10"
+        "last_evidence_id": "81956759-26fd-4da8-ac1b-ab31d4ad19fd",
+        "data_as_of": "2026-12-07"
     },
     "tickets": {
-        "last_checked": "2026-11-14",
+        "last_checked": "2026-12-10",
         "instance_rebuilt": "2026-10-24 — prior HUM-70..HUM-199 tickets no longer exist; refiled top 5",
         "known": {
             "vs-streamdown-perf-baseline": {
                 "identifier": "HUM-131",
-                "status": "todo",
-                "refiled_from": "HUM-2"
+                "status": "done",
+                "refiled_from": "HUM-2",
+                "closed_by": "digest 2026-12-06 (#422)"
             },
             "vs-tiptap-title-meta": {
                 "identifier": "HUM-3",
@@ -586,7 +605,7 @@
                 "change": {
                     "id": "4dc9b069-55eb-41a8-87b2-8d24873282b6",
                     "ready_on": "2026-11-25",
-                    "verdict": null
+                    "verdict": "no_change"
                 }
             },
             "vs-marked-title-meta": {
@@ -595,7 +614,9 @@
                 "change": {
                     "id": "4e9f9eeb-e481-4f80-90d0-594b0ba63d8b",
                     "ready_on": "2026-11-25",
-                    "verdict": null
+                    "verdict": "insufficient_volume",
+                    "recheck_window_days": 45,
+                    "recheck_on": "2026-12-12"
                 }
             },
             "vs-svelte-exmarkdown-title-meta": {
@@ -604,7 +625,7 @@
                 "change": {
                     "id": "cbf200af-60cb-4aae-a4cf-a6f11039b0c3",
                     "ready_on": "2026-11-25",
-                    "verdict": null
+                    "verdict": "insufficient_volume (no_impressions_in_a_window — unmeasurable)"
                 }
             },
             "seo-markdown-xss-page": {
@@ -625,12 +646,27 @@
             },
             "gap-nesting-depth-cap": {
                 "identifier": "HUM-132",
-                "status": "todo",
-                "note": "WIP on local fix/nesting-depth-cap (2026-11-14); close on merge to main"
+                "status": "done",
+                "closed_by": "digest 2026-11-18 (#418)"
             },
             "gap-url-prefix-allowlist": {
                 "identifier": "HUM-162",
-                "status": "todo"
+                "status": "done",
+                "closed_by": "digest 2026-11-18 (#419)"
+            },
+            "seo-examples-mermaid-diagram-queries": {
+                "identifier": "HUM-183",
+                "status": "todo",
+                "change": {
+                    "id": "82b39a02-2bc8-4e48-8481-bca137dc114a",
+                    "ready_on": "2026-12-31",
+                    "verdict": null
+                }
+            },
+            "vs-pages-parser-download-figures": {
+                "identifier": "HUM-247",
+                "status": "todo",
+                "created": "2026-11-30"
             }
         },
         "pending_refile": [],
