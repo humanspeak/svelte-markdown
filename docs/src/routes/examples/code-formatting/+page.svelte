@@ -9,7 +9,7 @@
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import PrettierExtension from '#lib/examples/code-formatting/demos/PrettierExtension.svelte'
     import SnippetRendered from '#lib/examples/code-formatting/demos/SnippetRendered.svelte'
-    import { Code, Package, Puzzle, Tag, Wrench } from '@lucide/svelte'
+    import { BookOpen, Code, Package, Puzzle, Tag, Wrench } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -78,6 +78,17 @@
             <span>
                 Best when you ingest raw, unformatted code (e.g. agent output) and want consistent
                 code-block presentation.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                See the <a class="underline" href="/docs/advanced/marked-extensions">
+                    marked extensions guide
+                </a>
+                for async <code>walkTokens</code> setup, or
+                <a class="underline" href="/docs/renderers/snippet-overrides">snippet overrides</a> for
+                inline code wrappers.
             </span>
         </li>
     </ul>

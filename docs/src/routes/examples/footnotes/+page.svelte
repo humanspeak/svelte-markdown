@@ -81,7 +81,15 @@
             <BookOpen />
             <span>
                 Best for long-form / academic writing where footnote styling should stay identical
-                across every page.
+                across every page. See the <a
+                    class="underline"
+                    href="/docs/advanced/marked-extensions"
+                >
+                    marked extensions guide
+                </a>
+                and
+                <a class="underline" href="/docs/renderers/snippet-overrides">snippet overrides</a>
+                docs for wiring custom token renderers.
             </span>
         </li>
     </ul>

@@ -209,7 +209,7 @@ The built-in sanitizer covers URL protocols and event handlers, but some classes
 - **Less common URL attributes are not sanitized.** Only `href`, `src`, `action`, `formaction`, `cite`, `data`, `poster`, and the candidates in `srcset`/`imagesrcset` flow through `sanitizeUrl`. Attributes such as `ping` or `background` pass through unchanged. Provide a custom `sanitizeAttributes` if you need broader coverage.
 - **No bundled DOM sanitizer.** By design, the package does not ship DOMPurify or equivalent. For fully untrusted input, layer one on top of the defaults below.
 
-For trusted sources like your own AI agent output, the built-in defaults are typically sufficient. For arbitrary user-generated markdown, combine the defaults with HTML tag filtering and/or external sanitization.
+For trusted sources like your own [AI agent output](/docs/advanced/agent-output), the built-in defaults are typically sufficient. For arbitrary user-generated markdown, combine the defaults with HTML tag filtering and/or external sanitization.
 
 ## Blocking HTML in Markdown
 
@@ -303,6 +303,8 @@ For applications that require additional protection, you can sanitize the markdo
 
 ### Using DOMPurify (Combined with Built-in Sanitization)
 
+If you want a Svelte 5-native wrapper around DOMPurify that handles SSR and client-side HTML sanitization with a reactive component API, check out [`@humanspeak/svelte-purify`](https://purify.svelte.page). You can also call DOMPurify directly on raw input before passing it to `SvelteMarkdown`:
+
 ```svelte
 <script>
     import SvelteMarkdown from '@humanspeak/svelte-markdown'
@@ -371,6 +373,8 @@ This means dangerous content is visible but inert. For untrusted input you shoul
 
 ## Related
 
+- [AI Agent Output](/docs/advanced/agent-output) -- streaming agent HTML and custom tag routing with safe defaults
 - [Allow/Deny Filtering](/docs/advanced/allow-deny) -- detailed filtering function documentation
 - [HTML Renderers](/docs/renderers/html-renderers) -- all HTML tag renderers
 - [HTML Filtering Examples](/docs/examples/html-filtering) -- practical filtering examples
+- [@humanspeak/svelte-purify](https://purify.svelte.page) -- DOMPurify-backed HTML sanitization for Svelte 5

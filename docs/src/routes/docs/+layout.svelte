@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { DocsLayoutV2 } from '@humanspeak/docs-kit'
+    import { DocsLayoutV2, PagerV2, type PagerItem } from '@humanspeak/docs-kit'
     import { docsConfig } from '#lib/docs-config.js'
     import { buildBreadcrumbs, docsSections, headerNav } from '#lib/docsNav.js'
     import favicon from '#lib/assets/logo.svg'
@@ -36,6 +36,17 @@
             a: 'Yes — that is the primary use case. The streaming mode accepts `{ value, offset }` chunk patches that can arrive out of order, sanitization runs per token before render (so a javascript: URL or on*= handler emitted mid-stream is blocked before the DOM sees it), and partial HTML blocks reconcile correctly as the closing tag arrives. Per-frame work lands around 2–3 ms on mixed prose (p95 under 5 ms), measured against a fresh parse for parity — well inside the 60fps budget.'
         }
     ]
+
+    // Ordered walk of the `/docs/*` sidebar entries = the pager's collection.
+    // `№` numbering and prev/next order come straight from `docsSections`.
+    const pagerItems: PagerItem[] = docsSections.flatMap((section) =>
+        section.items
+            .filter((item) => item.href.startsWith('/docs'))
+            .map((item) => ({
+                href: item.href,
+                label: `${item.title}.`
+            }))
+    )
 </script>
 
 <DocsLayoutV2
@@ -52,4 +63,9 @@
     sitemapManifest={sitemapManifest as Record<string, string>}
 >
     {@render children()}
+    {#snippet pager()}
+        <!-- DocsLayoutV2 hosts this full-width at the bottom of the main column,
+             flush above the footer, with the brut tokens but no separate background. -->
+        <PagerV2 items={pagerItems} counterLabel="doc" ariaLabel="Docs pagination" />
+    {/snippet}
 </DocsLayoutV2>

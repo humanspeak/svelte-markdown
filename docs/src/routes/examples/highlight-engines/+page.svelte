@@ -8,7 +8,7 @@
     import { demoCodeSample } from '#lib/demo-loaders.js'
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import StreamingSideBySide from '#lib/examples/highlight-engines/demos/StreamingSideBySide.svelte'
-    import { Gauge, Highlighter, Package, Palette, Zap } from '@lucide/svelte'
+    import { BookOpen, Gauge, Highlighter, Package, Palette, Zap } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -84,6 +84,14 @@
                 Both engines are opt-in peers. Importing the renderer alone bundles neither; the
                 core
                 <code>SvelteMarkdown</code> bundle stays engine-free (enforced by the tree-shaking guard).
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a class="underline" href="/docs/advanced/syntax-highlighting">
+                    syntax highlighting guide
+                </a> for Shiki and TanStack Highlight setup, theming, and custom engines.
             </span>
         </li>
     </ul>

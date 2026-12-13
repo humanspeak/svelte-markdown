@@ -23,7 +23,7 @@ description: Render AI chat responses in real time with @humanspeak/svelte-markd
 
 `@humanspeak/svelte-markdown` handles real-time streaming from Large Language Models (LLMs) like ChatGPT, Claude, Gemini, and other AI assistants out of the box. As tokens arrive via Server-Sent Events (SSE) or WebSocket connections, you can write them directly to the component instance with `writeChunk()` and the rendered markdown updates instantly.
 
-This is also the path for rendering streaming agent output that mixes markdown with rich HTML (designs, dashboards, interactive artifacts). Built-in sanitization runs per token as it is emitted, so a partial `<script>` or `<a href="javascript:...">` arriving mid-stream is sanitized before render. Half-open tags buffer until the parser sees enough to emit a well-formed token, so progressive HTML renders without flicker.
+This is also the path for [rendering streaming agent output](/docs/advanced/agent-output) that mixes markdown with rich HTML (designs, dashboards, interactive artifacts). Built-in sanitization runs per token as it is emitted, so a partial `<script>` or `<a href="javascript:...">` arriving mid-stream is sanitized before render. Half-open tags buffer until the parser sees enough to emit a well-formed token, so progressive HTML renders without flicker.
 
 ## How It Works
 
@@ -559,7 +559,7 @@ Absolute milliseconds are machine-specific (Intel i7-6700K in this capture); the
 
 The renderer's own work does not grow with document length. Streaming the same 2 KB tail after a closed prefix of 24 KB, 96 KB and 384 KB, the parser plus render work per frame was 1.4 ms at 24 KB and 1.9 ms at 384 KB. What does grow is the browser's style and layout pass over the whole document, which the benchmark forces on every frame (total average work 1.8 ms, 3.5 ms and 13.6 ms at those sizes). A real page pays layout only for the region that changed, and long conversations should split completed messages into their own components anyway (see below).
 
-For a comparison with another streaming renderer under the same method, see [Svelte Streamdown vs Svelte Markdown](/compare/vs-svelte-streamdown).
+For the full methodology, multi-suite results, and reproduction commands, see [Streaming Benchmarks](/docs/advanced/streaming-benchmarks). For a comparison with another streaming renderer under the same method, see [Svelte Streamdown vs Svelte Markdown](/compare/vs-svelte-streamdown).
 
 ## Best Practices
 
@@ -597,6 +597,8 @@ When displaying a conversation with multiple messages, previously completed mess
 {/each}
 ```
 
+For long-running chat transcripts with hundreds of streamed messages, pair `SvelteMarkdown` with [`@humanspeak/svelte-virtual-chat`](https://virtualchat.svelte.page) for a virtualized chat viewport purpose-built for LLM conversations.
+
 ### 3. Debounce for Extremely Fast Streams
 
 With `streaming={true}` this is already done for you: incoming updates are coalesced and applied once per animation frame, which is why four updates per frame cost about the same as one in the table above. If you render without `streaming` and your LLM stream is unusually fast (100+ tokens/second), you can batch updates yourself using `requestAnimationFrame`:
@@ -631,8 +633,11 @@ Experiment with different streaming speeds, jitter, chunk modes, and websocket-s
 
 ## Related
 
+- [AI Agent Output](/docs/advanced/agent-output) -- rendering mixed markdown and HTML from coding agents with custom tag routing
+- [Streaming Benchmarks](/docs/advanced/streaming-benchmarks) -- full per-frame benchmark methodology, numbers, and caveats
 - [Security](/docs/advanced/security) -- XSS defaults applied per token during streaming
 - [Token Caching](/docs/advanced/token-caching) -- cache parsed tokens for instant re-renders
 - [Getting Started](/docs/getting-started) -- installation and basic usage
 - [SvelteMarkdown API](/docs/api/svelte-markdown) -- full prop reference
+- [@humanspeak/svelte-virtual-chat](https://virtualchat.svelte.page) -- virtualized chat viewport for LLM conversations
 - [ModelPricing.ai](https://modelpricing.ai) -- LLM pricing estimation API for cost tracking

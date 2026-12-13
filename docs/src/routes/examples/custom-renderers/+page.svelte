@@ -9,7 +9,7 @@
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import DefaultRenderers from '#lib/examples/custom-renderers/demos/DefaultRenderers.svelte'
     import FilteredRenderers from '#lib/examples/custom-renderers/demos/FilteredRenderers.svelte'
-    import { Filter, Layers, Sparkles, Wrench } from '@lucide/svelte'
+    import { BookOpen, Filter, Layers, Sparkles, Wrench } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -72,6 +72,14 @@
                 opt-in needed.
             </span>
         </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a class="underline" href="/docs/renderers/custom-renderers">
+                    custom renderers guide
+                </a> for prop signatures and component overrides.
+            </span>
+        </li>
     </ul>
 {/snippet}
 {#snippet defaultCode()}
@@ -104,6 +112,14 @@
             <span>
                 Use to strip features the source supports but you don't want — e.g. no code blocks
                 in chat bubbles, no tables in mobile previews.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                See the <a class="underline" href="/docs/advanced/allow-deny">
+                    allow/deny filtering guide
+                </a> for all six allowlist and blocklist helpers.
             </span>
         </li>
     </ul>

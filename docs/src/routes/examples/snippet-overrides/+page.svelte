@@ -9,7 +9,7 @@
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import DefaultRendering from '#lib/examples/snippet-overrides/demos/DefaultRendering.svelte'
     import WithSnippets from '#lib/examples/snippet-overrides/demos/WithSnippets.svelte'
-    import { Code, Layers, Paintbrush, Sparkles } from '@lucide/svelte'
+    import { BookOpen, Code, Layers, Paintbrush, Sparkles } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -111,6 +111,15 @@
             <span>
                 Snippets are fully typed and take precedence over component renderers — perfect for
                 one-off layout tweaks per page.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                See every container, leaf, and HTML snippet prop in the
+                <a class="underline" href="/docs/renderers/snippet-overrides">
+                    snippet overrides guide
+                </a>.
             </span>
         </li>
     </ul>

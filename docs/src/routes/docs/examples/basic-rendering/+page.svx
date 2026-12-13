@@ -319,6 +319,7 @@ npm install @humanspeak/svelte-markdown
 
 ## Related
 
+- [Usage Examples Overview](/docs/examples) -- all walkthrough examples and quick-reference recipes
 - [Getting Started](/docs/getting-started) -- installation and setup
 - [SvelteMarkdown API](/docs/api/svelte-markdown) -- full component reference
 - [Inline Rendering Examples](/docs/examples/inline-rendering) -- using `isInline`

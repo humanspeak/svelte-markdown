@@ -8,7 +8,7 @@
     import { demoCodeSample } from '#lib/demo-loaders.js'
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import AgentConsole from '#lib/examples/agent-output/demos/AgentConsole.svelte'
-    import { Shield, ShieldCheck, ShieldOff, Zap } from '@lucide/svelte'
+    import { BookOpen, Shield, ShieldCheck, ShieldOff, Zap } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -77,6 +77,16 @@
             <span>
                 Streaming-aware — every chunk is sanitized as it arrives, not after the document
                 completes.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a class="underline" href="/docs/advanced/agent-output">
+                    AI agent output guide
+                </a>
+                and <a class="underline" href="/docs/advanced/security">security reference</a> for sanitizer
+                configuration.
             </span>
         </li>
     </ul>

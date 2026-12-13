@@ -57,6 +57,20 @@
                         'Use allow/deny utilities to control which HTML tags are rendered from markdown.',
                     href: '/docs/examples/html-filtering',
                     icon: 'filter'
+                },
+                {
+                    title: 'Snippet Overrides',
+                    description:
+                        'Customize markdown elements inline with Svelte 5 snippets without extra component files.',
+                    href: '/docs/examples/snippet-overrides',
+                    icon: 'scissors'
+                },
+                {
+                    title: 'Linked Headings',
+                    description:
+                        'Add clickable anchor permalinks to markdown headings with snippets or custom renderers.',
+                    href: '/docs/examples/linked-headings',
+                    icon: 'link'
                 }
             ]
         },

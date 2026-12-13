@@ -100,6 +100,14 @@
                 logic on your end.
             </span>
         </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a class="underline" href="/docs/advanced/mermaid">
+                    Mermaid diagrams guide
+                </a> for engines, theming, and streaming open fences.
+            </span>
+        </li>
     </ul>
 {/snippet}
 {#snippet componentCode()}

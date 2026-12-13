@@ -145,7 +145,7 @@ async function consumeStream(response: Response) {
 }
 ```
 
-Per-update parser cost is proportional to the open block at the end of the source, not to the document, because the tail-window optimization re-lexes only the suffix beyond the last closed block. In the repository's paired benchmark (2026-09-28, headless Chromium, ~24 KB corpora streamed at 32 characters per frame) the parser's share of a frame was 0.2--0.3 ms on prose and citation-heavy prose, and about 2.5 ms on a single open ~200-item list, where the whole open list is re-lexed each frame by design. The streamed token tree is checked against a fresh one-shot parse at every sampled frame; the check reported zero mismatches in every run, including while reference-definition URLs stream in character by character.
+Per-update parser cost is proportional to the open block at the end of the source, not to the document, because the tail-window optimization re-lexes only the suffix beyond the last closed block. In the repository's [paired benchmark](/docs/advanced/streaming-benchmarks) (2026-09-28, headless Chromium, ~24 KB corpora streamed at 32 characters per frame) the parser's share of a frame was 0.2--0.3 ms on prose and citation-heavy prose, and about 2.5 ms on a single open ~200-item list, where the whole open list is re-lexed each frame by design. The streamed token tree is checked against a fresh one-shot parse at every sampled frame; the check reported zero mismatches in every run, including while reference-definition URLs stream in character by character.
 
 ## Reconciling With Sanitization
 
@@ -183,6 +183,8 @@ See [Security](/docs/advanced/security) for the full sanitizer contract, includi
 ## Related
 
 - [LLM Streaming](/docs/advanced/llm-streaming) — the Svelte component wrapper around this parser, with `writeChunk()` / `resetStream()` ergonomics.
+- [Streaming Benchmarks](/docs/advanced/streaming-benchmarks) — full per-frame benchmark methodology, multi-suite results, and caveats.
+- [Upgrading to 2.0](/docs/migration/v2) — 2.0 streaming engine and `IncrementalParser` update details.
 - [Token Caching](/docs/advanced/token-caching) — the LRU cache layer used by the parser. Exported as `TokenCache` and `MemoryCache` for direct use.
 - [Security](/docs/advanced/security) — sanitization contract you'll want to layer on top when rendering to a non-Svelte target.
 - [Types & Exports](/docs/api/types) — full type reference for `IncrementalUpdateResult`, `Token`, `SvelteMarkdownOptions`.

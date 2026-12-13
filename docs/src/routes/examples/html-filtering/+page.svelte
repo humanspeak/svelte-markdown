@@ -10,7 +10,15 @@
     import AllowAllHtml from '#lib/examples/html-filtering/demos/AllowAllHtml.svelte'
     import AllowOnlySafe from '#lib/examples/html-filtering/demos/AllowOnlySafe.svelte'
     import BlockAllHtml from '#lib/examples/html-filtering/demos/BlockAllHtml.svelte'
-    import { AlertTriangle, ShieldCheck, ShieldOff, Sparkles, Filter, Ban } from '@lucide/svelte'
+    import {
+        AlertTriangle,
+        Ban,
+        BookOpen,
+        Filter,
+        ShieldCheck,
+        ShieldOff,
+        Sparkles
+    } from '@lucide/svelte'
     const seo = getSeoContext()
     if (seo) {
         seo.title = 'HTML Filtering | Examples | Svelte Markdown'
@@ -123,6 +131,16 @@
                 The right default for user-generated content. Keeps formatting like
                 <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, and <code>&lt;a&gt;</code>
                 while killing script + iframe vectors.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a class="underline" href="/docs/advanced/allow-deny">
+                    allow/deny filtering guide
+                </a>
+                and <a class="underline" href="/docs/advanced/security">security docs</a> for full tag-filtering
+                policies.
             </span>
         </li>
     </ul>

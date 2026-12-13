@@ -10,7 +10,7 @@
     import DefaultHeadings from '#lib/examples/linked-headings/demos/DefaultHeadings.svelte'
     import RendererHeadings from '#lib/examples/linked-headings/demos/RendererHeadings.svelte'
     import SnippetHeadings from '#lib/examples/linked-headings/demos/SnippetHeadings.svelte'
-    import { Anchor, Code, Hash, Link, Sparkles, Wrench } from '@lucide/svelte'
+    import { Anchor, BookOpen, Code, Hash, Link, Sparkles, Wrench } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -159,6 +159,13 @@
             <span>
                 Best for one-off layout tweaks per page. The hover-reveal <code>#</code> anchor here is
                 just a few lines of inline template.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Walk through every variation and prop signature in the
+                <a class="underline" href="/docs/examples/linked-headings">linked headings docs</a>.
             </span>
         </li>
     </ul>

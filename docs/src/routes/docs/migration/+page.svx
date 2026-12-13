@@ -21,6 +21,8 @@ description: Migrate from svelte-markdown to @humanspeak/svelte-markdown for Sve
 
 Migrate from the original `svelte-markdown` (by Pablo Berganza) to `@humanspeak/svelte-markdown` -- the actively maintained Svelte 5 successor.
 
+Already using `@humanspeak/svelte-markdown` 1.x? See [Upgrading to 2.0](/docs/migration/v2) for the two 2.0 behavior changes and upgrade checklist.
+
 ## Why Migrate?
 
 The original `svelte-markdown` package is no longer actively maintained and does not support Svelte 5. `@humanspeak/svelte-markdown` is a drop-in replacement that adds:
@@ -191,6 +193,7 @@ Use the built-in extensions, or any third-party marked extension:
 
 ## Related
 
+- [Upgrading to 2.0](/docs/migration/v2) -- migrating from `@humanspeak/svelte-markdown` 1.x to 2.0
 - [Getting Started](/docs/getting-started) -- installation and setup
 - [SvelteMarkdown API](/docs/api/svelte-markdown) -- full component reference
 - [Custom Renderers](/docs/renderers/custom-renderers) -- building custom renderers

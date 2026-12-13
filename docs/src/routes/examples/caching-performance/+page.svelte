@@ -8,7 +8,7 @@
     import { demoCodeSample } from '#lib/demo-loaders.js'
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import CachingBenchmark from '#lib/examples/caching-performance/demos/CachingBenchmark.svelte'
-    import { Gauge, Recycle, Zap } from '@lucide/svelte'
+    import { BookOpen, Gauge, Recycle, Zap } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -60,6 +60,15 @@
         <li>
             <Recycle />
             <span>LRU eviction and TTL expiration manage memory automatically.</span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                See the <a class="underline" href="/docs/advanced/token-caching">
+                    token caching guide
+                </a>
+                for custom <code>TokenCache</code> sizing, TTL tuning, and cache invalidation.
+            </span>
         </li>
     </ul>
 {/snippet}

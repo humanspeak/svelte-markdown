@@ -1119,6 +1119,31 @@ export const competitors: Competitor[] = [
     }
 ]
 
+/**
+ * The example each comparison links to from its masthead, with a
+ * descriptive anchor instead of a generic "examples" link: the example that
+ * best shows where we differ from that competitor.
+ */
+export const exampleLinks: Record<string, { href: string; label: string }> = {
+    'vs-svelte-streamdown': { href: '/examples/llm-streaming', label: 'llm streaming example' },
+    'vs-mdsvex': { href: '/examples/playground', label: 'live playground example' },
+    'vs-tiptap': { href: '/examples/playground', label: 'live markdown playground' },
+    'vs-markdown-it': { href: '/examples/custom-renderers', label: 'custom renderers example' },
+    'vs-marked': { href: '/examples/marked-extensions', label: 'marked extensions example' },
+    'vs-milkdown': { href: '/examples/playground', label: 'live markdown playground' },
+    'vs-svelte-exmarkdown': {
+        href: '/examples/snippet-overrides',
+        label: 'snippet overrides example'
+    },
+    'vs-carta': { href: '/examples/html-filtering', label: 'html filtering example' },
+    'vs-bytemd': { href: '/examples/agent-output', label: 'agent output example' },
+    'vs-unified-remark': {
+        href: '/examples/caching-performance',
+        label: 'token caching example'
+    },
+    'vs-prosemirror': { href: '/examples/playground', label: 'live markdown playground' }
+}
+
 export function getCompetitor(slug: string): Competitor | undefined {
     return competitors.find((c) => c.slug === slug)
 }

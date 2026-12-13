@@ -8,7 +8,7 @@
     import { demoCodeSample } from '#lib/demo-loaders.js'
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import ReactiveExtensionConsole from '#lib/examples/reactive-extensions/demos/ReactiveExtensionConsole.svelte'
-    import { Layers, ListRestart, MousePointerClick, Radar } from '@lucide/svelte'
+    import { BookOpen, Layers, ListRestart, MousePointerClick, Radar } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -75,6 +75,17 @@
             <span>
                 Click the format buttons and watch both the rendered chips and tokenizer telemetry
                 update from the same markdown source.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read <a
+                    class="underline"
+                    href="/docs/advanced/marked-extensions#dynamic-extension-objects"
+                >
+                    dynamic extension objects
+                </a> in the marked extensions guide for cache invalidation details.
             </span>
         </li>
     </ul>
