@@ -100,6 +100,8 @@ Create a Svelte component that accepts those props:
 
 ### Custom Heading with Anchor Links
 
+See the [Linked Headings Examples](/docs/examples/linked-headings) walkthrough for additional variations, including a concise Svelte 5 snippet override.
+
 ```svelte
 <!-- AnchorHeading.svelte -->
 <script lang="ts">
@@ -483,3 +485,4 @@ This pattern is especially useful for AI chat interfaces, data dashboards, and C
 - [Markdown Renderers](/docs/renderers/markdown-renderers) -- all 24 built-in renderers with their props
 - [HTML Renderers](/docs/renderers/html-renderers) -- all 69+ HTML tag renderers
 - [Custom Renderers Examples](/docs/examples/custom-renderers) -- runnable code examples
+- [Linked Headings Examples](/docs/examples/linked-headings) -- clickable anchor permalinks on headings

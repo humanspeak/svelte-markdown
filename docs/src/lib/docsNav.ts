@@ -38,7 +38,7 @@ import {
  * can't drift between surfaces.
  */
 export const headerNav: { label: string; href: string }[] = [
-    { label: 'docs', href: '/docs' },
+    { label: 'docs', href: '/docs/getting-started' },
     { label: 'examples', href: '/examples' },
     { label: 'compare', href: '/compare' },
     { label: 'blog', href: '/blog' }

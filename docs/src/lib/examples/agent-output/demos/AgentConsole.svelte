@@ -50,7 +50,7 @@ The new sanitizer applies **defense-in-depth** at the Parser layer. Custom rende
 
 ### Try it
 
-<a href="https://markdown.svelte.page/docs/advanced/security">Read the security docs</a> for the full picture.
+<a href="/docs/advanced/security">Read the security docs</a> for the full picture.
 
 <details>
 <summary>Show malicious payloads (these get stripped live →)</summary>

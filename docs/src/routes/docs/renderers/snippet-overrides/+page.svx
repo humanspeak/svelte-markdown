@@ -403,4 +403,5 @@ import type {
 - [Markdown Renderers](/docs/renderers/markdown-renderers) -- all 24 built-in renderers with their props
 - [HTML Renderers](/docs/renderers/html-renderers) -- all HTML tag renderers
 - [Snippet Overrides Examples](/docs/examples/snippet-overrides) -- runnable code examples
+- [Linked Headings Examples](/docs/examples/linked-headings) -- clickable heading permalinks with snippet overrides or custom renderers
 - [Interactive Snippet Demo](/examples/snippet-overrides) -- live playground

@@ -8,7 +8,7 @@
     import { demoCodeSample } from '#lib/demo-loaders.js'
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import MarkdownPlayground from '#lib/examples/playground/demos/MarkdownPlayground.svelte'
-    import { Edit3, Eye, Zap } from '@lucide/svelte'
+    import { BookOpen, Edit3, Eye, Zap } from '@lucide/svelte'
     const seo = getSeoContext()
     if (seo) {
         seo.title = 'Live Playground | Examples | Svelte Markdown'
@@ -63,6 +63,16 @@
             <span>
                 Powered by the same <code>SvelteMarkdown</code> you'd drop into your own app — no special
                 playground harness.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Ready to install? Follow the <a class="underline" href="/docs/getting-started">
+                    getting started guide
+                </a>
+                or browse the
+                <a class="underline" href="/docs/api/svelte-markdown">SvelteMarkdown API</a>.
             </span>
         </li>
     </ul>

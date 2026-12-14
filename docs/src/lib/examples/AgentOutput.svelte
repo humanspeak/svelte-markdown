@@ -53,7 +53,7 @@ The new sanitizer applies **defense-in-depth** at the Parser layer. Custom rende
 
 ### Try it
 
-<a href="https://markdown.svelte.page/docs/advanced/security">Read the security docs</a> for the full picture.
+<a href="/docs/advanced/security">Read the security docs</a> for the full picture.
 
 <details>
 <summary>Show malicious payloads (these get stripped live →)</summary>
@@ -194,9 +194,9 @@ That is everything — the renderer kept the safe content and dropped the rest.`
 <div class="agent-output-demo">
     <p class="intro">
         A simulated agent streams a PR-review response. The payload mixes legitimate rich HTML (a
-        styled verdict box, a findings table, a real link) with deliberate XSS attempts inside a <code
-            >&lt;details&gt;</code
-        >
+        styled verdict box, a findings table, a real link) with deliberate XSS attempts inside a <code>
+            &lt;details&gt;
+        </code>
         block (<code>javascript:</code> URLs,
         <code>onerror</code>/<code>onclick</code>/<code>onsubmit</code> handlers, a
         <code>vbscript:</code> protocol, a form posting to <code>javascript:</code>). Watch all

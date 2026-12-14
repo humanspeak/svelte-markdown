@@ -198,4 +198,5 @@ Caching is automatically bypassed in these cases:
 ## Related
 
 - [SvelteMarkdown Component](/docs/api/svelte-markdown) -- main component documentation
+- [Streaming Benchmarks](/docs/advanced/streaming-benchmarks) -- measured per-frame streaming performance and methodology
 - [Types & Exports](/docs/api/types) -- `TokenCache`, `MemoryCache`, `tokenCache` exports

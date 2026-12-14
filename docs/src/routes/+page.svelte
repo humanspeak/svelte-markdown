@@ -362,8 +362,10 @@ Happy coding! <span style="color: hotpink">♥</span>`
             <div class="hero-body">
                 <h1>
                     <span>svelte</span><span class="slash">/</span><span>markdown</span><span
-                        class="end">.</span
+                        class="end"
                     >
+                        .
+                    </span>
                 </h1>
                 <p class="sub">
                     A <b>powerful, customizable</b> markdown and HTML renderer for Svelte 5 — built
@@ -374,7 +376,7 @@ Happy coding! <span style="color: hotpink">♥</span>`
                 <div class="cta-row">
                     <a class="pri" href="/docs/getting-started">get started ↗</a>
                     <a href="/docs/api/svelte-markdown">api reference</a>
-                    <a href="/examples">examples</a>
+                    <a href="/examples">live markdown examples</a>
                     <a href="/examples/playground">playground</a>
                     <a href="/blog">blog</a>
                     <MotionButton
@@ -415,9 +417,9 @@ Happy coding! <span style="color: hotpink">♥</span>`
                 <div class="s {s.ac ? 'ac' : ''}" data-idx="/0{i + 1}">
                     <div class="k">{s.k}</div>
                     <div class="v">
-                        <span class="v-num">{s.v}</span>{#if s.sup}<span class="v-unit"
-                                >{s.sup}</span
-                            >{/if}
+                        <span class="v-num">{s.v}</span>{#if s.sup}<span class="v-unit">
+                                {s.sup}
+                            </span>{/if}
                     </div>
                     <div class="note">{s.n}</div>
                 </div>
@@ -437,14 +439,14 @@ Happy coding! <span style="color: hotpink">♥</span>`
             </div>
             <div class="panel">
                 <div class="bar">
-                    <span
-                        ><span class="lbl">file</span> ·
-                        <span class="v">llm-streaming.svelte</span></span
-                    >
+                    <span>
+                        <span class="lbl">file</span> ·
+                        <span class="v">llm-streaming.svelte</span>
+                    </span>
                     <span><span class="lbl">avg</span> <span class="v">{streamAvgMs}ms</span></span>
-                    <span
-                        ><span class="lbl">peak</span> <span class="v">{streamPeakMs}ms</span></span
-                    >
+                    <span>
+                        <span class="lbl">peak</span> <span class="v">{streamPeakMs}ms</span>
+                    </span>
                     <span>
                         <span class="lbl">chunks</span>
                         <span class="v">{streamRenderCount}/{streamChunks.length || '—'}</span>
@@ -476,9 +478,9 @@ Happy coding! <span style="color: hotpink">♥</span>`
                     <div>cache · <span class="v">LRU 50d / 5m</span></div>
                     <div>worker · <span class="v">main thread</span></div>
                     <div>
-                        status · <span class="v accent"
-                            >{isStreamActive ? 'streaming' : 'idle'}</span
-                        >
+                        status · <span class="v accent">
+                            {isStreamActive ? 'streaming' : 'idle'}
+                        </span>
                     </div>
                 </div>
             </div>

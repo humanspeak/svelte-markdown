@@ -9,7 +9,7 @@
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import ComponentRendered from '#lib/examples/shiki/demos/ComponentRendered.svelte'
     import FallbackRendered from '#lib/examples/shiki/demos/FallbackRendered.svelte'
-    import { Highlighter, Package, Shield, Terminal, Zap } from '@lucide/svelte'
+    import { BookOpen, Highlighter, Package, Shield, Terminal, Zap } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -78,6 +78,14 @@
             <span>
                 Import only the <code>shiki/langs/*</code> and <code>shiki/themes/*</code> you need —
                 everything else is tree-shaken out, and the core bundle stays shiki-free.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a class="underline" href="/docs/advanced/syntax-highlighting">
+                    syntax highlighting guide
+                </a> for Shiki grammar registration, themes, and streaming behavior.
             </span>
         </li>
     </ul>

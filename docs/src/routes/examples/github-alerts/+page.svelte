@@ -9,7 +9,7 @@
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import ComponentRendered from '#lib/examples/github-alerts/demos/ComponentRendered.svelte'
     import SnippetRendered from '#lib/examples/github-alerts/demos/SnippetRendered.svelte'
-    import { AlertCircle, Code, Layers, Paintbrush, Puzzle } from '@lucide/svelte'
+    import { AlertCircle, BookOpen, Code, Layers, Paintbrush, Puzzle } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -82,6 +82,17 @@
             <span>
                 Best for docs sites: alert styling lives in one component, easy to dark-mode tune,
                 accessible by default.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                See the <a class="underline" href="/docs/advanced/marked-extensions">
+                    marked extensions guide
+                </a>
+                and
+                <a class="underline" href="/docs/renderers/snippet-overrides">snippet overrides</a>
+                docs for extension setup.
             </span>
         </li>
     </ul>

@@ -104,6 +104,13 @@
                 'Enhance code blocks with walkTokens extensions and snippet overrides — no custom renderers required.'
         },
         {
+            slug: 'shiki',
+            title: 'Syntax Highlighting (Shiki)',
+            tag: 'EXTENSIONS',
+            description:
+                'Highlight fenced code blocks with the opt-in ShikiCode renderer — synchronous, streaming-safe, and backed by an escaped fallback.'
+        },
+        {
             slug: 'snippet-overrides',
             title: 'Snippet Overrides',
             tag: 'SNIPPETS',

@@ -153,7 +153,7 @@ The `{@html}` path is not automatically unsafe, but it creates a clear obligatio
 Standard markdown is often only the beginning. The renderer supports marked extensions and includes first-party integrations for common application content:
 
 - **[KaTeX](/docs/advanced/marked-extensions#step-by-step-katex-math-rendering)** renders inline and block mathematics.
-- **[Mermaid](/docs/advanced/marked-extensions#step-by-step-mermaid-diagrams)** turns diagram fences into rendered diagrams.
+- **[Mermaid](/docs/advanced/marked-extensions#mermaid-diagrams)** turns diagram fences into rendered diagrams.
 - **[Shiki](/docs/advanced/syntax-highlighting)** provides grammar-aware syntax highlighting for code blocks.
 - **GitHub-style alerts** add note, tip, warning, and caution blocks.
 - **Footnotes** add references and a footnote section without hand-written HTML.

@@ -8,7 +8,7 @@
     import { demoCodeSample } from '#lib/demo-loaders.js'
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import StreamingConsole from '#lib/examples/llm-streaming/demos/StreamingConsole.svelte'
-    import { Activity, DollarSign, Lightbulb, Sparkles, Zap } from '@lucide/svelte'
+    import { Activity, BookOpen, DollarSign, Lightbulb, Sparkles, Zap } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -92,6 +92,18 @@
                     @humanspeak/svelte-virtual-chat
                 </a>
                 for a virtualized chat viewport purpose-built for LLM conversations.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a class="underline" href="/docs/advanced/llm-streaming">
+                    LLM streaming guide
+                </a>
+                for SSE, Anthropic, and OpenAI setups, plus
+                <a class="underline" href="/docs/advanced/streaming-benchmarks">
+                    streaming benchmarks
+                </a>.
             </span>
         </li>
     </ul>

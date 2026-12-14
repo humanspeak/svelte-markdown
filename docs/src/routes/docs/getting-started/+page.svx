@@ -120,5 +120,8 @@ You can replace any built-in renderer with your own Svelte component:
 - [Types & Exports](/docs/api/types) -- all exported types, functions, and constants
 - [Markdown Renderers](/docs/renderers/markdown-renderers) -- the 24 built-in markdown renderers
 - [Custom Renderers Guide](/docs/renderers/custom-renderers) -- how to build your own renderers
+- [AI Agent Output](/docs/advanced/agent-output) -- rendering mixed markdown and HTML from coding agents
 - [Token Caching](/docs/advanced/token-caching) -- performance optimization with caching
+- [Usage Examples Overview](/docs/examples) -- walkthrough patterns and quick-reference recipes
 - [Basic Rendering Examples](/docs/examples/basic-rendering) -- common usage patterns
+- [Upgrading to 2.0](/docs/migration/v2) -- upgrading from 1.x to the 2.0 streaming engine

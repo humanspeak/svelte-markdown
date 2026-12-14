@@ -9,7 +9,7 @@
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import ComponentRendered from '#lib/examples/marked-extensions/demos/ComponentRendered.svelte'
     import SnippetRendered from '#lib/examples/marked-extensions/demos/SnippetRendered.svelte'
-    import { Code, Layers, Paintbrush, Puzzle, Sigma } from '@lucide/svelte'
+    import { BookOpen, Code, Layers, Paintbrush, Puzzle, Sigma } from '@lucide/svelte'
 
     const seo = getSeoContext()
     if (seo) {
@@ -78,6 +78,17 @@
             <span>
                 Best when math rendering should be consistent across the whole site — one renderer,
                 no per-page chrome.
+            </span>
+        </li>
+        <li>
+            <BookOpen />
+            <span>
+                Follow the step-by-step <a
+                    class="underline"
+                    href="/docs/advanced/marked-extensions"
+                >
+                    marked extensions guide
+                </a> for KaTeX setup and custom tokenizers.
             </span>
         </li>
     </ul>
