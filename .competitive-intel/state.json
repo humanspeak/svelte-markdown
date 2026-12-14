@@ -351,9 +351,7 @@
             "validated_on": "2026-12-10",
             "benchmark_measured_against": "5.1.1 (measured 2026-12-03, #422)",
             "benchmark_valid": true,
-            "findings": [
-                "Mermaid row undersells v2.2.0 pele + live streaming diagrams (HUM-104)"
-            ],
+            "findings": ["Mermaid row undersells v2.2.0 pele + live streaming diagrams (HUM-104)"],
             "findings_status": "HUM-104 still open (Mermaid row unchanged on main fc6735c)."
         },
         "svelte-exmarkdown": {
@@ -571,9 +569,7 @@
             "svelte sequence diagram (35->79)",
             "mermaid timeline example markdown (15->58)"
         ],
-        "not_in_sitemap": [
-            "https://markdown.svelte.page/docs"
-        ],
+        "not_in_sitemap": ["https://markdown.svelte.page/docs"],
         "source": "queryhippo",
         "opportunities_evidence": {
             "page": "f9a6a21f-eb36-49d1-9ffd-676b1cfeeb66",
