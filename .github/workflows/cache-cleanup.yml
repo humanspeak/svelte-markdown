@@ -1,3 +1,4 @@
+# Shared workflow managed by humanspeak/docs-kit .github/release-workflows/sync.py
 name: Cache Cleanup
 
 permissions:

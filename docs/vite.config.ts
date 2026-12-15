@@ -1,14 +1,5 @@
-import { rehypeKeepCase } from '@humanspeak/docs-kit/mdsvex'
-import {
-    demoManifestPlugin,
-    docMirrorsPlugin,
-    exampleMirrorsPlugin,
-    indexNowPlugin,
-    llmsFullPlugin,
-    llmsPlugin,
-    sitemapManifestPlugin,
-    socialCardsPlugin
-} from '@humanspeak/docs-kit/vite'
+import { docsKitRehypePlugins } from '@humanspeak/docs-kit/mdsvex'
+import { docsKitVitePlugins } from '@humanspeak/docs-kit/vite'
 import adapter from '@sveltejs/adapter-cloudflare'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
@@ -73,89 +64,69 @@ export default defineConfig({
     //     the surface agentic LLMs (Claude Code, Cursor) reach for when
     //     they want the whole library in a single context window.
     plugins: [
-        sitemapManifestPlugin({
-            blogDir: false,
-            // The `/compare/[slug]` route is a single SvelteKit dynamic page, so
-            // filesystem discovery can't see the concrete competitor slugs.
-            // Inject them so each comparison lands in the sitemap manifest with
-            // its own lastmod (driven by `compare-data.ts`'s mtime).
-            extraPages: competitors.map((competitor) => ({
-                route: `/compare/${competitor.slug}`,
-                source: 'src/lib/compare-data.ts'
-            }))
-        }),
-        demoManifestPlugin({ split: true }),
-        docMirrorsPlugin({ siteUrl: 'https://markdown.svelte.page' }),
-        exampleMirrorsPlugin({
-            siteUrl: 'https://markdown.svelte.page',
-            sourceBaseUrl: 'https://github.com/humanspeak/svelte-markdown/blob/main/docs'
-        }),
-        llmsPlugin({
-            siteUrl: 'https://markdown.svelte.page',
-            pkgName: 'Svelte Markdown',
-            description:
-                'A powerful, customizable markdown and HTML renderer for Svelte 5 — built for rendering streaming AI agent output from Claude Code, ChatGPT, and agentic workflows. Built on Marked and HTMLParser2 with 24 markdown renderers, 83 HTML tag renderers, LRU token caching, allow/deny filtering, and XSS-safe defaults.',
-            prepend: 'static/llms-prepend.md',
-            append: 'static/llms-append.md',
-            comparisons: { ours, competitors }
-        }),
-        llmsFullPlugin({
-            siteUrl: 'https://markdown.svelte.page',
-            pkgName: '@humanspeak/svelte-markdown'
-        }),
-        // Renders `static/og-default.png` + per-page social cards from
-        // satori templates. `apply: 'build'` — dev skips it, so iterating
-        // on copy doesn't pay the ~10s render cost on every save. The
-        // compare pages can't be picked up by the static `seo.ogSlug =
-        // '...'` regex (ComparisonPageV2 builds the slug from a prop) so
-        // they're injected explicitly via `extraPages`.
-        socialCardsPlugin({
-            npmPackage: docsConfig.npmPackage,
-            defaultTitle: docsConfig.name,
-            defaultDescription:
-                'Fast, secure markdown rendering with built-in caching and snippet overrides.',
-            defaultFeatures: docsConfig.defaultFeatures,
-            extraPages: [
-                {
-                    ogSlug: 'compare',
-                    ogTitle: 'Compare',
-                    ogTagline:
-                        'Honest, side-by-side comparisons against every major Svelte markdown library you would consider.',
-                    ogFeatures: [
-                        'All Comparisons',
-                        'Feature Matrices',
-                        'Pros & Cons',
-                        'Migration Guides'
-                    ]
-                },
-                ...competitors.map((c) => ({
-                    ogSlug: `compare-${c.slug}`,
-                    ogTitle: `vs ${c.name}`,
-                    ogTagline: c.tagline,
-                    ogFeatures: [
-                        'Feature Comparison',
-                        'Pros & Cons',
-                        'Migration Guide',
-                        'Honest Verdict'
-                    ]
+        ...docsKitVitePlugins({
+            config: docsConfig,
+            comparisons: { ours, competitors },
+            sitemap: {
+                extraPages: competitors.map((competitor) => ({
+                    route: `/compare/${competitor.slug}`,
+                    source: 'src/lib/compare-data.ts'
                 }))
-            ]
-        }),
-        indexNowPlugin({
-            siteUrl: docsConfig.url,
-            key: indexNowKey,
-            productionMode: 'indexnow',
-            // IndexNow is a best-effort search-engine ping; a rejected submission
-            // (e.g. transient 403 UserForbiddedToAccessSite) must not fail the
-            // build and block the docs deploy. Log and continue instead.
-            failOnError: false
+            },
+            exampleMirrors: {
+                sourceBaseUrl: 'https://github.com/humanspeak/svelte-markdown/blob/main/docs'
+            },
+            llms: {
+                pkgName: 'Svelte Markdown',
+                description:
+                    'A powerful, customizable markdown and HTML renderer for Svelte 5 — built for rendering streaming AI agent output from Claude Code, ChatGPT, and agentic workflows. Built on Marked and HTMLParser2 with 24 markdown renderers, 83 HTML tag renderers, LRU token caching, allow/deny filtering, and XSS-safe defaults.',
+                prepend: 'static/llms-prepend.md',
+                append: 'static/llms-append.md',
+                fullOptions: {
+                    pkgName: '@humanspeak/svelte-markdown'
+                }
+            },
+            socialCards: {
+                defaultDescription:
+                    'Fast, secure markdown rendering with built-in caching and snippet overrides.',
+                extraPages: [
+                    {
+                        ogSlug: 'compare',
+                        ogTitle: 'Compare',
+                        ogTagline:
+                            'Honest, side-by-side comparisons against every major Svelte markdown library you would consider.',
+                        ogFeatures: [
+                            'All Comparisons',
+                            'Feature Matrices',
+                            'Pros & Cons',
+                            'Migration Guides'
+                        ]
+                    },
+                    ...competitors.map((c) => ({
+                        ogSlug: `compare-${c.slug}`,
+                        ogTitle: `vs ${c.name}`,
+                        ogTagline: c.tagline,
+                        ogFeatures: [
+                            'Feature Comparison',
+                            'Pros & Cons',
+                            'Migration Guide',
+                            'Honest Verdict'
+                        ]
+                    }))
+                ]
+            },
+            indexNow: {
+                key: indexNowKey,
+                productionMode: 'indexnow',
+                failOnError: false
+            }
         }),
         tailwindcss(),
         sveltekit({
             preprocess: [
                 vitePreprocess(),
                 mdsvex({
-                    rehypePlugins: [rehypeKeepCase],
+                    rehypePlugins: [...docsKitRehypePlugins],
                     extensions: ['.md', '.svx'],
                     highlight: {
                         highlighter: async (code, lang) => {

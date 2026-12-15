@@ -95,7 +95,8 @@
         <li>
             <Code />
             <span>
-                <code>{'{#snippet paragraph}'}…{'{/snippet}'}</code> overrides happen inline inside
+                <code>&#123;#snippet paragraph&#125;…&#123;/snippet&#125;</code> overrides happen
+                inline inside
                 <code>&lt;SvelteMarkdown&gt;</code> — no separate component files.
             </span>
         </li>

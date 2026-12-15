@@ -131,8 +131,8 @@
         <li>
             <Code />
             <span>
-                <code>{'{#snippet mermaid({ text })}'}</code> lets the page own the chrome around each
-                diagram — figure + caption, custom container, anything.
+                <code>&#123;#snippet mermaid(&#123; text &#125;)&#125;</code> lets the page own the chrome
+                around each diagram — figure + caption, custom container, anything.
             </span>
         </li>
         <li>

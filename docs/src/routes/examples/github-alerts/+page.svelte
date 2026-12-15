@@ -48,7 +48,7 @@
             tag: 'SNIPPET',
             title: { prefix: 'snippet ', accent: 'override', end: '.' },
             description:
-                'An inline `{#snippet alert(props)}` block lets each page render alerts however it wants — different icon set, different layout, full markup control.',
+                'An inline `alert` snippet lets each page render alerts however it wants — different icon set, different layout, full markup control.',
             snippet: snippetSectionRender,
             codeSnippet: snippetCode,
             notes: snippetNotes,
@@ -118,8 +118,8 @@
         <li>
             <Code />
             <span>
-                <code>{'{#snippet alert({ variant, text })}'}</code> gives this page full control over
-                markup — different icons, layout, or even an entirely different design.
+                <code>&#123;#snippet alert(&#123; variant, text &#125;)&#125;</code> gives this page full
+                control over markup — different icons, layout, or even an entirely different design.
             </span>
         </li>
         <li>

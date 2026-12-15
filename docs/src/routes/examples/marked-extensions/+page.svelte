@@ -114,8 +114,8 @@
         <li>
             <Code />
             <span>
-                <code>{'{#snippet inlineKatex({ text })}'}</code> +
-                <code>{'{#snippet blockKatex({ text })}'}</code> call
+                <code>&#123;#snippet inlineKatex(&#123; text &#125;)&#125;</code> +
+                <code>&#123;#snippet blockKatex(&#123; text &#125;)&#125;</code> call
                 <code>katex.renderToString</code> directly inside one component.
             </span>
         </li>
