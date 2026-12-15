@@ -114,8 +114,8 @@
         <li>
             <Code />
             <span>
-                <code>{'{#snippet code({ lang, text })}'}</code> receives the parsed language + body.
-                Wrap it in any chrome you want — language badge, copy button, line numbers.
+                <code>&#123;#snippet code(&#123; lang, text &#125;)&#125;</code> receives the parsed language
+                + body. Wrap it in any chrome you want — language badge, copy button, line numbers.
             </span>
         </li>
         <li>

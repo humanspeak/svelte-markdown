@@ -1,0 +1,129 @@
+# Shared workflow managed by humanspeak/docs-kit .github/release-workflows/sync.py
+name: Prune Closed Plans
+
+# Weekly cleanup of retired plan batches. A batch is moved into .agents/.plans-closed/ when it
+# closes, so the last commit touching its directory is (roughly) its close date. Batches whose
+# last commit on main is older than the retention window are removed via a PR, because
+# main requires reviewed PRs with signed commits. Manual runs can override the window and
+# do a dry run (list only, no PR); scheduled runs use the defaults (30 days, real run).
+
+permissions:
+    contents: write
+    issues: read
+    pull-requests: write
+
+on:
+    schedule:
+        - cron: 0 6 * * 0 # Sundays 06:00 UTC
+    workflow_dispatch: # Allow manual trigger
+        inputs:
+            # trunk-ignore(checkov/CKV_GHA_7): Cleanup job, not a build; inputs only tune the prune
+            dry_run:
+                description: List the batches that would be removed, without opening a PR
+                type: boolean
+                default: false
+            retention_days:
+                description: Remove batches whose last commit is older than this many days
+                type: number
+                default: 30
+
+concurrency:
+    group: prune-closed-plans
+    cancel-in-progress: false
+
+jobs:
+    prune:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout main
+              uses: actions/checkout@v7 # zizmor: ignore[unpinned-uses]
+              with:
+                  ref: main
+                  fetch-depth: 0 # Full history: batch age comes from git log
+                  persist-credentials: false
+
+            - name: Remove closed plan batches older than retention
+              id: prune
+              env:
+                  PLANS_DIR: .agents/.plans-closed
+                  # Inputs are empty on scheduled runs, so fall back to the defaults.
+                  RETENTION_DAYS: ${{ inputs.retention_days || 30 }}
+                  DRY_RUN: ${{ inputs.dry_run || false }}
+              run: |
+                  set -euo pipefail
+                  if ! [[ "$RETENTION_DAYS" =~ ^[0-9]+$ ]] || [ "$RETENTION_DAYS" -lt 1 ]; then
+                    echo "::error::retention_days must be a whole number >= 1 (got '$RETENTION_DAYS')"
+                    exit 1
+                  fi
+                  removed=()
+                  if [ -d "$PLANS_DIR" ]; then
+                    now=$(date +%s)
+                    cutoff=$(( now - RETENTION_DAYS * 86400 ))
+                    for dir in "$PLANS_DIR"/*/; do
+                      [ -d "$dir" ] || continue
+                      dir=${dir%/}
+                      last_commit=$(git log -1 --format=%ct -- "$dir")
+                      [ -n "$last_commit" ] || continue
+                      if [ "$last_commit" -lt "$cutoff" ]; then
+                        age_days=$(( (now - last_commit) / 86400 ))
+                        if [ "$DRY_RUN" = "true" ]; then
+                          echo "Would remove $dir (last commit $age_days days ago)"
+                        else
+                          echo "Removing $dir (last commit $age_days days ago)"
+                          git rm -r -q -- "$dir"
+                        fi
+                        removed+=("$(basename "$dir") ($age_days days)")
+                      fi
+                    done
+                  fi
+                  {
+                    echo "count=${#removed[@]}"
+                    echo "days=$RETENTION_DAYS"
+                    echo "dry_run=$DRY_RUN"
+                    echo "list<<EOF"
+                    for name in "${removed[@]}"; do echo "- \`$name\`"; done
+                    echo "EOF"
+                  } >> "$GITHUB_OUTPUT"
+                  {
+                    if [ "$DRY_RUN" = "true" ]; then
+                      echo "### Dry run: ${#removed[@]} batch(es) older than $RETENTION_DAYS days"
+                    else
+                      echo "### Removing ${#removed[@]} batch(es) older than $RETENTION_DAYS days"
+                    fi
+                    echo
+                    for name in "${removed[@]}"; do echo "- \`$name\`"; done
+                  } >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Check for skip-publish label
+              id: check_label
+              if: steps.prune.outputs.count != '0' && steps.prune.outputs.dry_run != 'true'
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  REPO: ${{ github.repository }}
+              run: |
+                  if gh api "repos/${REPO}/labels/skip-publish" >/dev/null 2>&1; then
+                    echo "labels=skip-publish" >> "$GITHUB_OUTPUT"
+                  else
+                    echo "labels=" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Open cleanup PR
+              if: steps.prune.outputs.count != '0' && steps.prune.outputs.dry_run != 'true'
+              uses: peter-evans/create-pull-request@v8 # zizmor: ignore[unpinned-uses]
+              with:
+                  base: main
+                  branch: chore/prune-closed-plans
+                  delete-branch: true
+                  sign-commits: true # main requires signed commits
+                  labels: ${{ steps.check_label.outputs.labels }}
+                  commit-message: 'chore(plans): prune closed plan batches older than ${{ steps.prune.outputs.days }} days'
+                  title: 'chore(plans): prune closed plan batches older than ${{ steps.prune.outputs.days }} days'
+                  body: |
+                      Cleanup from `.github/workflows/prune-closed-plans.yml`.
+
+                      Removes ${{ steps.prune.outputs.count }} batch(es) from `.agents/.plans-closed/` whose last commit on `main` is more than ${{ steps.prune.outputs.days }} days old:
+
+                      ${{ steps.prune.outputs.list }}
+
+                      History is preserved in git; restore with `git checkout <sha>^ -- .agents/.plans-closed/<batch>`.

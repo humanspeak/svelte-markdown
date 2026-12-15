@@ -1,0 +1,29 @@
+---
+title: Usage Examples
+description: Choose a Svelte Markdown rendering pattern and try it in a live example.
+---
+
+<script>
+    import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
+    import ExamplesCatalog from './ExamplesCatalog.svelte'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'Usage Examples | Svelte Markdown'
+        seo.description =
+            'Explore real-world @humanspeak/svelte-markdown examples covering basic rendering, custom renderers, HTML filtering, inline mode, and parsed callbacks.'
+        seo.ogTitle = 'Usage Examples'
+        seo.ogTagline = 'Real-world patterns for rendering markdown.'
+        seo.ogFeatures = ['Basic Rendering', 'Custom Renderers', 'HTML Filtering', 'Inline Mode']
+        seo.ogSlug = 'docs-examples'
+    }
+</script>
+
+<ExamplesCatalog />
+
+## Which rendering pattern should I use?
+
+- Start with [basic rendering](/docs/examples/basic-rendering) for articles. For a label or a sentence inside a component, use [inline rendering](/docs/examples/inline-rendering).
+- To change how a token looks, compare [custom renderers](/docs/examples/custom-renderers) and [snippet overrides](/docs/examples/snippet-overrides).
+- For navigation within a long document, see [linked headings](/docs/examples/linked-headings).
+- For text that arrives in chunks, try the [live streaming example](/examples/llm-streaming).

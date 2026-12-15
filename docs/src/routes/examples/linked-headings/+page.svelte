@@ -56,7 +56,7 @@
             tag: 'SNIPPET',
             title: { prefix: 'snippet ', accent: 'override', end: '.' },
             description:
-                'An inline `{#snippet heading()}` block adds a hover-reveal `#` anchor right at the call site. Best for one-off tweaks that don’t earn their own component file.',
+                'An inline `heading` snippet adds a hover-reveal `#` anchor right at the call site. Best for one-off tweaks that don’t earn their own component file.',
             snippet: snippetSection,
             codeSnippet: snippetCode,
             notes: snippetNotes,
@@ -150,8 +150,8 @@
         <li>
             <Link />
             <span>
-                <code>{'{#snippet heading({ depth, text })}'}</code> renders right at the call site —
-                no separate file or props passing required.
+                <code>&#123;#snippet heading(&#123; depth, text &#125;)&#125;</code> renders right at
+                the call site — no separate file or props passing required.
             </span>
         </li>
         <li>

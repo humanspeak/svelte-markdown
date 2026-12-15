@@ -10,3 +10,6 @@ src/lib/sitemap-manifest.json
 src/lib/demo-manifest.json
 src/lib/demo-loaders.ts
 src/lib/demo-virtual.d.ts
+
+# Generated Markdown mirrors of published blog posts
+/static/blog/*.md

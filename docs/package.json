@@ -16,12 +16,13 @@
         "deploy": "pnpm run build:indexnow && wrangler deploy",
         "dev": "vite dev",
         "generate:favicon": "node ./scripts/check-favicon.mjs --generate",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "test:geo-seo": "tsx --test ./scripts/geo-seo-output.test.ts"
     },
     "dependencies": {
         "@fontsource-variable/inter": "^5.3.0",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
-        "@humanspeak/docs-kit": "github:humanspeak/docs-kit#2026.10.1",
+        "@humanspeak/docs-kit": "github:humanspeak/docs-kit#2026.12.1",
         "@humanspeak/svelte-markdown": "workspace:*",
         "@tanstack/highlight": "1.2.12",
         "katex": "^0.19.1",

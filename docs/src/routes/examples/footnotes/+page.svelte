@@ -115,9 +115,9 @@
         <li>
             <Code />
             <span>
-                Inline <code>{'{#snippet footnoteRef}'}</code> +
-                <code>{'{#snippet footnoteSection}'}</code> keep the bidirectional links but let one page
-                own its markup.
+                Inline <code>&#123;#snippet footnoteRef&#125;</code> +
+                <code>&#123;#snippet footnoteSection&#125;</code> keep the bidirectional links but let
+                one page own its markup.
             </span>
         </li>
         <li>

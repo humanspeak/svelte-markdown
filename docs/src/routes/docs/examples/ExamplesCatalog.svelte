@@ -1,17 +1,5 @@
 <script lang="ts">
-    import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import type { IconName } from '#lib/icons.js'
-
-    const seo = getSeoContext()
-    if (seo) {
-        seo.title = 'Usage Examples | Svelte Markdown'
-        seo.description =
-            'Explore real-world @humanspeak/svelte-markdown examples covering basic rendering, custom renderers, HTML filtering, inline mode, and parsed callbacks.'
-        seo.ogTitle = 'Usage Examples'
-        seo.ogTagline = 'Real-world patterns for rendering markdown.'
-        seo.ogFeatures = ['Basic Rendering', 'Custom Renderers', 'HTML Filtering', 'Inline Mode']
-        seo.ogSlug = 'docs-examples'
-    }
 
     type ExampleItem = {
         title: string
