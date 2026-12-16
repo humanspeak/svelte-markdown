@@ -20,9 +20,9 @@ const shared = {
     prosUs: [
         'Svelte 5 runes-native — built for runes, not retrofitted',
         'TypeScript-first with full type safety',
-        'Built-in token caching (50-200x faster re-renders on repeated content)',
+        'Token caching for repeated content',
         'LLM streaming with imperative writeChunk() / resetStream() API',
-        '24 markdown renderers + 83 HTML tag renderers — every override is a Svelte snippet',
+        'Markdown renderers + HTML tag renderers — every override is a Svelte snippet',
         'First-class extensions: KaTeX math, Mermaid diagrams, GitHub alerts, footnotes',
         'Opt-in syntax highlighting with one renderer and your choice of engine — Shiki or TanStack Highlight (streaming-compatible, tree-shaken from core)',
         'Built-in XSS protection — protocol allowlist, event-handler stripping, attribute sanitization',
@@ -114,12 +114,12 @@ export const competitors: Competitor[] = [
             },
             {
                 name: 'Custom Renderers',
-                us: '24 markdown + 83 HTML snippet overrides',
+                us: 'Markdown + HTML snippet overrides',
                 them: 'Typed snippets + theme system'
             },
             {
                 name: 'HTML Tag Control',
-                us: '83 tags with allow/deny helpers',
+                us: 'HTML tags with allow/deny helpers',
                 them: 'skipHtml + allowed element controls'
             },
             {
@@ -264,7 +264,7 @@ export const competitors: Competitor[] = [
             },
             {
                 name: 'HTML Tag Control',
-                us: '83 tags with allow/deny',
+                us: 'HTML tags with allow/deny',
                 them: 'Via rehype plugins'
             },
             { name: 'Markdown in Components', us: true, them: true },
@@ -336,12 +336,12 @@ export const competitors: Competitor[] = [
     {
         slug: 'vs-tiptap',
         name: 'Tiptap',
-        seoTitle: 'Tiptap in Svelte 5: Editor vs Markdown Renderer',
+        seoTitle: 'Tiptap Svelte 5 Setup and Markdown Preview',
         tagline: 'Do you need to edit markdown, or just render it?',
         description:
-            'Tiptap is a ProseMirror rich-text editor; Svelte Markdown is a zero-config Svelte 5 renderer for read-only markdown. Editing vs rendering — which do you need?',
+            'For a Svelte 5 editor, install @tiptap/core, @tiptap/pm and @tiptap/starter-kit. Bind a div with bind:this, create the Editor in onMount with that element and StarterKit, and return a cleanup callback that calls editor.destroy().',
         seoDescription:
-            'Using Tiptap with Svelte 5? Tiptap is a rich-text editor; Svelte Markdown renders markdown and streaming AI output. See when to use each, or both together.',
+            'Set up Tiptap in Svelte 5 with onMount, StarterKit and editor cleanup. See how to export Markdown for a read-only preview with Svelte Markdown.',
         website: 'https://tiptap.dev',
         github: 'https://github.com/ueberdosis/tiptap',
         npm: '@tiptap/core',
@@ -354,7 +354,7 @@ export const competitors: Competitor[] = [
                 them: 'Official integration guide (runes or legacy syntax)'
             },
             { name: 'TypeScript Support', us: true, them: true },
-            { name: 'Markdown Rendering', us: true, them: 'Via extension' },
+            { name: 'Markdown Rendering', us: true, them: '@tiptap/markdown import and export' },
             { name: 'WYSIWYG Editing', us: false, them: true },
             {
                 name: 'Bundle Size',
@@ -375,7 +375,11 @@ export const competitors: Competitor[] = [
                 them: 'Paid AI Toolkit streamHtml()',
                 note: 'Tiptap streams HTML into an editable ProseMirror document; Svelte Markdown progressively renders an accumulating markdown/HTML response.'
             },
-            { name: 'HTML Tag Control', us: '83 tags with allow/deny', them: 'Via schema' },
+            {
+                name: 'HTML Tag Control',
+                us: 'HTML tags with allow/deny',
+                them: 'Via schema'
+            },
             { name: 'Collaborative Editing', us: false, them: true },
             { name: 'Toolbar/Menus', us: false, them: 'Headless (build your own)' },
             {
@@ -392,9 +396,9 @@ export const competitors: Competitor[] = [
         ],
         prosThem: [
             'Full WYSIWYG rich text editing experience',
-            'Massive ecosystem (~38,000 GitHub stars)',
+            'ProseMirror plugin ecosystem',
             'Collaborative editing support (Y.js)',
-            'Extensible with 100+ official extensions',
+            'Extensions for custom nodes and marks',
             'Framework-agnostic — works beyond Svelte'
         ],
         consUs: [...shared.consUs, 'No editing capabilities', 'No collaborative features'],
@@ -405,7 +409,7 @@ export const competitors: Competitor[] = [
             'Overkill if you just need to render markdown'
         ],
         verdict:
-            'Choose Tiptap when you need a rich text editor with WYSIWYG capabilities, collaborative editing, or complex content authoring. Choose @humanspeak/svelte-markdown when you need to display markdown content — it is dramatically simpler, smaller, and faster for pure rendering.',
+            'Use Tiptap for editing and Svelte Markdown for a read-only preview. Register the Markdown extension from @tiptap/markdown, call editor.getMarkdown() on update and pass the string to the SvelteMarkdown source prop. Keep the editor JSON if you need to preserve comments or custom nodes that cannot round-trip through Markdown.',
         keywords: [
             'tiptap svelte',
             'svelte rich text editor',
@@ -653,7 +657,7 @@ export const competitors: Competitor[] = [
             },
             {
                 name: 'HTML Tag Control',
-                us: '83 tags with allow/deny',
+                us: 'HTML tags with allow/deny',
                 them: 'Via ProseMirror schema'
             },
             {
@@ -716,7 +720,7 @@ export const competitors: Competitor[] = [
             { name: 'Token Caching', us: 'Built-in LRU cache', them: false },
             {
                 name: 'HTML Tag Control',
-                us: '83 tags with allow/deny',
+                us: 'HTML tags with allow/deny',
                 them: 'Via rehype plugins'
             },
             {
@@ -735,7 +739,7 @@ export const competitors: Competitor[] = [
             { name: 'Snippet Overrides', us: true, them: false },
             {
                 name: 'HTML Renderers',
-                us: '83 dedicated components',
+                us: 'Dedicated HTML components',
                 them: 'Generic element handling'
             },
             {
@@ -758,7 +762,7 @@ export const competitors: Competitor[] = [
         prosUs: [
             ...shared.prosUs,
             'Svelte 5 snippet overrides — customize rendering inline',
-            '83 dedicated HTML tag renderers (not generic)',
+            'Dedicated HTML tag renderers',
             'Smaller bundle — marked is lighter than unified stack'
         ],
         prosThem: [
@@ -847,7 +851,7 @@ export const competitors: Competitor[] = [
         prosUs: [
             ...shared.prosUs,
             'Simpler API — one component, one prop',
-            'More granular HTML control (83 individual tag renderers)',
+            'More granular HTML control (individual tag renderers)',
             'Snippet overrides for inline customization'
         ],
         prosThem: [
@@ -889,7 +893,7 @@ export const competitors: Competitor[] = [
             { name: 'Token Caching', us: true, them: false },
             {
                 name: 'HTML Tag Control',
-                us: '83 tags with allow/deny',
+                us: 'HTML tags with allow/deny',
                 them: 'Via sanitize schema'
             },
             {
