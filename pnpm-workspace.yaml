@@ -9,7 +9,7 @@ overrides:
 
 allowBuilds:
     '@humanspeak/docs-kit@git+https://github.com/humanspeak/docs-kit.git': true
-    '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/d674619116f0de6e321705bb811dc37a2375acc8': true
+    '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6': true
     core-js: false
     esbuild: true
     sharp: true

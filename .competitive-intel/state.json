@@ -1,9 +1,9 @@
 {
     "project": "@humanspeak/svelte-markdown",
-    "last_run": "2026-12-10",
+    "last_run": "2026-12-16",
     "run_type": "delta",
     "snapshot": {
-        "fetched_at": "2026-12-10T06:00:52Z",
+        "fetched_at": "2026-12-16T06:00:43Z",
         "project": "@humanspeak/svelte-markdown",
         "self": {
             "npm": "@humanspeak/svelte-markdown",
@@ -11,7 +11,7 @@
             "latest_version": "2.4.2",
             "last_publish": "2026-12-08",
             "first_publish": "2024-10-30",
-            "weekly_downloads": 66809,
+            "weekly_downloads": 62565,
             "peer_deps": {
                 "pele": ">=1.10.1",
                 "katex": ">=0.16.0",
@@ -25,7 +25,7 @@
             "error": null,
             "stars": 147,
             "archived": false,
-            "pushed_at": "2026-12-08",
+            "pushed_at": "2026-12-15",
             "last_release": "2026-12-08",
             "recent_releases": [
                 {
@@ -143,7 +143,7 @@
                 "latest_version": "0.4.1",
                 "last_publish": "2023-12-25",
                 "first_publish": "2020-04-21",
-                "weekly_downloads": 40905,
+                "weekly_downloads": 41124,
                 "peer_deps": {
                     "svelte": "^4.0.0"
                 },
@@ -161,7 +161,7 @@
                 "latest_version": "5.0.2",
                 "last_publish": "2025-08-09",
                 "first_publish": "2022-04-09",
-                "weekly_downloads": 37585,
+                "weekly_downloads": 38905,
                 "peer_deps": {
                     "svelte": "^5.1.3"
                 },
@@ -169,7 +169,7 @@
                 "error": null,
                 "stars": 353,
                 "archived": false,
-                "pushed_at": "2026-12-09",
+                "pushed_at": "2026-12-15",
                 "last_release": "2025-08-09",
                 "recent_releases": []
             }
@@ -181,7 +181,7 @@
                 "latest_version": "5.1.1",
                 "last_publish": "2026-11-08",
                 "first_publish": "2025-09-08",
-                "weekly_downloads": 161547,
+                "weekly_downloads": 148114,
                 "peer_deps": {
                     "svelte": "^5.0.0"
                 },
@@ -253,10 +253,10 @@
             {
                 "npm": "@comark/svelte",
                 "repo": null,
-                "latest_version": "0.10.0",
-                "last_publish": "2026-12-03",
+                "latest_version": "0.10.1",
+                "last_publish": "2026-12-11",
                 "first_publish": "2026-03-23",
-                "weekly_downloads": 4213,
+                "weekly_downloads": 3254,
                 "peer_deps": {
                     "svelte": "^5.57.1"
                 },
@@ -288,7 +288,7 @@
             "gap": "streaming presentation layer (citation UI, MDX-style components, table fullscreen, code line numbers, height caps)",
             "held_by": "svelte-streamdown",
             "why": "batteries-included AI chat UIs get these in-box; our position is deliberately lower-level/unstyled",
-            "worth_doing": "watch-not-build unless users ask; reveal animations shipped v2.1.0 (closed_gaps: streaming-reveal-animations); comark 0.10.0 composable effects array (caret/fade/typewriter/pace); streamdown DL 161.5k vs our 66.8k (2026-12-10)"
+            "worth_doing": "watch-not-build unless users ask; reveal animations shipped v2.1.0 (closed_gaps: streaming-reveal-animations); comark 0.10.0 composable effects array (caret/fade/typewriter/pace); streamdown DL 148.1k vs our 62.6k (2026-12-16)"
         },
         {
             "gap": "D2 diagrams, infographics, stream-diffs code blocks",
@@ -348,27 +348,27 @@
     "compare_validation": {
         "svelte-streamdown": {
             "validated_against_version": "5.1.1",
-            "validated_on": "2026-12-10",
+            "validated_on": "2026-12-16",
             "benchmark_measured_against": "5.1.1 (measured 2026-12-03, #422)",
             "benchmark_valid": true,
             "findings": ["Mermaid row undersells v2.2.0 pele + live streaming diagrams (HUM-104)"],
-            "findings_status": "HUM-104 still open (Mermaid row unchanged on main fc6735c)."
+            "findings_status": "HUM-104 still open (Mermaid row unchanged on main dbc2343)."
         },
         "svelte-exmarkdown": {
             "validated_against_version": "5.0.2",
-            "validated_on": "2026-12-10"
+            "validated_on": "2026-12-16"
         },
         "svelte-markdown": {
             "validated_against_version": "0.4.1",
-            "validated_on": "2026-12-10"
+            "validated_on": "2026-12-16"
         },
         "@comark/svelte": {
-            "validated_against_version": "0.10.0",
-            "validated_on": "2026-12-10",
-            "note": "no vs page; 0.10.0 security() on by default, plugins split into @comark/plugin-*, caret -> effects array, external-links + pierre-highlights plugins. No new gap."
+            "validated_against_version": "0.10.1",
+            "validated_on": "2026-12-16",
+            "note": "no vs page; 0.10.1 = linear-time inline HTML parse, quadratic component parse fix, sanitizer hardening, autoClose options. No new gap."
         },
         "parser-download-figures": {
-            "validated_on": "2026-12-10",
+            "validated_on": "2026-12-16",
             "findings": [
                 "vs-marked says 63M+ (marked 148.3M/wk); vs-markdown-it says 27M+ (44.6M/wk) (HUM-247)"
             ]
@@ -379,10 +379,10 @@
             "npm": "markstream-svelte",
             "first_seen": "2026-08-11",
             "status": "active-watch-candidate",
-            "note": "2.0.35; weekly DL 375. Under the ~1.5k promotion bar.",
-            "latest_version": "2.0.35",
-            "weekly_downloads": 375,
-            "checked_on": "2026-12-10"
+            "note": "2.0.37; weekly DL 898 (up from 375). Under the ~1.5k promotion bar.",
+            "latest_version": "2.0.37",
+            "weekly_downloads": 898,
+            "checked_on": "2026-12-16"
         },
         {
             "npm": "@markdown-ui/svelte",
@@ -398,65 +398,65 @@
             "status": "parked",
             "note": "Likely org fork; 0.5.0 last published 2025-05-16. Jumped to ~11.5k (2026-11-14) with no new publish — single-org consumption; still parked.",
             "latest_version": "0.5.0",
-            "weekly_downloads": 8130,
-            "checked_on": "2026-12-10"
+            "weekly_downloads": 6711,
+            "checked_on": "2026-12-16"
         },
         {
             "npm": "@immich/svelte-markdown-preprocess",
             "first_seen": "2026-09-21",
             "status": "parked",
             "note": "Build-time preprocessor, not a runtime renderer. ~1.8k weekly DL.",
-            "latest_version": "0.8.0",
-            "weekly_downloads": 1826,
-            "checked_on": "2026-10-16"
+            "latest_version": "0.8.2",
+            "weekly_downloads": 1868,
+            "checked_on": "2026-12-16"
         },
         {
             "npm": "@incremark/svelte",
             "first_seen": "2026-10-28",
             "status": "parked",
             "note": "Svelte 5 streaming renderer, 1.0.2; ~223 weekly DL (pkgstats). Too small to track.",
-            "checked_on": "2026-12-10",
+            "checked_on": "2026-12-16",
             "latest_version": "1.0.2",
-            "weekly_downloads": 53
+            "weekly_downloads": 169
         },
         {
             "npm": "@generative-dom/svelte",
             "first_seen": "2026-10-28",
             "status": "parked",
             "note": "0.1.0 wrapper (Svelte 4+5); ~31 weekly DL. Too small to track.",
-            "checked_on": "2026-11-24",
+            "checked_on": "2026-12-16",
             "latest_version": "0.4.0",
-            "weekly_downloads": 4
+            "weekly_downloads": 21
         }
     ],
     "seo": {
         "export_date": "2026-10-23",
-        "trends_latest_date": "2026-12-07",
+        "trends_latest_date": "2026-12-13",
         "striking_distance": [
             {
                 "query": "tiptap svelte",
-                "impressions": 804,
-                "position": 14.69
+                "impressions": 916,
+                "position": 14.06
             },
             {
                 "query": "svelte markdown",
-                "impressions": 602,
-                "position": 8.95
+                "impressions": 633,
+                "position": 8.67
             },
             {
                 "query": "tiptap markdown",
-                "impressions": 452,
-                "position": 19.96
+                "impressions": 518,
+                "position": 19.8
             },
             {
                 "query": "markdown playground",
-                "impressions": 260,
-                "position": 9.92
+                "impressions": 291,
+                "position": 9.87
             },
             {
                 "query": "svelte custom renderer",
-                "impressions": 233,
-                "position": 7.25
+                "impressions": 278,
+                "position": 7.94
             },
             {
                 "query": "\"milkdown\" \"javascript:\" xss",
@@ -465,12 +465,22 @@
             },
             {
                 "query": "svelte markdown renderer",
-                "impressions": 195,
-                "position": 5.65
+                "impressions": 209,
+                "position": 6.7
+            },
+            {
+                "query": "mermaid timeline example markdown",
+                "impressions": 186,
+                "position": 5.35
+            },
+            {
+                "query": "svelte tiptap",
+                "impressions": 158,
+                "position": 15.71
             },
             {
                 "query": "mdsvex",
-                "impressions": 142,
+                "impressions": 152,
                 "position": 14.33
             },
             {
@@ -479,67 +489,57 @@
                 "position": 4.28
             },
             {
-                "query": "svelte tiptap",
-                "impressions": 137,
-                "position": 16.55
+                "query": "svelte markdown editor",
+                "impressions": 127,
+                "position": 10.77
             },
             {
                 "query": "svelte-markdown",
                 "impressions": 127,
                 "position": 9.56
-            },
-            {
-                "query": "svelte markdown editor",
-                "impressions": 123,
-                "position": 10.84
-            },
-            {
-                "query": "svelte marked",
-                "impressions": 100,
-                "position": 9.83
             }
         ],
         "underperforming_pages": [
             {
                 "page": "/examples/mermaid",
-                "impressions": 778,
-                "position": 10.8,
-                "ctr": 0.0026
+                "impressions": 4348,
+                "position": 7.77,
+                "ctr": 0.0014
             },
             {
-                "page": "/compare/vs-tiptap",
-                "impressions": 556,
-                "position": 16.1,
-                "ctr": 0.0036
-            },
-            {
-                "page": "/compare",
-                "impressions": 386,
-                "position": 6.4,
+                "page": "/docs/advanced/security",
+                "impressions": 101,
+                "position": 6.24,
                 "ctr": 0
             },
             {
-                "page": "/blog/preventing-markdown-xss-in-svelte",
-                "impressions": 95,
-                "position": 15.7,
+                "page": "/compare/vs-svelte-exmarkdown",
+                "impressions": 250,
+                "position": 12.68,
                 "ctr": 0
             },
             {
-                "page": "/compare/vs-bytemd",
-                "impressions": 91,
-                "position": 10.8,
+                "page": "/examples/snippet-overrides",
+                "impressions": 192,
+                "position": 20.61,
                 "ctr": 0
             },
             {
                 "page": "/docs/advanced/streaming-benchmarks",
-                "impressions": 87,
-                "position": 17.0,
+                "impressions": 170,
+                "position": 17.38,
                 "ctr": 0
             },
             {
-                "page": "/compare/vs-marked",
-                "impressions": 77,
-                "position": 13.2,
+                "page": "/compare/vs-unified-remark",
+                "impressions": 162,
+                "position": 14.74,
+                "ctr": 0
+            },
+            {
+                "page": "/compare/vs-prosemirror",
+                "impressions": 109,
+                "position": 11.14,
                 "ctr": 0
             }
         ],
@@ -551,42 +551,45 @@
             "add high-impression GSC queries to config.seo.tracked_keywords (milkdown-xss cluster, svelte markdown editor, markdown playground, svelte-exmarkdown, svelte streamdown)",
             "dedicated markdown-XSS page exists (/blog/preventing-markdown-xss-in-svelte) but 0 impressions — ticket HUM-72 / HUM-174",
             "get blog guides + vs-svelte-streamdown indexed/linked; add /docs to sitemap — ticket HUM-174",
-            "title rewrites measured 2026-11-30: vs-tiptap no_change (HUM-3), vs-marked insufficient_volume re-check 2026-12-12 (HUM-4), vs-svelte-exmarkdown unmeasurable (HUM-5)",
             "update vs-marked / vs-markdown-it download figures (marked 148.3M, markdown-it 44.6M) — ticket HUM-247",
-            "/examples/mermaid title/timeline live 2026-12-03 — measuring, marker 82b39a02 ready 2026-12-31 (HUM-183)"
+            "title rewrites measured: vs-tiptap no_change (HUM-3); vs-marked no_change at 45d 2026-12-16 (HUM-4) - pivot to content; vs-svelte-exmarkdown unmeasurable (HUM-5)",
+            "/examples/mermaid title/timeline live 2026-12-03 - ~560 top-3 impressions on mermaid-timeline queries, 0 clicks; marker 82b39a02 ready 2026-12-31 (HUM-183)"
         ],
-        "sitemap_without_impressions": 18,
+        "sitemap_without_impressions": 21,
         "queryhippo_window": {
-            "current": "2026-11-10..2026-12-07",
-            "clicks": 46,
-            "impressions": 5702,
-            "position": 17.4,
-            "evidence": "81956759-26fd-4da8-ac1b-ab31d4ad19fd"
+            "current": "2026-11-16..2026-12-13",
+            "clicks": 45,
+            "impressions": 8088,
+            "position": 13.87,
+            "evidence": "1a74a918-43c1-4bdc-be8c-d4b4a85f7ac0"
         },
         "no_longer_observed_pages": [],
         "new_queries": [
-            "svelte class diagram (14->37, pos 11.8)",
-            "svelte sequence diagram (35->79)",
-            "mermaid timeline example markdown (15->58)"
+            "mermaid timeline syntax example (207, pos 2.9)",
+            "mermaid timeline example (172, pos 3.1)",
+            "mermaid timeline example code (107, pos 2.3)",
+            "mermaid timeline code example (75, pos 1.7)",
+            "mermaid timeline syntax (84, pos 7.8)",
+            "mermaid timeline chart example (84, pos 6.6)"
         ],
         "not_in_sitemap": ["https://markdown.svelte.page/docs"],
         "source": "queryhippo",
         "opportunities_evidence": {
-            "page": "f9a6a21f-eb36-49d1-9ffd-676b1cfeeb66",
-            "query": "52127772-ead1-41fc-98ec-92b39bc6ff99",
-            "tracked": "a33d2936-8829-4895-a4d6-c315b5c26185"
+            "page": "d2eb650f-27a1-44e5-84e7-77acefa522e8",
+            "query": "6f1ef329-3ab5-4c1d-bdde-f55ed9fefa9a",
+            "tracked": "cf221a22-062b-4d92-9a02-ea644509fad5"
         },
-        "striking_distance_evidence": "76b1634a-92d0-4803-9af6-d9b9a23eae75",
-        "tracked_trends_evidence": "918fb36a-5847-487d-9a2f-02142cd07896",
-        "page_opportunities_evidence": "495cba4c-4d66-42ff-add0-78bc1f95f09a"
+        "striking_distance_evidence": "68a00448-dfa8-43bc-ba02-53f61a109c90",
+        "tracked_trends_evidence": "cf221a22-062b-4d92-9a02-ea644509fad5",
+        "page_opportunities_evidence": "d2eb650f-27a1-44e5-84e7-77acefa522e8"
     },
     "queryhippo": {
         "property_id": "ddec69ab-5b6d-4264-95a0-c7e8c606de80",
-        "last_evidence_id": "81956759-26fd-4da8-ac1b-ab31d4ad19fd",
-        "data_as_of": "2026-12-07"
+        "last_evidence_id": "1a74a918-43c1-4bdc-be8c-d4b4a85f7ac0",
+        "data_as_of": "2026-12-13"
     },
     "tickets": {
-        "last_checked": "2026-12-10",
+        "last_checked": "2026-12-16",
         "instance_rebuilt": "2026-10-24 — prior HUM-70..HUM-199 tickets no longer exist; refiled top 5",
         "known": {
             "vs-streamdown-perf-baseline": {
@@ -610,9 +613,9 @@
                 "change": {
                     "id": "4e9f9eeb-e481-4f80-90d0-594b0ba63d8b",
                     "ready_on": "2026-11-25",
-                    "verdict": "insufficient_volume",
+                    "verdict": "no_change (45d, limited; 0 clicks, pos 7.5->14.7)",
                     "recheck_window_days": 45,
-                    "recheck_on": "2026-12-12"
+                    "checked_on": "2026-12-16"
                 }
             },
             "vs-svelte-exmarkdown-title-meta": {
