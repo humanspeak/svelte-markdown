@@ -8,7 +8,7 @@ description: Get started fast with @humanspeak/svelte-markdown in Svelte 5: inst
 
     const seo = getSeoContext()
     if (seo) {
-        seo.title = 'Getting Started | Svelte Markdown'
+        seo.title = 'Install Svelte Markdown and Render Your First Document'
         seo.description = 'Get started fast with @humanspeak/svelte-markdown in Svelte 5: install the package, render markdown, enable TypeScript, and customize output.'
         seo.ogTitle = 'Getting Started'
         seo.ogTagline = 'Install, configure, and render your first markdown in minutes.'
@@ -17,9 +17,9 @@ description: Get started fast with @humanspeak/svelte-markdown in Svelte 5: inst
     }
 </script>
 
-# Getting Started
+# Render Markdown in Svelte 5
 
-**@humanspeak/svelte-markdown** is a powerful, customizable markdown renderer for Svelte 5 with full TypeScript support. It parses markdown using [Marked](https://marked.js.org/) and renders it through a composable system of Svelte components that you can override and extend.
+Install **@humanspeak/svelte-markdown** to display Markdown from a file, API or chat stream. Try editing the input in the [live playground](/examples/playground). For a rich-text authoring UI, see [Tiptap with Svelte 5](/compare/vs-tiptap). It parses markdown using [Marked](https://marked.js.org/) and renders it through a composable system of Svelte components that you can override and extend.
 
 ## Installation
 

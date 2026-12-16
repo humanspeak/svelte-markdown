@@ -25,21 +25,22 @@
 
     // Homepage-specific SEO copy. Mutated synchronously so SSR emits the
     // right <title>/<meta name="description"> in one pass — docs-kit's
-    // SeoHead renders after children and reads these reactively. Counts
-    // come from the live renderer keys so they can never drift.
+    // SeoHead renders after children and reads these reactively.
     const seo = getSeoContext()
     if (seo) {
-        seo.title = 'svelte-markdown · streaming markdown + HTML renderer for Svelte 5'
-        seo.description = `Render markdown, raw HTML, and LLM streams in Svelte 5 with ${rendererKeys.length} markdown renderers, ${htmlRendererKeys.length} HTML tag renderers, allow/deny utilities, and secure defaults.`
+        seo.title = 'Svelte Markdown Renderer for Svelte 5 and SvelteKit'
+        seo.description =
+            'Render Markdown in Svelte 5 and SvelteKit. Try the live playground, customize links and code blocks with snippets, or stream AI responses as they arrive.'
     }
 
     // ── Package stats are fetched from the npm registry at request
     // time by `+page.server.ts` (cached for ~1 hour at the edge and in
     // memory). Renderer / HTML tag counts come from the library
     // exports directly, so those stay live automatically.
+    const dependencyCount = $derived(String(packageStats.dependencyCount ?? '—'))
     const PKG_NAME = $derived(packageStats.name)
     const PKG_VERSION = $derived(packageStats.version)
-    const TARBALL_KB = $derived(
+    const TARBALL_KIB = $derived(
         packageStats.tarballBytes !== null
             ? Math.round(packageStats.tarballBytes / 102.4) / 10
             : null
@@ -58,19 +59,18 @@
         { k: 'renderers', v: String(RENDERER_COUNT), n: 'built-in', ac: true },
         { k: 'html tags', v: String(HTML_TAG_COUNT), n: 'allow/deny' },
         {
-            k: 'per chunk',
-            v: '~3',
-            sup: 'ms',
-            n: 'median streaming',
+            k: 'streaming',
+            v: 'API',
+            n: 'writeChunk()',
             ac: true
         },
         {
             k: 'tarball',
-            v: TARBALL_KB !== null ? String(TARBALL_KB) : '—',
-            sup: TARBALL_KB !== null ? 'kB' : undefined,
+            v: TARBALL_KIB !== null ? String(TARBALL_KIB) : '—',
+            sup: TARBALL_KIB !== null ? 'KiB' : undefined,
             n: 'packed (npm gz)'
         },
-        { k: 'runtime deps', v: '0', n: 'zero dependencies' },
+        { k: 'runtime deps', v: dependencyCount, n: 'direct npm dependencies' },
         { k: 'licence', v: 'MIT', n: 'on GitHub' }
     ])
 
@@ -339,9 +339,9 @@ Happy coding! <span style="color: hotpink">♥</span>`
                 <div><span class="k">version</span> · <span class="v">{PKG_VERSION}</span></div>
                 <div>
                     <span class="k">tarball</span> ·
-                    <span class="v">{TARBALL_KB !== null ? `${TARBALL_KB} kB gz` : '—'}</span>
+                    <span class="v">{TARBALL_KIB !== null ? `${TARBALL_KIB} KiB gz` : '—'}</span>
                 </div>
-                <div><span class="k">deps</span> · <span class="v">0</span></div>
+                <div><span class="k">deps</span> · <span class="v">{dependencyCount}</span></div>
                 <div><span class="k">licence</span> · <span class="v">MIT</span></div>
                 <hr />
                 <div>
@@ -354,7 +354,7 @@ Happy coding! <span style="color: hotpink">♥</span>`
                 </div>
                 <div>
                     <span class="k">streaming</span> ·
-                    <span class="v accent">~2.4 ms / frame</span>
+                    <span class="v accent">writeChunk()</span>
                 </div>
                 <hr />
                 <div class="k">// scroll for full spec</div>
@@ -368,10 +368,9 @@ Happy coding! <span style="color: hotpink">♥</span>`
                     </span>
                 </h1>
                 <p class="sub">
-                    A <b>powerful, customizable</b> markdown and HTML renderer for Svelte 5 — built
-                    for rendering streaming output from AI agents like Claude Code and ChatGPT. {RENDERER_COUNT}
-                    renderers, {HTML_TAG_COUNT} HTML tags, token caching, XSS-safe defaults, and allow/deny
-                    utilities, all fully typed.
+                    <b>Svelte Markdown</b> renders Markdown strings as Svelte 5 components. Pass a document
+                    to the source prop or stream an AI response with writeChunk(). Use snippets to customize
+                    links, code blocks and HTML tags.
                 </p>
                 <div class="cta-row">
                     <a class="pri" href="/docs/getting-started">get started ↗</a>
@@ -432,9 +431,9 @@ Happy coding! <span style="color: hotpink">♥</span>`
                 <div class="k">FIG-002 / STREAMING</div>
                 <h2>stream <span>AI responses</span> in real-time.</h2>
                 <p>
-                    Render ChatGPT, Claude, and Gemini responses as they stream in. Smart token
-                    diffing and per-frame coalescing keep each update around 2–3 ms of work (p95
-                    under 5 ms) — well inside the 60fps budget.
+                    Render ChatGPT, Claude, and Gemini responses as they stream in. Updates are
+                    batched by frame. See how prose, tables and code blocks affect rendering time in
+                    the <a href="/docs/advanced/streaming-benchmarks">streaming benchmarks</a>.
                 </p>
             </div>
             <div class="panel">
@@ -641,7 +640,7 @@ Happy coding! <span style="color: hotpink">♥</span>`
                             Compact map. Project blurb, streaming API, sanitizer hooks, allow/deny
                             helpers, doc URLs. Drop into any agent for ground-truth lookup.
                         </p>
-                        <div class="ai-cell-foot">~8 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open documentation index ↗</div>
                     </a>
                     <a class="ai-cell" href="/llms-full.txt" target="_blank" rel="noopener">
                         <div class="ai-cell-k">02 · full</div>
@@ -653,7 +652,7 @@ Happy coding! <span style="color: hotpink">♥</span>`
                             streaming semantics — with code snippets. Optimised for LLM context
                             windows.
                         </p>
-                        <div class="ai-cell-foot">~24 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open full documentation ↗</div>
                     </a>
                     <a
                         class="ai-cell"
@@ -670,7 +669,7 @@ Happy coding! <span style="color: hotpink">♥</span>`
                             fenced code preserved. The citation surface ChatGPT, Perplexity, and
                             Claude prefer.
                         </p>
-                        <div class="ai-cell-foot">21 docs · open ↗</div>
+                        <div class="ai-cell-foot">Open Markdown mirror ↗</div>
                     </a>
                 </div>
                 <div class="ai-prompt">
