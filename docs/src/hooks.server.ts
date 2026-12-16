@@ -1,3 +1,3 @@
 import { createDocsKitHandle } from '@humanspeak/docs-kit/hooks'
 
-export const handle = createDocsKitHandle()
+export const handle = createDocsKitHandle({ markdownNegotiation: true })

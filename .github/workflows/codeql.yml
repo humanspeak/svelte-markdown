@@ -2,8 +2,9 @@
 name: CodeQL
 
 permissions:
-    security-events: write
+    actions: read
     contents: read
+    security-events: write
 
 on:
     push:
