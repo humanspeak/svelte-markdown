@@ -272,13 +272,6 @@
     },
     "open_gaps": [
         {
-            "gap": "inline-code syntax highlighting (Shiki/Rangi on codespans)",
-            "held_by": "@comark/svelte",
-            "why": "comark 0.8.0 highlights inline code; our HighlightedCode engines cover fenced blocks only (re-checked vs comark 0.9.0 2026-11-08)",
-            "worth_doing": "low — cheap via HighlightedCode engines if users ask",
-            "first_seen": "2026-10-24"
-        },
-        {
             "gap": "remark/rehype plugin-ecosystem compatibility",
             "held_by": "svelte-exmarkdown",
             "why": "lets users drop in any remark/rehype plugin; we ship a curated closed set of Marked extensions",
@@ -343,6 +336,15 @@
             "resolution": "shipped",
             "how": "v2.2.1 (#418): maxNestingDepth option (default 16) with plain-text fallback + lexer overflow fallback, cross-browser E2E tests",
             "announced": true
+        },
+        {
+            "id": "inline-code-highlighting",
+            "gap": "inline-code syntax highlighting (Shiki/Rangi on codespans)",
+            "opened": "2026-10-24",
+            "closed": "2026-12-18",
+            "resolution": "shipped",
+            "how": "opt-in HighlightedCodespan + tail-window-safe markedInlineCode() ({lang=\"...\"} / {:...}) + optional highlightInline() on CodeHighlighter, TanStack Highlight, and Shiki engines",
+            "announced": false
         }
     ],
     "compare_validation": {

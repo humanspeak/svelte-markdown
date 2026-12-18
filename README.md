@@ -27,7 +27,7 @@ A powerful, customizable markdown renderer for Svelte with TypeScript support. B
 - 🎯 GitHub-style slug generation for headers
 - 🧪 Comprehensive test coverage (vitest and playwright)
 - 🧩 First-class marked extensions support via `extensions` prop (e.g., KaTeX math, alerts)
-- 🎨 Opt-in syntax highlighting with one `HighlightedCode` renderer and your choice of engine (Shiki or TanStack Highlight) — streaming-compatible, tree-shaken out of the core bundle
+- 🎨 Opt-in syntax highlighting for fenced code blocks (`HighlightedCode`) and inline code spans (`HighlightedCodespan` + `markedInlineCode`) with your choice of engine (Shiki or TanStack Highlight) — streaming-compatible, tree-shaken out of the core bundle
 - ⚡ LRU token caching avoids repeated parsing of previously seen content
 - 📡 LLM streaming with incremental parsing and token reuse (about 2–3 ms per frame on the mixed-prose benchmark below)
 - 📬 Late and out-of-order packets: `writeChunk({ value, offset })` assembles chunks in any arrival order and keeps rendering while gaps fill
@@ -812,11 +812,11 @@ IDs are coordinated within one `SvelteMarkdown` document. Separate component ins
 
 Unlike the marked extensions above, syntax highlighting is a **renderer-level override**: you replace the default `code` renderer with `HighlightedCode`, so there is **no `extensions` prop entry** and **no marked tokenizer** involved. `HighlightedCode` is engine-agnostic — it talks to a two-method `CodeHighlighter` interface, and two engines ship as opt-in factories on their own subpaths. Both are synchronous, so the `code` renderer never trips the async-extension guard — **streaming stays fully enabled**.
 
-| Subpath                                                     | Exports                                                                                  | Optional peer         | Core + `ts`/`js`/`json` |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------- | ----------------------- |
-| `@humanspeak/svelte-markdown/extensions/highlight`          | `HighlightedCode`, `CodeHighlighter`, `HIGHLIGHT_CONTEXT_KEY`, `setCodeHighlighter`      | none                  | —                       |
-| `@humanspeak/svelte-markdown/extensions/shiki`              | `createShikiHighlighter` — TextMate grammars, inline theme colors                        | `shiki`               | ~87 KB gzip             |
-| `@humanspeak/svelte-markdown/extensions/tanstack-highlight` | `createTanstackHighlighter` — hand-written scanners, semantic `th-*` classes, CSS themes | `@tanstack/highlight` | ~4 KB gzip              |
+| Subpath                                                     | Exports                                                                                                                        | Optional peer         | Core + `ts`/`js`/`json` |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ----------------------- |
+| `@humanspeak/svelte-markdown/extensions/highlight`          | `HighlightedCode`, `HighlightedCodespan`, `markedInlineCode`, `CodeHighlighter`, `HIGHLIGHT_CONTEXT_KEY`, `setCodeHighlighter` | none                  | —                       |
+| `@humanspeak/svelte-markdown/extensions/shiki`              | `createShikiHighlighter` — TextMate grammars, inline theme colors                                                              | `shiki`               | ~87 KB gzip             |
+| `@humanspeak/svelte-markdown/extensions/tanstack-highlight` | `createTanstackHighlighter` — hand-written scanners, semantic `th-*` classes, CSS themes                                       | `@tanstack/highlight` | ~4 KB gzip              |
 
 The TanStack adapter supports Highlight 0.1 and 1.x. Upgrading to 1.0 requires no changes to imports, factory options, or theme setup; JavaScript and TypeScript property names that are keywords may receive corrected colors.
 
@@ -860,11 +860,42 @@ Import only the languages (and, for Shiki, themes) you need, build a highlighter
 
 The Shiki variant is the same shape: `createShikiHighlighter({ langs: [ts], themes: [githubDark] })` from `extensions/shiki` with `shiki/langs/*` and `shiki/themes/*` imports, and no stylesheet since colors are inlined.
 
+#### Inline code spans (`HighlightedCodespan`)
+
+Inline code highlighting is opt-in and reuses the same registered highlighter (Shiki or TanStack Highlight). Pair `markedInlineCode()` with `HighlightedCodespan` on the `codespan` renderer:
+
+```svelte
+<script lang="ts">
+    import SvelteMarkdown from '@humanspeak/svelte-markdown'
+    import {
+        createTanstackHighlighter,
+        HighlightedCode,
+        HighlightedCodespan,
+        markedInlineCode,
+        setCodeHighlighter
+    } from '@humanspeak/svelte-markdown/extensions/tanstack-highlight'
+    import { ts } from '@tanstack/highlight/languages/ts'
+
+    setCodeHighlighter(createTanstackHighlighter({ languages: [ts] }))
+
+    const source =
+        'Use `const x = 1`{lang="ts"} or `const y = 2`{:ts}, while `plain` stays unhighlighted.'
+</script>
+
+<SvelteMarkdown
+    {source}
+    extensions={[markedInlineCode()]}
+    renderers={{ code: HighlightedCode, codespan: HighlightedCodespan }}
+/>
+```
+
+`markedInlineCode()` supports both MDC syntax (`` `const x = 1`{lang="ts"} ``) and shorthand syntax (`` `const x = 1`{:ts} ``). Plain unannotated backticks (`` `plain` ``) render as standard `<code>` untouched unless a custom wrapper supplies a `defaultLang` prop to `HighlightedCodespan`. Because `markedInlineCode()` is stateless and tail-window-safe, **streaming stays fully enabled**.
+
 The highlighter is resolved in priority order: an explicit `highlighter` prop → a Svelte context set under `HIGHLIGHT_CONTEXT_KEY` (for per-subtree engines/themes or SSR request isolation) → the module singleton from `setCodeHighlighter`. Unregistered languages and any per-block failure degrade to an **escaped** fallback `<pre>` rather than throwing mid-stream (Shiki: `shiki-fallback`; TanStack: its own `th-code--plaintext` so the block keeps your theme, or `th-code--fallback` with `plaintextFallback: false`). Both engines escape the code they emit and every fallback escapes its inputs, so the `{@html}` sink only ever receives library-generated or explicitly-escaped markup (the same trust model as `KatexRenderer` / `MermaidRenderer`). You can also implement `CodeHighlighter` yourself to wrap any other highlighter.
 
 **Backward compatibility.** `extensions/shiki` still exports `ShikiCode`, `SHIKI_CONTEXT_KEY`, `setShikiHighlighter`, `getShikiHighlighter`, and `ShikiHighlighter`; they are aliases of the `extensions/highlight` names (same component, same symbol, same singleton). The only visible change is that with **no highlighter configured at all** the renderer's fallback `<pre>` carries `highlight-fallback` instead of `shiki-fallback`.
 
-**Bundle guidance — this is opt-in for a reason.** The cost lands **only** when you construct a highlighter: importing `HighlightedCode` alone pulls in nothing from either engine, the core `SvelteMarkdown` bundle stays engine-free, and the two engines never leak into each other (all enforced by `scripts/tree-shaking.mjs`). Import narrowly: every extra grammar, language, or theme you import is bundled. Shiki's JS engine keeps SSR trivial (no WASM); highlight-heavy client apps can opt into its faster oniguruma-WASM engine, which is still streaming-safe. See the [side-by-side streaming demo](https://markdown.svelte.page/examples/highlight-engines) for live per-engine timings.
+**Bundle guidance — this is opt-in for a reason.** The cost lands **only** when you construct a highlighter: importing `HighlightedCode`, `HighlightedCodespan`, or `markedInlineCode` alone pulls in nothing from either engine, the core `SvelteMarkdown` bundle stays engine-free, and the two engines never leak into each other (all enforced by `scripts/tree-shaking.mjs`). Import narrowly: every extra grammar, language, or theme you import is bundled. Shiki's JS engine keeps SSR trivial (no WASM); highlight-heavy client apps can opt into its faster oniguruma-WASM engine, which is still streaming-safe. See the [side-by-side streaming demo](https://markdown.svelte.page/examples/highlight-engines) for live per-engine timings.
 
 ### How It Works
 
