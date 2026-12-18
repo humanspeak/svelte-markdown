@@ -23,7 +23,7 @@ description: Add opt-in syntax highlighting to @humanspeak/svelte-markdown with 
 
 | Subpath | What it gives you | Pulls in |
 |---|---|---|
-| `@humanspeak/svelte-markdown/extensions/highlight` | `HighlightedCode` renderer, `CodeHighlighter` type, `HIGHLIGHT_CONTEXT_KEY`, `setCodeHighlighter` | Nothing — no engine |
+| `@humanspeak/svelte-markdown/extensions/highlight` | `HighlightedCode`, `HighlightedCodespan`, `markedInlineCode`, `CodeHighlighter` type, `HIGHLIGHT_CONTEXT_KEY`, `setCodeHighlighter` | Nothing — no engine |
 | `@humanspeak/svelte-markdown/extensions/shiki` | `createShikiHighlighter` (TextMate grammars, inline theme colors) | `shiki` |
 | `@humanspeak/svelte-markdown/extensions/tanstack-highlight` | `createTanstackHighlighter` (hand-written scanners, semantic `th-*` classes) | `@tanstack/highlight` |
 
@@ -43,7 +43,7 @@ This distinction matters for **streaming**. An async marked extension (one that 
 
 ## The `CodeHighlighter` Contract
 
-Every engine factory returns the same two-method object:
+Every engine factory returns the same minimal object:
 
 ```ts
 interface CodeHighlighter {
@@ -51,10 +51,12 @@ interface CodeHighlighter {
     highlight(code: string, lang: string): string
     /** Whether `lang` (name or alias) is registered. */
     hasLang(lang: string): boolean
+    /** Optional inline-code highlighter for `HighlightedCodespan`. Must return a single `<code>` element. */
+    highlightInline?(code: string, lang: string): string
 }
 ```
 
-That is the whole integration surface. You can implement it yourself to wrap any other highlighter (Prism, highlight.js, a server round-trip you cache) and `HighlightedCode` will use it unchanged. The one hard rule is in the comment: `highlight` sits on the streaming render path, so it must be synchronous and must never throw on a half-streamed fence.
+That is the whole integration surface. You can implement it yourself to wrap any other highlighter (Prism, highlight.js, a server round-trip you cache) and `HighlightedCode` will use it unchanged. `highlightInline` is optional so existing custom engines keep working — when omitted, `HighlightedCodespan` falls back cleanly to an escaped `<code class="highlight-inline-fallback">`. The one hard rule is in the comment: `highlight` (and `highlightInline`) sit on the streaming render path, so they must be synchronous and must never throw on a half-streamed fence or codespan.
 
 ## Choosing an Engine
 
@@ -189,6 +191,58 @@ createShikiHighlighter({
 
 The `extensions/shiki` subpath still exports `ShikiCode`, `SHIKI_CONTEXT_KEY`, `setShikiHighlighter`, `getShikiHighlighter`, and the `ShikiHighlighter` type. They are aliases: `ShikiCode` **is** `HighlightedCode`, `SHIKI_CONTEXT_KEY` is the same symbol as `HIGHLIGHT_CONTEXT_KEY`, and the setters write the same singleton. Existing code keeps working; new code should use the `extensions/highlight` names. One visible change: when **no highlighter is configured at all**, the renderer's fallback `<pre>` now carries the engine-agnostic class `highlight-fallback` instead of `shiki-fallback`. The Shiki factory's own unregistered-language fallback is unchanged (`shiki-fallback`).
 
+## Inline Code Highlighting
+
+Unlike fenced code blocks, standard CommonMark inline backticks carry no language identifier. To highlight inline code spans, opt into two pieces from `@humanspeak/svelte-markdown/extensions/highlight`:
+
+1. **`markedInlineCode()`** — a Marked extension that parses an optional trailing language annotation immediately after closing backticks and attaches `lang` to the `codespan` token.
+2. **`HighlightedCodespan`** — a drop-in replacement for the built-in `codespan` renderer that calls `highlighter.highlightInline(code, lang)` when a language is present.
+
+Two annotation forms are supported:
+
+- **MDC attribute syntax:** `` `const x = 1`{lang="ts"} ``
+- **Shorthand colon syntax:** `` `const x = 1`{:ts} ``
+
+Plain unannotated backticks (`` `plain` ``) stay untouched as plain `<code>` elements with no `{@html}` usage and no extra classes (unless a custom wrapper explicitly passes a `defaultLang` prop to `HighlightedCodespan`).
+
+```svelte
+<script lang="ts">
+    import SvelteMarkdown from '@humanspeak/svelte-markdown'
+    import {
+        HighlightedCode,
+        HighlightedCodespan,
+        markedInlineCode,
+        setCodeHighlighter
+    } from '@humanspeak/svelte-markdown/extensions/highlight'
+    import { createShikiHighlighter } from '@humanspeak/svelte-markdown/extensions/shiki'
+    import json from 'shiki/langs/json.mjs'
+    import ts from 'shiki/langs/typescript.mjs'
+    import githubDark from 'shiki/themes/github-dark.mjs'
+
+    setCodeHighlighter(createShikiHighlighter({ langs: [ts, json], themes: [githubDark] }))
+
+    const source = `Call \`const x: number = 1\`{lang="ts"} or pass \`{ "ok": true }\`{:json}; plain \`code\` stays untouched.`
+</script>
+
+<SvelteMarkdown
+    {source}
+    extensions={[markedInlineCode()]}
+    renderers={{ code: HighlightedCode, codespan: HighlightedCodespan }}
+/>
+```
+
+### Styling Inline Spans
+
+- **TanStack Highlight** emits `<code class="th-code-inline th-code-inline--ts" data-language="ts">…</code>` with semantic `th-*` token spans. Token colors come from `createThemeCss`; style `code.th-code-inline` with `--th-background`, `--th-token`, and padding/borders to match your prose.
+- **Shiki** emits `<code class="shiki shiki-inline …">` with the active theme's background and foreground colors inlined on the element. Style `code.shiki-inline` for padding, border, or border-radius.
+- **Unregistered languages** degrade safely to `<code class="shiki-inline-fallback" data-lang="…">`, `<code class="th-code-inline th-code-inline--fallback" data-lang="…">` (when `plaintextFallback: false`), or `<code class="highlight-inline-fallback" data-lang="…">` when no inline highlighter is available.
+
+### Streaming & Security
+
+- `markedInlineCode()` is completely stateless and marked with `tailWindowSafeExtension`, so the incremental streaming parser's tail-window optimization stays enabled.
+- Backtick scanning is linear-time bounded, so unclosed backticks mid-stream never cause catastrophic backtracking.
+- Annotations are strictly `lang`-only — arbitrary HTML attributes are ignored and never injected into markup, and untrusted `lang` values are escaped into `data-lang` on fallback paths.
+
 ## Choosing How to Inject the Highlighter
 
 `HighlightedCode` resolves its highlighter in priority order:
@@ -237,7 +291,7 @@ Net: the `{@html}` sink only ever receives engine-generated or explicitly-escape
 
 Both engines are opt-in for the same reason: the core `SvelteMarkdown` bundle must stay engine-free, and it does — enforced by `scripts/tree-shaking.mjs` and covered on the [Tree Shaking](/docs/advanced/tree-shaking) page.
 
-- Importing `HighlightedCode` (from any subpath) **without** building a highlighter pulls in nothing from either engine.
+- Importing `HighlightedCode`, `HighlightedCodespan`, or `markedInlineCode` (from any subpath) **without** building a highlighter pulls in nothing from either engine.
 - The cost lands **only** when you construct a highlighter. Shiki with the JS engine, `ts`/`js`/`json`, and one theme is about **87 KB gzip**; TanStack with the same three languages is about **4.2 KB gzip**.
 - The engines never leak into each other: the Shiki factory bundles nothing from TanStack and vice versa.
 - Import narrowly: every extra grammar, language, or theme you import is bundled. Register only what your content uses.

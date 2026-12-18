@@ -15,7 +15,7 @@
         seo.title = 'Highlight Engines: Shiki vs TanStack | Examples | Svelte Markdown'
         seo.h1 = { title: 'Highlight Engines' }
         seo.description =
-            'Stream the same AI response through Shiki and TanStack Highlight side by side with one HighlightedCode renderer — live per-engine highlight timings, semantic-class vs inline-color output, and bundle tradeoffs.'
+            'Stream the same AI response through Shiki and TanStack Highlight side by side with HighlightedCode and HighlightedCodespan — live per-engine highlight timings, semantic-class vs inline-color output, and bundle tradeoffs.'
         seo.ogTitle = 'Highlight Engines: Shiki vs TanStack'
         seo.ogTagline = 'One code renderer. Two engines. Streamed side by side.'
         seo.ogFeatures = ['Shiki', 'TanStack Highlight', 'Streaming-safe', 'Live Timings']
@@ -30,11 +30,11 @@
             tag: 'STREAMING',
             title: { prefix: 'shiki vs ', accent: 'tanstack', end: '.' },
             description:
-                'The same code-heavy response streams into two `SvelteMarkdown` instances. Both use the engine-agnostic `HighlightedCode` renderer; each pane injects a different `CodeHighlighter` via context. Every highlight call is timed so you can see the per-engine cost as fences close.',
+                'The same code-heavy response streams into two `SvelteMarkdown` instances. Both use the engine-agnostic `HighlightedCode` and `HighlightedCodespan` renderers with `markedInlineCode()`; each pane injects a different `CodeHighlighter` via context. Every block and inline highlight call is timed so you can see the per-engine cost as fences and inline spans stream in.',
             snippet: streamingSection,
             codeSnippet: streamingCode,
             notes: streamingNotes,
-            barCells: [{ k: 'renderer', v: 'HighlightedCode' }],
+            barCells: [{ k: 'renderers', v: 'HighlightedCode + HighlightedCodespan' }],
             sourceUrl: `${SOURCE_URL}highlight-engines/demos/StreamingSideBySide.svelte`
         }
     ]
@@ -60,6 +60,17 @@
                 Both engines are synchronous, so neither trips the async-extension guard and
                 <code>streaming</code> stays on. Completed fences are memoized — watch
                 <em>calls</em> stop climbing once a block closes and prose keeps streaming.
+            </span>
+        </li>
+        <li>
+            <Highlighter />
+            <span>
+                Inline code spans opt in via <code>markedInlineCode()</code> and
+                <code>HighlightedCodespan</code>: annotated spans like
+                <code>{'`RetryOptions`{:ts}'}</code> and <code>{'`...`{lang="ts"}'}</code> highlight
+                synchronously without disabling the streaming tail window, while plain backticks
+                like
+                <code>5xx</code> stay untouched.
             </span>
         </li>
         <li>
