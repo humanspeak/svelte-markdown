@@ -39,9 +39,14 @@ import {
     type ThemeRegistrationAny
 } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
-import { renderFallback, type CodeHighlighter } from '../highlight/codeHighlighter.js'
+import {
+    escapeHtml,
+    renderFallback,
+    renderInlineFallback,
+    type CodeHighlighter
+} from '../highlight/codeHighlighter.js'
 
-export { escapeHtml } from '../highlight/codeHighlighter.js'
+export { escapeHtml }
 
 /**
  * Backward-compatible alias for the shared {@link CodeHighlighter} contract.
@@ -51,6 +56,9 @@ export type ShikiHighlighter = CodeHighlighter
 
 /** Class used by this engine's escaped fallback `<pre>`. */
 export const SHIKI_FALLBACK_CLASS = 'shiki-fallback'
+
+/** Class used by this engine's escaped inline fallback `<code>`. */
+export const SHIKI_INLINE_FALLBACK_CLASS = 'shiki-inline-fallback'
 
 export interface CreateShikiHighlighterOptions {
     /** Explicitly-imported Shiki languages (e.g. `import js from 'shiki/langs/javascript.mjs'`). */
@@ -90,6 +98,17 @@ export const createShikiHighlighter = (options: CreateShikiHighlighterOptions): 
 
     const loadedLangs = new Set(highlighter.getLoadedLanguages())
     const theme = options.theme ?? highlighter.getLoadedThemes()[0]
+    const resolvedTheme = theme ? highlighter.getTheme(theme) : undefined
+    const inlineThemeStyle =
+        resolvedTheme?.bg || resolvedTheme?.fg
+            ? ` style="${[
+                  resolvedTheme.bg ? `background-color:${escapeHtml(resolvedTheme.bg)}` : '',
+                  resolvedTheme.fg ? `color:${escapeHtml(resolvedTheme.fg)}` : ''
+              ]
+                  .filter(Boolean)
+                  .join(';')}"`
+            : ''
+    const themeClass = theme ? ` ${escapeHtml(theme)}` : ''
 
     return {
         hasLang: (lang: string): boolean => loadedLangs.has(lang),
@@ -103,6 +122,21 @@ export const createShikiHighlighter = (options: CreateShikiHighlighterOptions): 
                 // Defensive: any per-block failure degrades to escaped text
                 // rather than throwing mid-stream.
                 return renderFallback(code, lang, SHIKI_FALLBACK_CLASS)
+            }
+        },
+        highlightInline(code: string, lang: string): string {
+            if (!lang || !loadedLangs.has(lang)) {
+                return renderInlineFallback(code, lang, SHIKI_INLINE_FALLBACK_CLASS)
+            }
+            try {
+                const innerHtml = highlighter.codeToHtml(code, {
+                    lang,
+                    theme,
+                    structure: 'inline'
+                })
+                return `<code class="shiki shiki-inline${themeClass}"${inlineThemeStyle} data-lang="${escapeHtml(lang)}">${innerHtml}</code>`
+            } catch {
+                return renderInlineFallback(code, lang, SHIKI_INLINE_FALLBACK_CLASS)
             }
         }
     }

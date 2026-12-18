@@ -246,6 +246,47 @@ const cases = [
         `,
         expectInitialPresent: ['node_modules/@tanstack/highlight'],
         expectAllMissing: ['node_modules/shiki', 'node_modules/@shikijs']
+    },
+    {
+        // The inline-code renderer and tokenizer on the engine-agnostic subpath
+        // must never pull in either highlighting engine.
+        name: 'shared inline highlight stays engine-free',
+        source: `
+            import { HighlightedCodespan, markedInlineCode } from '@humanspeak/svelte-markdown/extensions/highlight'
+            console.log(HighlightedCodespan, markedInlineCode)
+        `,
+        expectInitialMissing: [
+            'node_modules/shiki',
+            'node_modules/@shikijs',
+            'node_modules/@tanstack/highlight'
+        ],
+        expectAllMissing: [
+            'node_modules/shiki',
+            'node_modules/@shikijs',
+            'node_modules/@tanstack/highlight'
+        ]
+    },
+    {
+        // Importing the inline-code renderer and tokenizer from the shiki subpath
+        // must not bundle Shiki when the factory is unused.
+        name: 'shiki inline renderer stays shiki-free',
+        source: `
+            import { HighlightedCodespan, markedInlineCode } from '@humanspeak/svelte-markdown/extensions/shiki'
+            console.log(HighlightedCodespan, markedInlineCode)
+        `,
+        expectInitialMissing: ['node_modules/shiki', 'node_modules/@shikijs'],
+        expectAllMissing: ['node_modules/shiki', 'node_modules/@shikijs']
+    },
+    {
+        // Importing the inline-code renderer and tokenizer from the tanstack
+        // subpath must not bundle either engine when the factory is unused.
+        name: 'tanstack-highlight inline renderer stays engine-free',
+        source: `
+            import { HighlightedCodespan, markedInlineCode } from '@humanspeak/svelte-markdown/extensions/tanstack-highlight'
+            console.log(HighlightedCodespan, markedInlineCode)
+        `,
+        expectInitialMissing: ['node_modules/@tanstack/highlight', 'node_modules/shiki'],
+        expectAllMissing: ['node_modules/@tanstack/highlight', 'node_modules/shiki']
     }
 ]
 

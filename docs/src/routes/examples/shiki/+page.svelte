@@ -9,6 +9,7 @@
     import { getSeoContext } from '#lib/components/contexts/Seo/Seo.context.js'
     import ComponentRendered from '#lib/examples/shiki/demos/ComponentRendered.svelte'
     import FallbackRendered from '#lib/examples/shiki/demos/FallbackRendered.svelte'
+    import InlineCodespanRendered from '#lib/examples/shiki/demos/InlineCodespanRendered.svelte'
     import { BookOpen, Highlighter, Package, Shield, Terminal, Zap } from '@lucide/svelte'
 
     const seo = getSeoContext()
@@ -49,6 +50,18 @@
             notes: fallbackNotes,
             barCells: [{ k: 'lang', v: 'unregistered' }],
             sourceUrl: `${SOURCE_URL}shiki/demos/FallbackRendered.svelte`
+        },
+        {
+            figId: 'FIG-003',
+            tag: 'INLINE',
+            title: { prefix: 'inline ', accent: 'codespans', end: '.' },
+            description:
+                'Pair `markedInlineCode()` with `HighlightedCodespan` to highlight language-annotated inline code spans (`{lang="ts"}` or `{:ts}`). Plain backticks stay untouched and unregistered languages degrade to an escaped `<code class="shiki-inline-fallback">`.',
+            snippet: inlineSection,
+            codeSnippet: inlineCode,
+            notes: inlineNotes,
+            barCells: [{ k: 'renderer', v: 'HighlightedCodespan' }],
+            sourceUrl: `${SOURCE_URL}shiki/demos/InlineCodespanRendered.svelte`
         }
     ]
 </script>
@@ -139,6 +152,58 @@
                 'shiki/demos/FallbackRendered.svelte',
                 'fallback-rendered',
                 'FallbackRendered.svelte'
+            )
+        ]}
+        columns={1}
+    />
+{/snippet}
+
+{#snippet inlineSection()}
+    <InlineCodespanRendered />
+{/snippet}
+{#snippet inlineNotes()}
+    <ul>
+        <li>
+            <Highlighter />
+            <span>
+                Pair <code>markedInlineCode()</code> with <code>HighlightedCodespan</code> to
+                highlight annotated inline spans — both MDC attribute syntax (<code>
+                    {'`code`{lang="ts"}'}
+                </code>) and shorthand colon syntax (<code>{'`code`{:ts}'}</code>) are supported.
+            </span>
+        </li>
+        <li>
+            <Terminal />
+            <span>
+                Plain unannotated backticks pass through as ordinary <code>&lt;code&gt;</code>
+                elements with no <code>{'{@html}'}</code> usage and no extra classes.
+            </span>
+        </li>
+        <li>
+            <Shield />
+            <span>
+                Annotations are strictly <code>lang</code>-only, and unregistered languages degrade
+                to an escaped <code>&lt;code class="shiki-inline-fallback" data-lang="…"&gt;</code>
+                instead of throwing.
+            </span>
+        </li>
+        <li>
+            <Zap />
+            <span>
+                <code>markedInlineCode()</code> is stateless and marked
+                <code>tailWindowSafeExtension</code>, so streaming stays enabled with linear-time
+                backtick scanning.
+            </span>
+        </li>
+    </ul>
+{/snippet}
+{#snippet inlineCode()}
+    <CodeReferenceV2
+        samples={[
+            demoCodeSample(
+                'shiki/demos/InlineCodespanRendered.svelte',
+                'inline-codespan-rendered',
+                'InlineCodespanRendered.svelte'
             )
         ]}
         columns={1}

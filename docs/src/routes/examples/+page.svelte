@@ -108,7 +108,7 @@
             title: 'Syntax Highlighting (Shiki)',
             tag: 'EXTENSIONS',
             description:
-                'Highlight fenced code blocks with the opt-in ShikiCode renderer — synchronous, streaming-safe, and backed by an escaped fallback.'
+                'Highlight fenced code blocks and annotated inline code spans with Shiki — synchronous, streaming-safe, and backed by an escaped fallback.'
         },
         {
             slug: 'snippet-overrides',
@@ -150,7 +150,7 @@
             title: 'Highlight Engines',
             tag: 'STREAMING',
             description:
-                'Stream one code-heavy response through Shiki and TanStack Highlight side by side with a single HighlightedCode renderer — live per-engine timings.'
+                'Stream one code-heavy response (fences and inline code spans) through Shiki and TanStack Highlight side by side — live per-engine timings.'
         }
     ]
 

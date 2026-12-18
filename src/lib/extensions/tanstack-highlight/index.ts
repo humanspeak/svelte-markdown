@@ -17,12 +17,15 @@
 export {
     HIGHLIGHT_CONTEXT_KEY,
     HighlightedCode,
+    HighlightedCodespan,
     getCodeHighlighter,
+    markedInlineCode,
     setCodeHighlighter,
     type CodeHighlighter
 } from '../highlight/index.js'
 export {
     TANSTACK_FALLBACK_CLASS,
+    TANSTACK_INLINE_FALLBACK_CLASS,
     createTanstackHighlighter,
     type CreateTanstackHighlighterOptions
 } from './createTanstackHighlighter.js'

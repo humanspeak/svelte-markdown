@@ -2,10 +2,25 @@ import { json } from '@tanstack/highlight/languages/json'
 import { ts } from '@tanstack/highlight/languages/ts'
 import { describe, expect, it } from 'vitest'
 import { escapeHtml } from '../highlight/codeHighlighter.js'
-import { createTanstackHighlighter, TANSTACK_FALLBACK_CLASS } from './createTanstackHighlighter.js'
+import {
+    createTanstackHighlighter,
+    TANSTACK_FALLBACK_CLASS,
+    TANSTACK_INLINE_FALLBACK_CLASS
+} from './createTanstackHighlighter.js'
 
 const makeHighlighter = (plaintextFallback?: boolean) =>
     createTanstackHighlighter({ languages: [ts, json], plaintextFallback })
+
+const callHighlightInline = (
+    hl: ReturnType<typeof createTanstackHighlighter>,
+    code: string,
+    lang: string
+): string => {
+    if (!hl.highlightInline) {
+        throw new Error('Expected createTanstackHighlighter to implement highlightInline')
+    }
+    return hl.highlightInline(code, lang)
+}
 
 describe('createTanstackHighlighter', () => {
     it('highlights a registered language synchronously with semantic th-* classes', () => {
@@ -105,5 +120,109 @@ describe('createTanstackHighlighter', () => {
                 expect(html).toContain(escapeHtml(lang))
             })
         }
+    })
+
+    describe('highlightInline', () => {
+        it('highlights a registered language synchronously as an inline <code> with th-* classes', () => {
+            const html = callHighlightInline(makeHighlighter(), 'const x = 1', 'ts')
+            expect(html).toContain(
+                '<code class="th-code-inline th-code-inline--ts" data-language="ts">'
+            )
+            expect(html).toContain('th-keyword')
+            expect(html).not.toContain('<pre')
+            // Semantic classes, never inline theme colors.
+            expect(html).not.toMatch(/style=/)
+        })
+
+        it('resolves language aliases (e.g. "typescript" -> ts)', () => {
+            const html = callHighlightInline(makeHighlighter(), 'let a = 1', 'typescript')
+            expect(html).toContain(
+                '<code class="th-code-inline th-code-inline--ts" data-language="ts">'
+            )
+            expect(html).toContain('th-keyword')
+        })
+
+        it('renders unregistered languages through the engine plaintext path by default', () => {
+            const html = callHighlightInline(makeHighlighter(), 'a > b && c < d', 'rust')
+            expect(html).toContain(
+                '<code class="th-code-inline th-code-inline--plaintext" data-language="plaintext">'
+            )
+            expect(html).toContain('a &gt; b &amp;&amp; c &lt; d')
+            expect(html).not.toContain('a > b')
+            expect(html).not.toContain('<pre')
+        })
+
+        it('uses the escaped inline fallback when plaintextFallback is off', () => {
+            const html = callHighlightInline(makeHighlighter(false), 'a < b', 'rust')
+            expect(html).toBe(
+                `<code class="${TANSTACK_INLINE_FALLBACK_CLASS}" data-lang="rust">a &lt; b</code>`
+            )
+            expect(html).not.toContain('<pre')
+        })
+
+        it('escapes code containing a <script> tag on every path', () => {
+            const payload = '<script>alert(1)</script>'
+            for (const hl of [makeHighlighter(), makeHighlighter(false)]) {
+                for (const lang of ['ts', 'not-a-lang']) {
+                    const html = callHighlightInline(hl, payload, lang)
+                    expect(html).not.toContain('<script>')
+                    expect(html).toContain('&lt;script&gt;')
+                }
+            }
+        })
+
+        it('renders an empty string without throwing', () => {
+            const html = callHighlightInline(makeHighlighter(), '', 'ts')
+            expect(html).toBe(
+                '<code class="th-code-inline th-code-inline--ts" data-language="ts"></code>'
+            )
+        })
+
+        it('degrades to the escaped inline fallback if the tokenizer throws', () => {
+            const exploding = createTanstackHighlighter({
+                languages: [
+                    {
+                        name: 'boom',
+                        tokenize: () => {
+                            throw new Error('tokenizer exploded')
+                        }
+                    }
+                ]
+            })
+            const html = callHighlightInline(exploding, 'a < b', 'boom')
+            expect(html).toBe(
+                `<code class="${TANSTACK_INLINE_FALLBACK_CLASS}" data-lang="boom">a &lt; b</code>`
+            )
+            expect(html).not.toContain('<pre')
+        })
+
+        describe('adversarial lang (injection, not just robustness)', () => {
+            const adversarialLangs = [
+                '"><img src=x onerror=alert(1)>',
+                'ts"><script>alert(1)</script>',
+                `'><svg onload=alert(1)>`,
+                'ts" onmouseover="alert(1)'
+            ]
+
+            for (const lang of adversarialLangs) {
+                it(`never emits markup originating from lang (engine path): ${lang.slice(0, 20)}…`, () => {
+                    const html = callHighlightInline(makeHighlighter(), 'x', lang)
+                    expect(html).not.toContain('<img')
+                    expect(html).not.toContain('<svg')
+                    expect(html).not.toContain('<script')
+                    expect(html).not.toContain(lang)
+                    expect(html).toContain('th-code-inline--plaintext')
+                })
+
+                it(`never emits markup originating from lang (fallback path): ${lang.slice(0, 20)}…`, () => {
+                    const html = callHighlightInline(makeHighlighter(false), 'x', lang)
+                    expect(html).not.toContain('<img')
+                    expect(html).not.toContain('<svg')
+                    expect(html).not.toContain('<script')
+                    expect(html).not.toContain(lang)
+                    expect(html).toContain(escapeHtml(lang))
+                })
+            }
+        })
     })
 })

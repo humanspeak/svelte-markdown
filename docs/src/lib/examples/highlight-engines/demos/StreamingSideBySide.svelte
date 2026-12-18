@@ -20,7 +20,7 @@
     // A code-heavy "assistant reply" so highlighting is the dominant cost.
     const DEFAULT_RESPONSE = `# Adding retries to the fetch helper
 
-Here's the change. The helper now retries on \`5xx\` with exponential backoff and gives up after three attempts.
+Here's the change. \`fetchWithRetry(input, init)\`{lang="ts"} accepts \`RetryOptions\`{:ts}, retries on \`5xx\` with exponential backoff, and gives up after three attempts.
 
 \`\`\`ts
 export interface RetryOptions {
@@ -69,7 +69,7 @@ console.log(results.length, 'results')
 }
 \`\`\`
 
-Both engines highlight the same fences. **Shiki** ships TextMate grammars and emits inline colors. **TanStack Highlight** ships hand-written scanners and emits semantic classes, so the theme is just CSS.
+Both engines highlight the same fences and inline spans like \`{ "attempts": 3 }\`{:json}. **Shiki** ships TextMate grammars and emits inline colors. **TanStack Highlight** ships hand-written scanners and emits semantic classes, so the theme is just CSS.
 `
 
     // ── Engines ───────────────────────────────────────────────────────────
@@ -92,9 +92,9 @@ Both engines highlight the same fences. **Shiki** ships TextMate grammars and em
     const tanstackStats = $state<EngineStats>(emptyStats())
 
     /**
-     * Wrap any `CodeHighlighter` so every highlight call is timed. The contract
-     * is two synchronous methods, so instrumentation is a plain object — no
-     * engine-specific hooks needed.
+     * Wrap any `CodeHighlighter` so every block and inline highlight call is
+     * timed. The contract is synchronous, so instrumentation is a plain object
+     * — no engine-specific hooks needed.
      */
     const timed = (inner: CodeHighlighter, stats: EngineStats): CodeHighlighter => ({
         hasLang: (lang) => inner.hasLang(lang),
@@ -107,7 +107,21 @@ Both engines highlight the same fences. **Shiki** ships TextMate grammars and em
             stats.lastMs = elapsed
             if (elapsed > stats.peakMs) stats.peakMs = elapsed
             return html
-        }
+        },
+        ...(inner.highlightInline
+            ? {
+                  highlightInline(code: string, lang: string) {
+                      const started = performance.now()
+                      const html = inner.highlightInline!(code, lang)
+                      const elapsed = performance.now() - started
+                      stats.calls += 1
+                      stats.totalMs += elapsed
+                      stats.lastMs = elapsed
+                      if (elapsed > stats.peakMs) stats.peakMs = elapsed
+                      return html
+                  }
+              }
+            : {})
     })
 
     const publishStats = () => {
@@ -249,12 +263,15 @@ Both engines highlight the same fences. **Shiki** ships TextMate grammars and em
 
 <div class="he">
     <div class="he-bar">
-        <span><span class="lbl">renderer</span> · <span class="v">HighlightedCode</span></span>
+        <span>
+            <span class="lbl">renderers</span> ·
+            <span class="v">HighlightedCode + HighlightedCodespan</span>
+        </span>
         <span><span class="lbl">engines</span> <span class="v">shiki · tanstack</span></span>
         <span><span class="lbl">progress</span> <span class="v">{progress}%</span></span>
-        <span class="live"
-            >{#if isStreaming}● LIVE{:else}○ IDLE{/if}</span
-        >
+        <span class="live">
+            {#if isStreaming}● LIVE{:else}○ IDLE{/if}
+        </span>
     </div>
 
     <div class="he-pane he-source" class:collapsed={!showSource}>
@@ -316,20 +333,21 @@ Both engines highlight the same fences. **Shiki** ships TextMate grammars and em
             </div>
             <EnginePane bind:this={shikiPane} highlighter={shiki} />
             <div class="he-stats">
-                <span><span class="lbl">calls</span> <span class="v">{shikiStats.calls}</span></span
-                >
-                <span
-                    ><span class="lbl">total</span>
-                    <span class="v">{formatMs(shikiStats.totalMs)}</span></span
-                >
-                <span
-                    ><span class="lbl">last</span>
-                    <span class="v">{formatMs(shikiStats.lastMs)}</span></span
-                >
-                <span
-                    ><span class="lbl">peak</span>
-                    <span class="v">{formatMs(shikiStats.peakMs)}</span></span
-                >
+                <span>
+                    <span class="lbl">calls</span> <span class="v">{shikiStats.calls}</span>
+                </span>
+                <span>
+                    <span class="lbl">total</span>
+                    <span class="v">{formatMs(shikiStats.totalMs)}</span>
+                </span>
+                <span>
+                    <span class="lbl">last</span>
+                    <span class="v">{formatMs(shikiStats.lastMs)}</span>
+                </span>
+                <span>
+                    <span class="lbl">peak</span>
+                    <span class="v">{formatMs(shikiStats.peakMs)}</span>
+                </span>
             </div>
         </div>
 
@@ -340,22 +358,22 @@ Both engines highlight the same fences. **Shiki** ships TextMate grammars and em
             </div>
             <EnginePane bind:this={tanstackPane} highlighter={tanstack} />
             <div class="he-stats">
-                <span
-                    ><span class="lbl">calls</span>
-                    <span class="v">{tanstackStats.calls}</span></span
-                >
-                <span
-                    ><span class="lbl">total</span>
-                    <span class="v">{formatMs(tanstackStats.totalMs)}</span></span
-                >
-                <span
-                    ><span class="lbl">last</span>
-                    <span class="v">{formatMs(tanstackStats.lastMs)}</span></span
-                >
-                <span
-                    ><span class="lbl">peak</span>
-                    <span class="v">{formatMs(tanstackStats.peakMs)}</span></span
-                >
+                <span>
+                    <span class="lbl">calls</span>
+                    <span class="v">{tanstackStats.calls}</span>
+                </span>
+                <span>
+                    <span class="lbl">total</span>
+                    <span class="v">{formatMs(tanstackStats.totalMs)}</span>
+                </span>
+                <span>
+                    <span class="lbl">last</span>
+                    <span class="v">{formatMs(tanstackStats.lastMs)}</span>
+                </span>
+                <span>
+                    <span class="lbl">peak</span>
+                    <span class="v">{formatMs(tanstackStats.peakMs)}</span>
+                </span>
             </div>
         </div>
     </div>

@@ -18,13 +18,16 @@
 export {
     HIGHLIGHT_CONTEXT_KEY,
     HighlightedCode,
+    HighlightedCodespan,
     HighlightedCode as ShikiCode,
     getCodeHighlighter,
+    markedInlineCode,
     setCodeHighlighter,
     type CodeHighlighter
 } from '../highlight/index.js'
 export {
     SHIKI_FALLBACK_CLASS,
+    SHIKI_INLINE_FALLBACK_CLASS,
     createShikiHighlighter,
     escapeHtml,
     type CreateShikiHighlighterOptions,

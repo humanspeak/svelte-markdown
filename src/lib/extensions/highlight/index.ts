@@ -16,8 +16,10 @@
 
 export {
     FALLBACK_CLASS,
+    INLINE_FALLBACK_CLASS,
     escapeHtml,
     renderFallback,
+    renderInlineFallback,
     type CodeHighlighter
 } from './codeHighlighter.js'
 export {
@@ -26,3 +28,5 @@ export {
     setCodeHighlighter
 } from './highlightContext.js'
 export { default as HighlightedCode } from './HighlightedCode.svelte'
+export { default as HighlightedCodespan } from './HighlightedCodespan.svelte'
+export { markedInlineCode } from './markedInlineCode.js'

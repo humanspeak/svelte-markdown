@@ -4,6 +4,8 @@
     import {
         HIGHLIGHT_CONTEXT_KEY,
         HighlightedCode,
+        HighlightedCodespan,
+        markedInlineCode,
         type CodeHighlighter
     } from '@humanspeak/svelte-markdown/extensions/highlight'
     import { setContext } from 'svelte'
@@ -23,8 +25,13 @@
 
     interface CodeRenderers extends Renderers {
         code: RendererComponent
+        codespan: RendererComponent
     }
-    const renderers: Partial<CodeRenderers> = { code: HighlightedCode }
+    const renderers: Partial<CodeRenderers> = {
+        code: HighlightedCode,
+        codespan: HighlightedCodespan
+    }
+    const extensions = [markedInlineCode()]
 
     let markdown:
         | {
@@ -37,7 +44,7 @@
 </script>
 
 <div class="pane-out prose prose-sm dark:prose-invert max-w-none">
-    <SvelteMarkdown bind:this={markdown} source="" streaming={true} {renderers} />
+    <SvelteMarkdown bind:this={markdown} source="" streaming={true} {extensions} {renderers} />
 </div>
 
 <style>
@@ -72,6 +79,16 @@
         padding: 0 4px;
         font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
         font-size: 12px;
+    }
+    .pane-out :global(code.th-code-inline) {
+        background: var(--th-background);
+        color: var(--th-token);
+        border: 1px solid var(--brut-rule);
+        padding: 1px 5px;
+    }
+    .pane-out :global(code.shiki-inline) {
+        border: 1px solid var(--brut-rule);
+        padding: 1px 5px;
     }
     /* Both engines emit a <pre>; Shiki carries its own inline background,
        TanStack reads --th-background from the theme stylesheet. */

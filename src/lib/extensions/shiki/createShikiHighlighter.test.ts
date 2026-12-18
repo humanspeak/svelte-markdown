@@ -3,6 +3,7 @@ import ts from 'shiki/langs/typescript.mjs'
 import githubDark from 'shiki/themes/github-dark.mjs'
 import { describe, expect, it } from 'vitest'
 import {
+    SHIKI_INLINE_FALLBACK_CLASS,
     createShikiHighlighter,
     escapeHtml,
     type ShikiHighlighter
@@ -90,5 +91,81 @@ describe('createShikiHighlighter', () => {
                 expect(html).toContain(escapeHtml(lang))
             })
         }
+    })
+
+    describe('highlightInline', () => {
+        it('highlights a registered language into an inline <code> with theme colors and no <pre>', () => {
+            const hl = makeHighlighter()
+            const html = hl.highlightInline!('const x = 1', 'ts')
+            expect(html).toContain('<code class="shiki shiki-inline github-dark"')
+            expect(html).toMatch(/background-color:#[0-9a-fA-F]{3,8}/)
+            expect(html).toMatch(/color:#[0-9a-fA-F]{3,8}/)
+            expect(html).toContain('data-lang="ts"')
+            expect(html).toMatch(/<span style="color:#[0-9a-fA-F]{3,8}"/)
+            expect(html).not.toContain('<pre')
+            expect(html.endsWith('</code>')).toBe(true)
+        })
+
+        it('resolves language aliases (e.g. "js" -> javascript)', () => {
+            const hl = makeHighlighter()
+            const html = hl.highlightInline!('const x = 1', 'js')
+            expect(html).toContain('<code class="shiki shiki-inline github-dark"')
+            expect(html).toContain('data-lang="js"')
+            expect(html).toMatch(/<span style="color:#[0-9a-fA-F]{3,8}"/)
+        })
+
+        it('falls back to escaped inline <code> for unregistered and empty lang', () => {
+            const hl = makeHighlighter()
+            const unregistered = hl.highlightInline!('a > b && c < d', 'brainfuck')
+            expect(unregistered).toContain(`<code class="${SHIKI_INLINE_FALLBACK_CLASS}"`)
+            expect(unregistered).toContain('data-lang="brainfuck"')
+            expect(unregistered).toContain('a &gt; b &amp;&amp; c &lt; d')
+            expect(unregistered).not.toContain('a > b')
+            expect(unregistered).not.toContain('<pre')
+
+            const empty = hl.highlightInline!('plain', '')
+            expect(empty).toBe(`<code class="${SHIKI_INLINE_FALLBACK_CLASS}">plain</code>`)
+        })
+
+        it('escapes <script>alert(1)</script> on both registered and fallback paths', () => {
+            const hl = makeHighlighter()
+            const payload = '<script>alert(1)</script>'
+
+            const highlighted = hl.highlightInline!(payload, 'javascript')
+            expect(highlighted).not.toContain('<script>')
+            expect(highlighted).toMatch(/&(lt|#x3C|#60);/i)
+
+            const fallback = hl.highlightInline!(payload, 'not-a-lang')
+            expect(fallback).not.toContain('<script>')
+            expect(fallback).toContain('&lt;script&gt;')
+        })
+
+        it('handles empty code without throwing', () => {
+            const hl = makeHighlighter()
+            const html = hl.highlightInline!('', 'ts')
+            expect(html).toMatch(/^<code [^>]+><\/code>$/)
+        })
+
+        describe('adversarial lang (injection, not just robustness)', () => {
+            const adversarialLangs = [
+                '"><img src=x onerror=alert(1)>',
+                'js"><script>alert(1)</script>',
+                `'><svg onload=alert(1)>`,
+                'javascript" onmouseover="alert(1)'
+            ]
+
+            for (const lang of adversarialLangs) {
+                it(`does not emit unescaped markup originating from lang: ${lang.slice(0, 20)}…`, () => {
+                    const hl = makeHighlighter()
+                    const html = hl.highlightInline!('const x = 1', lang)
+                    expect(html).toContain(`<code class="${SHIKI_INLINE_FALLBACK_CLASS}"`)
+                    expect(html).not.toContain('<img')
+                    expect(html).not.toContain('<svg')
+                    expect(html).not.toContain('<script')
+                    expect(html).not.toContain(lang)
+                    expect(html).toContain(`data-lang="${escapeHtml(lang)}"`)
+                })
+            }
+        })
     })
 })
