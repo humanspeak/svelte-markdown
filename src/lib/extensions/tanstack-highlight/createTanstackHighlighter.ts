@@ -24,11 +24,24 @@
  * @module
  */
 
-import { createHighlighter, type LanguageDefinition } from '@tanstack/highlight/core'
-import { renderFallback, type CodeHighlighter } from '../highlight/codeHighlighter.js'
+import {
+    createHighlighter,
+    renderNodesToHtml,
+    renderTokens,
+    type LanguageDefinition
+} from '@tanstack/highlight/core'
+import {
+    escapeHtml,
+    renderFallback,
+    renderInlineFallback,
+    type CodeHighlighter
+} from '../highlight/codeHighlighter.js'
 
 /** Class used by this engine's escaped fallback `<pre>`. */
 export const TANSTACK_FALLBACK_CLASS = 'th-code th-code--fallback'
+
+/** Class used by this engine's escaped inline fallback `<code>`. */
+export const TANSTACK_INLINE_FALLBACK_CLASS = 'th-code-inline th-code-inline--fallback'
 
 export interface CreateTanstackHighlighterOptions {
     /** Explicitly-imported language definitions (e.g. `import { ts } from '@tanstack/highlight/languages/ts'`). */
@@ -76,6 +89,19 @@ export const createTanstackHighlighter = (
                 // Defensive: any per-block failure degrades to escaped text
                 // rather than throwing mid-stream.
                 return renderFallback(code, lang, TANSTACK_FALLBACK_CLASS)
+            }
+        },
+        highlightInline(code: string, lang: string): string {
+            if (!plaintextFallback && !hasLang(lang)) {
+                return renderInlineFallback(code, lang, TANSTACK_INLINE_FALLBACK_CLASS)
+            }
+            try {
+                const result = highlighter.tokenize(code, { lang })
+                const normalizedLang = escapeHtml(result.lang)
+                const innerHtml = renderNodesToHtml(renderTokens(result.tokens))
+                return `<code class="th-code-inline th-code-inline--${normalizedLang}" data-language="${normalizedLang}">${innerHtml}</code>`
+            } catch {
+                return renderInlineFallback(code, lang, TANSTACK_INLINE_FALLBACK_CLASS)
             }
         }
     }
