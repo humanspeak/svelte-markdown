@@ -11,9 +11,14 @@ export const BLOCK_KATEX_TOKEN = 'blockKatex'
  */
 export interface MarkedKatexOptions {
     /**
-     * When `true`, also tokenize `$...$` (inline) and `$$...$$` (inline) as
-     * math, using the standard whitespace-boundary rule that prevents
-     * currency strings like `$5,000` from being parsed as a math expression.
+     * When `true`, also tokenize inline `$...$` as math. The closing `$` may
+     * be followed directly by CJK text or punctuation (`设$x=1$为`), but not by
+     * an ASCII letter, digit, `_`, `$` or `{`, so `$5,000 across $42` and
+     * `$HOME/$USER` stay text. Padded math (`$ x $`) must be followed by
+     * whitespace, common closing punctuation, or the end of the text.
+     *
+     * Prices can still match when a later `$` looks like a closer, as in
+     * `$5 or US$.` Escape those as `\$`.
      *
      * Off by default. KaTeX's own `auto-render` extension excludes `$...$`
      * from its defaults with the comment "LaTeX uses $…$, but it ruins the
@@ -53,12 +58,16 @@ const blockAmsRule = new RegExp(
 )
 
 const inlineParenRule = /^\\\(([\s\S]+?)\\\)/
-// Mirrors the "standard" rule from upstream marked-katex-extension but
-// extends the boundary class with `)`, `]`, `}` so expressions like
-// `$0$)`, `$x$]`, `$x$}` (closing math right before a closing bracket)
-// still match. Currency strings like `$5,000 across $42` remain unmatched
-// because digits after the closing `$` aren't in any boundary class.
-const inlineDollarRule = /^\$(?!\$)((?:\\.|[^\\\n$])+?)\$(?=[\s?!.,:)\]}？！。，：]|$)/
+// `$...$` has two rules, tried in order. Both read to the same closing `$`.
+//
+// Tight: no space just inside either `$`. That is strong evidence of math, so
+// nearly anything may follow the closing `$`, including CJK text and any
+// punctuation. The exceptions are ASCII word characters, `$` and `{`, which
+// keep `$50到$100`, `$HOME/$USER` and `$HOME/${USER}` as text.
+const inlineDollarTightRule = /^\$(?!\$)(?!\s)((?:\\.|[^\\\n$])*?(?:\\.|[^\s\\$]))\$(?![\w${])/
+// Padded: allows `$ x + y $`, but a `$` beside a space is often a price, so the
+// closing `$` must come before whitespace, one of these marks, or the end.
+const inlineDollarPaddedRule = /^\$(?!\$)((?:\\.|[^\\\n$])+?)\$(?=[\s?!.,:)\]}？！。，：]|$)/
 
 const earliestIndex = (src: string, needles: string[]): number | undefined => {
     let best = -1
@@ -159,9 +168,9 @@ const blockStart = (src: string): number | undefined => {
  *
  * `$...$` inline is **off** by default — KaTeX itself opts out of single-
  * dollar inline because of currency-string clashes (`$5,000` etc.). Pass
- * `{ singleDollarInline: true }` to enable it; when enabled it uses the
- * whitespace-boundary rule from upstream `marked-katex-extension` so
- * currency strings still won't match.
+ * `{ singleDollarInline: true }` to enable it; see
+ * {@link MarkedKatexOptions.singleDollarInline} for what may surround the
+ * dollars.
  *
  * @example
  * ```svelte
@@ -256,7 +265,8 @@ export function markedKatex(options: MarkedKatexOptions = {}): MarkedExtension {
                         }
                     }
                     if (singleDollarInline) {
-                        const dollar = src.match(inlineDollarRule)
+                        const dollar =
+                            src.match(inlineDollarTightRule) ?? src.match(inlineDollarPaddedRule)
                         if (dollar) {
                             return {
                                 type: INLINE_KATEX_TOKEN,
