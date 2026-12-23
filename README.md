@@ -467,7 +467,7 @@ npm install katex
 | `$$...$$` (own-line)                                           | block  | `true`        |
 | `\begin{equation}...\end{equation}` and other AMS environments | block  | `true`        |
 
-Single-dollar inline (`$x^2$`) is **off** by default — KaTeX itself excludes it from auto-render to avoid currency-string clashes like `$5,000`. Pass `{ singleDollarInline: true }` to enable it; it uses a whitespace-bounded rule so currency strings still won't match.
+Single-dollar inline (`$x^2$`) is **off** by default — KaTeX itself excludes it from auto-render to avoid currency-string clashes like `$5,000`. Pass `{ singleDollarInline: true }` to enable it; math can then sit directly against CJK text and punctuation (`设$x=1$为`), while strings like `$5,000 across $42` and `$HOME/$USER` stay text. A price can still match if a later `$` looks like a closer (`$5 or US$.`); escape those dollars as `\$`.
 
 **Component renderer approach:**
 
