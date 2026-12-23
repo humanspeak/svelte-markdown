@@ -1,17 +1,17 @@
 {
     "project": "@humanspeak/svelte-markdown",
-    "last_run": "2026-12-16",
+    "last_run": "2026-12-22",
     "run_type": "delta",
     "snapshot": {
-        "fetched_at": "2026-12-16T06:00:43Z",
+        "fetched_at": "2026-12-22T06:00:43Z",
         "project": "@humanspeak/svelte-markdown",
         "self": {
             "npm": "@humanspeak/svelte-markdown",
             "repo": "humanspeak/svelte-markdown",
-            "latest_version": "2.4.2",
-            "last_publish": "2026-12-08",
+            "latest_version": "2.5.0",
+            "last_publish": "2026-12-18",
             "first_publish": "2024-10-30",
-            "weekly_downloads": 62565,
+            "weekly_downloads": 65847,
             "peer_deps": {
                 "pele": ">=1.10.1",
                 "katex": ">=0.16.0",
@@ -23,11 +23,18 @@
             },
             "svelte_peer": "^5.0.0",
             "error": null,
-            "stars": 147,
+            "stars": 148,
             "archived": false,
-            "pushed_at": "2026-12-15",
-            "last_release": "2026-12-08",
+            "pushed_at": "2026-12-20",
+            "last_release": "2026-12-18",
             "recent_releases": [
+                {
+                    "version": "v2.5.0",
+                    "date": "2026-12-18",
+                    "notes": "Changes in this Release\nfeat(highlight): add inline code highlighting for TanStack and Shiki\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/430)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.5.0"
+                },
                 {
                     "version": "v2.4.2",
                     "date": "2026-12-08",
@@ -125,13 +132,6 @@
                     "notes": "Changes in this Release\nperf(streaming): bound per-frame work, fix parity bugs, paired Streamdown benchmark\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/396)",
                     "notes_truncated": false,
                     "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v2.0.0"
-                },
-                {
-                    "version": "v1.9.5",
-                    "date": "2026-09-27",
-                    "notes": "Changes in this Release\nfeat: engine-agnostic HighlightedCode with Shiki and TanStack engines\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-markdown/pull/394)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-markdown/releases/tag/v1.9.5"
                 }
             ]
         },
@@ -143,7 +143,7 @@
                 "latest_version": "0.4.1",
                 "last_publish": "2023-12-25",
                 "first_publish": "2020-04-21",
-                "weekly_downloads": 41124,
+                "weekly_downloads": 41832,
                 "peer_deps": {
                     "svelte": "^4.0.0"
                 },
@@ -161,7 +161,7 @@
                 "latest_version": "5.0.2",
                 "last_publish": "2025-08-09",
                 "first_publish": "2022-04-09",
-                "weekly_downloads": 38905,
+                "weekly_downloads": 48394,
                 "peer_deps": {
                     "svelte": "^5.1.3"
                 },
@@ -169,7 +169,7 @@
                 "error": null,
                 "stars": 353,
                 "archived": false,
-                "pushed_at": "2026-12-15",
+                "pushed_at": "2026-12-22",
                 "last_release": "2025-08-09",
                 "recent_releases": []
             }
@@ -181,7 +181,7 @@
                 "latest_version": "5.1.1",
                 "last_publish": "2026-11-08",
                 "first_publish": "2025-09-08",
-                "weekly_downloads": 148114,
+                "weekly_downloads": 114861,
                 "peer_deps": {
                     "svelte": "^5.0.0"
                 },
@@ -256,7 +256,7 @@
                 "latest_version": "0.10.1",
                 "last_publish": "2026-12-11",
                 "first_publish": "2026-03-23",
-                "weekly_downloads": 3254,
+                "weekly_downloads": 3442,
                 "peer_deps": {
                     "svelte": "^5.57.1"
                 },
@@ -281,7 +281,7 @@
             "gap": "streaming presentation layer (citation UI, MDX-style components, table fullscreen, code line numbers, height caps)",
             "held_by": "svelte-streamdown",
             "why": "batteries-included AI chat UIs get these in-box; our position is deliberately lower-level/unstyled",
-            "worth_doing": "watch-not-build unless users ask; reveal animations shipped v2.1.0 (closed_gaps: streaming-reveal-animations); comark 0.10.0 composable effects array (caret/fade/typewriter/pace); streamdown DL 148.1k vs our 62.6k (2026-12-16)"
+            "worth_doing": "watch-not-build unless users ask; reveal animations shipped v2.1.0 (closed_gaps: streaming-reveal-animations); comark 0.10.0 composable effects array (caret/fade/typewriter/pace); streamdown DL 114.9k vs our 65.8k (2026-12-22)"
         },
         {
             "gap": "D2 diagrams, infographics, stream-diffs code blocks",
@@ -344,33 +344,33 @@
             "closed": "2026-12-18",
             "resolution": "shipped",
             "how": "opt-in HighlightedCodespan + tail-window-safe markedInlineCode() ({lang=\"...\"} / {:...}) + optional highlightInline() on CodeHighlighter, TanStack Highlight, and Shiki engines",
-            "announced": false
+            "announced": true
         }
     ],
     "compare_validation": {
         "svelte-streamdown": {
             "validated_against_version": "5.1.1",
-            "validated_on": "2026-12-16",
+            "validated_on": "2026-12-22",
             "benchmark_measured_against": "5.1.1 (measured 2026-12-03, #422)",
             "benchmark_valid": true,
             "findings": ["Mermaid row undersells v2.2.0 pele + live streaming diagrams (HUM-104)"],
-            "findings_status": "HUM-104 still open (Mermaid row unchanged on main dbc2343)."
+            "findings_status": "HUM-104 still open (Mermaid row unchanged on origin/main d89ea55)."
         },
         "svelte-exmarkdown": {
             "validated_against_version": "5.0.2",
-            "validated_on": "2026-12-16"
+            "validated_on": "2026-12-22"
         },
         "svelte-markdown": {
             "validated_against_version": "0.4.1",
-            "validated_on": "2026-12-16"
+            "validated_on": "2026-12-22"
         },
         "@comark/svelte": {
             "validated_against_version": "0.10.1",
-            "validated_on": "2026-12-16",
+            "validated_on": "2026-12-22",
             "note": "no vs page; 0.10.1 = linear-time inline HTML parse, quadratic component parse fix, sanitizer hardening, autoClose options. No new gap."
         },
         "parser-download-figures": {
-            "validated_on": "2026-12-16",
+            "validated_on": "2026-12-22",
             "findings": [
                 "vs-marked says 63M+ (marked 148.3M/wk); vs-markdown-it says 27M+ (44.6M/wk) (HUM-247)"
             ]
@@ -381,10 +381,10 @@
             "npm": "markstream-svelte",
             "first_seen": "2026-08-11",
             "status": "active-watch-candidate",
-            "note": "2.0.37; weekly DL 898 (up from 375). Under the ~1.5k promotion bar.",
-            "latest_version": "2.0.37",
-            "weekly_downloads": 898,
-            "checked_on": "2026-12-16"
+            "note": "2.0.41; weekly DL 1175 (up from 898). Under the ~1.5k promotion bar.",
+            "latest_version": "2.0.41",
+            "weekly_downloads": 1175,
+            "checked_on": "2026-12-22"
         },
         {
             "npm": "@markdown-ui/svelte",
@@ -400,8 +400,8 @@
             "status": "parked",
             "note": "Likely org fork; 0.5.0 last published 2025-05-16. Jumped to ~11.5k (2026-11-14) with no new publish — single-org consumption; still parked.",
             "latest_version": "0.5.0",
-            "weekly_downloads": 6711,
-            "checked_on": "2026-12-16"
+            "weekly_downloads": 947,
+            "checked_on": "2026-12-22"
         },
         {
             "npm": "@immich/svelte-markdown-preprocess",
@@ -417,9 +417,9 @@
             "first_seen": "2026-10-28",
             "status": "parked",
             "note": "Svelte 5 streaming renderer, 1.0.2; ~223 weekly DL (pkgstats). Too small to track.",
-            "checked_on": "2026-12-16",
+            "checked_on": "2026-12-22",
             "latest_version": "1.0.2",
-            "weekly_downloads": 169
+            "weekly_downloads": 68
         },
         {
             "npm": "@generative-dom/svelte",
@@ -429,11 +429,20 @@
             "checked_on": "2026-12-16",
             "latest_version": "0.4.0",
             "weekly_downloads": 21
+        },
+        {
+            "npm": "svelte-markdown-renderer",
+            "first_seen": "2026-12-22",
+            "status": "parked",
+            "note": "0.1.1 published 2026-12-12; ~565 weekly DL (npm search). Too small to track.",
+            "latest_version": "0.1.1",
+            "weekly_downloads": 565,
+            "checked_on": "2026-12-22"
         }
     ],
     "seo": {
         "export_date": "2026-10-23",
-        "trends_latest_date": "2026-12-13",
+        "trends_latest_date": "2026-12-19",
         "striking_distance": [
             {
                 "query": "tiptap svelte",
@@ -555,31 +564,31 @@
             "get blog guides + vs-svelte-streamdown indexed/linked; add /docs to sitemap — ticket HUM-174",
             "update vs-marked / vs-markdown-it download figures (marked 148.3M, markdown-it 44.6M) — ticket HUM-247",
             "title rewrites measured: vs-tiptap no_change (HUM-3); vs-marked no_change at 45d 2026-12-16 (HUM-4) - pivot to content; vs-svelte-exmarkdown unmeasurable (HUM-5)",
-            "/examples/mermaid title/timeline live 2026-12-03 - ~560 top-3 impressions on mermaid-timeline queries, 0 clicks; marker 82b39a02 ready 2026-12-31 (HUM-183)"
+            "/examples/mermaid title/timeline live 2026-12-03 - ~560 top-3 impressions on mermaid-timeline queries, 0 clicks; marker 82b39a02 ready 2026-12-31 (HUM-183)",
+            "/docs/getting-started position ~5 -> ~29 (persistent decline from wk of 11-29) - ticket HUM-357"
         ],
-        "sitemap_without_impressions": 21,
+        "sitemap_without_impressions": 18,
         "queryhippo_window": {
-            "current": "2026-11-16..2026-12-13",
-            "clicks": 45,
-            "impressions": 8088,
-            "position": 13.87,
-            "evidence": "1a74a918-43c1-4bdc-be8c-d4b4a85f7ac0"
+            "current": "2026-11-22..2026-12-19",
+            "clicks": 44,
+            "impressions": 8264,
+            "position": 14.61,
+            "evidence": "bca6cefa-0df0-4fde-9380-e90aa724d764"
         },
         "no_longer_observed_pages": [],
         "new_queries": [
-            "mermaid timeline syntax example (207, pos 2.9)",
-            "mermaid timeline example (172, pos 3.1)",
-            "mermaid timeline example code (107, pos 2.3)",
-            "mermaid timeline code example (75, pos 1.7)",
-            "mermaid timeline syntax (84, pos 7.8)",
-            "mermaid timeline chart example (84, pos 6.6)"
+            "mermaid timeline syntax example (211, pos 2.9)",
+            "mermaid timeline example (174, pos 3.1)",
+            "mermaid timeline example code (110, pos 2.3)",
+            "mermaid timeline syntax (87, pos 7.7)",
+            "mermaid timeline chart example (85, pos 6.6)"
         ],
         "not_in_sitemap": ["https://markdown.svelte.page/docs"],
         "source": "queryhippo",
         "opportunities_evidence": {
-            "page": "d2eb650f-27a1-44e5-84e7-77acefa522e8",
-            "query": "6f1ef329-3ab5-4c1d-bdde-f55ed9fefa9a",
-            "tracked": "cf221a22-062b-4d92-9a02-ea644509fad5"
+            "page": "0bb47244-18f3-4ad7-bdfb-db296f979b11",
+            "query": "035294c9-50db-46a1-b72b-ccc1a1e745a3",
+            "tracked": "28a42f5b-7021-4f3f-9b1d-730dafc65f5a"
         },
         "striking_distance_evidence": "68a00448-dfa8-43bc-ba02-53f61a109c90",
         "tracked_trends_evidence": "cf221a22-062b-4d92-9a02-ea644509fad5",
@@ -587,11 +596,11 @@
     },
     "queryhippo": {
         "property_id": "ddec69ab-5b6d-4264-95a0-c7e8c606de80",
-        "last_evidence_id": "1a74a918-43c1-4bdc-be8c-d4b4a85f7ac0",
-        "data_as_of": "2026-12-13"
+        "last_evidence_id": "bca6cefa-0df0-4fde-9380-e90aa724d764",
+        "data_as_of": "2026-12-19"
     },
     "tickets": {
-        "last_checked": "2026-12-16",
+        "last_checked": "2026-12-22",
         "instance_rebuilt": "2026-10-24 — prior HUM-70..HUM-199 tickets no longer exist; refiled top 5",
         "known": {
             "vs-streamdown-perf-baseline": {
@@ -668,6 +677,21 @@
                 "identifier": "HUM-247",
                 "status": "todo",
                 "created": "2026-11-30"
+            },
+            "seo-docs-getting-started-position-drop": {
+                "identifier": "HUM-357",
+                "status": "todo",
+                "created": "2026-12-22"
+            },
+            "site-docs-kit-rollout-marker": {
+                "identifier": null,
+                "status": "n/a",
+                "change": {
+                    "id": "86523245-2bae-4196-930e-43ea05d1e513",
+                    "ready_on": "2027-01-13",
+                    "verdict": null
+                },
+                "note": "maintainer-recorded marker (#429), not tied to a ticket"
             }
         },
         "pending_refile": [],
